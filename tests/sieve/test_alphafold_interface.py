@@ -14,7 +14,7 @@ from sieve.alphafold_pdockq2_patches import PATCH_COLUMNS, Options, analyze, inp
 from sieve.alphafold_patch_metrics import PatchMetrics, extract_patch_metrics
 from sieve.alphafold_result_format import PatchInput, ResultRecord, write_result
 from sieve.alphafold_secondary import load_secondary
-from sieve.interface import death
+from sieve.interface import death, domain
 from sieve.interface.measurements import pdockq2_confidence
 from sieve.interface.registry import INTERFACES, resolve
 from sieve.interface.results import Confidence, InterfaceLabel, result_fields
@@ -56,7 +56,7 @@ class SharedResultTests(unittest.TestCase):
                 self.assertIs(profile.confidence, pdockq2_confidence)
 
 
-class DeathTests(unittest.TestCase):
+class DomainFeasibilityTests(unittest.TestCase):
     def test_feasibility_predicates_and_missing_metrics(self):
         zipper = {
             'total buried surface area': 700, 'total C/S contribution percent': 25,
@@ -65,12 +65,12 @@ class DeathTests(unittest.TestCase):
             'nominal patch charge difference': -3, 'steric overlap candidates': 1,
             'contact distance min': 4.5,
         }
-        self.assertTrue(death.feasibility(zipper))
+        self.assertTrue(domain.feasibility(zipper))
         for key in zipper:
             if key == 'salt bridge candidate heavy-atom distance min':
                 continue
             with self.subTest(missing=key):
-                self.assertIsNone(death.feasibility({**zipper, key: None}))
+                self.assertIsNone(domain.feasibility({**zipper, key: None}))
         for key, value in (
             ('total buried surface area', 699), ('total buried surface area', 1200),
             ('total C/S contribution percent', 24.9), ('nonpolar contacts', 1),
@@ -78,10 +78,10 @@ class DeathTests(unittest.TestCase):
             ('nominal patch charge difference', -2.99), ('steric overlap candidates', 2),
         ):
             with self.subTest(key=key, value=value):
-                self.assertFalse(death.feasibility({**zipper, key: value}))
-        self.assertTrue(death.feasibility({**zipper, 'nominal patch charge difference': 3}))
-        self.assertIsNone(death.feasibility({**zipper, 'total buried surface area': 0}))
-        self.assertIsNone(death.feasibility({**zipper, 'nominal patch charge difference': '+2 / +3'}))
+                self.assertFalse(domain.feasibility({**zipper, key: value}))
+        self.assertTrue(domain.feasibility({**zipper, 'nominal patch charge difference': 3}))
+        self.assertIsNone(domain.feasibility({**zipper, 'total buried surface area': 0}))
+        self.assertIsNone(domain.feasibility({**zipper, 'nominal patch charge difference': '+2 / +3'}))
 
         for area, cs, contacts, salts, distance, overlaps, ca, expected in (
             (499, 40, 2, 1, 4, 1, 4.5, False),
@@ -101,7 +101,7 @@ class DeathTests(unittest.TestCase):
             (1800, 45, 11, 0, 5, 2, 4.5, True),  # clamp, density branch
         ):
             with self.subTest(area=area, cs=cs, contacts=contacts, distance=distance, ca=ca):
-                self.assertIs(death.feasibility({
+                self.assertIs(domain.feasibility({
                     **zipper, 'total buried surface area': area, 'total C/S contribution percent': cs,
                     'nonpolar contacts': contacts, 'salt bridge candidates': salts,
                     'salt bridge candidate heavy-atom distance min': distance,
@@ -116,9 +116,11 @@ class DeathTests(unittest.TestCase):
             'nominal patch charge difference': 2, 'steric overlap candidates': 0,
             'contact distance min': 5.185086,
         }
-        self.assertIs(death.feasibility(patch_row), False)
-        self.assertIs(death.feasibility({**patch_row, 'nonpolar contacts': 5}), True)
+        self.assertIs(domain.feasibility(patch_row), False)
+        self.assertIs(domain.feasibility({**patch_row, 'nonpolar contacts': 5}), True)
 
+
+class DeathTests(unittest.TestCase):
     def test_classification_uses_rule_evidence_and_normalization_defaults(self):
         codes, segments = structure()
         both_codes = {**codes, **{('B', n): code for (_, n), code in codes.items()}}
@@ -141,6 +143,7 @@ class DeathTests(unittest.TestCase):
 
     def test_registry_orientation_ambiguity_and_unsupported_domains(self):
         death_profile = next(profile for profile in INTERFACES if profile.name == 'death')
+        self.assertIs(death_profile.feasibility, domain.feasibility)
         asymmetric = replace(death_profile, name='test', domains_a=frozenset({'TRAF'}),
                              domains_b=frozenset({'SLiM'}),
                              extract=partial(death.extract, distance_cutoff=6.0))

@@ -2,7 +2,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from sieve.interface import death, traf_slim
+from sieve.interface import death, domain, traf_slim
 from sieve.interface.measurements import pdockq2_confidence
 
 
@@ -22,7 +22,7 @@ class InterfaceProfile:
 DEATH_DOMAINS = frozenset(death.RULES)
 INTERFACES = (
     InterfaceProfile('death', DEATH_DOMAINS, DEATH_DOMAINS, death.extract,
-                     pdockq2_confidence, death.feasibility, death.classify_interface,
+                     pdockq2_confidence, domain.feasibility, death.classify_interface,
                      ('rules_id', 'merge kinked helices', 'kink connector length', 'kink angle'),
                      ('face status',)),
     InterfaceProfile('traf_slim', traf_slim.TRAF_DOMAINS, traf_slim.MOTIF_DOMAINS,
