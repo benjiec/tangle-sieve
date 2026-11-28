@@ -129,6 +129,15 @@ class TirTests(TestCase):
                 self.assertIsNone(result.interface)
                 self.assertEqual(result.sides['A']['candidate face'], expected)
 
+    def test_bb_footprint_includes_short_helix_and_bridge_before_main_alpha_b(self):
+        result = classify(FACE_RESIDUES['BB'], FACE_RESIDUES['EE'],
+                          change_codes={('A', 13): 'H', ('A', 15): 'B'})
+        self.assertEqual(result.sides['A']['candidate face'], 'BB')
+        self.assertEqual(result.sides['A']['tir_alpha_contacts'], 'A=0,B=3,C=0,D=0,E=0')
+        self.assertEqual(result.sides['B']['candidate face'], 'EE')
+        self.assertEqual(result.settings['tir_mode'], 'BE')
+        self.assertEqual(result.interface, 'Canonical')
+
     def test_registry_and_tall_export(self):
         profile, _ = resolve(('B', 'A'), dict.fromkeys('AB', 'TIR'))
         self.assertIs(profile.confidence, pdockq2_confidence)

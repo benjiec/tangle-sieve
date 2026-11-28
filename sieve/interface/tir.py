@@ -1,6 +1,6 @@
 """Assign TIR faces from DSSP strand topology and patch contacts."""
 from dataclasses import dataclass
-from itertools import combinations
+from itertools import combinations, groupby
 
 import numpy as np
 
@@ -63,7 +63,7 @@ def find_topology(residues, codes, chain):
     strands = {name: tuple(numbers[start:end + 1]) for name, (start, end) in zip(ELEMENTS, selected)}
     ends = [start for start, _ in selected[1:]] + [len(numbers)]
     regions = {
-        name: tuple(n for n in numbers[end + 1:stop] if codes.get((chain, n)) not in ('E', 'B'))
+        name: tuple(n for n in numbers[end + 1:stop] if codes.get((chain, n)) != 'E')
         for name, (_, end), stop in zip(ELEMENTS, selected, ends)
     }
     return Topology(strands, regions)
@@ -72,9 +72,13 @@ def find_topology(residues, codes, chain):
 def face_regions(topology, codes, chain):
     """Separate the BB and CD loops from their neighboring helical regions."""
     alpha = topology.alpha_regions
-    b_helices = [i for i, n in enumerate(alpha['B']) if codes.get((chain, n)) == 'H']
+    b_helical = (n for n in alpha['B'] if codes.get((chain, n)) == 'H')
+    b_helices = [tuple(n for _, n in run) for _, run in groupby(
+        enumerate(b_helical), key=lambda item: item[1] - item[0],
+    )]
     c_helices = [i for i, n in enumerate(alpha['C']) if codes.get((chain, n)) == 'H']
-    b_start = b_helices[0] if b_helices else 0
+    # A short helix within the BB loop can precede the main αB helix.
+    b_start = alpha['B'].index(max(b_helices, key=len)[0]) if b_helices else 0
     c_end = c_helices[-1] + 1 if c_helices else 0
     bb = alpha['B'][:b_start]
     bc_b = alpha['B'][b_start:] if b_helices else ()

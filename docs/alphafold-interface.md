@@ -80,7 +80,10 @@ coordinates must yield a unique parallel sheet with βB–βA–βC–βD–βE 
 residues in the intervals after βA through βE that make tight heavy-atom
 contacts (4.5 Å) in the patch. The last interval runs to the chain end, so use
 domain-only chains. Each interval groups its helices and loops without merging
-helices. The BB and CD loops still use the raw helix boundaries.
+helices. The BB loop ends at the start of the longest DSSP α-helix in the
+βB–βC interval, with ties using the first helix. An isolated β-bridge within
+that interval can contribute to the BB footprint. The CD loop still uses the
+last DSSP α-helix before βD.
 
 `candidate face` reports BB, EE, BC, or CD per chain. A full call needs at least
 two residues covering a majority of that chain's tight-contact footprint.
