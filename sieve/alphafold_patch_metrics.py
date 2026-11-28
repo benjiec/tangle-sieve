@@ -5,8 +5,9 @@ import subprocess
 import zipfile
 
 from sieve.alphafold_files import discover, fold_locator, model_number
-from sieve.alphafold_pdockq2_patches import analyze
+from sieve.alphafold_pdockq2_patches import Options, analyze
 from sieve.alphafold_structure import open_structure_fold
+from sieve.interface.results import Evaluation
 from sieve.interface_description import DescriptionOptions
 from sieve.patch_description_summary import PatchDescriptions
 
@@ -80,3 +81,11 @@ def extract_patch_metrics(locator, *, options, chains=None, full_data=None, dssp
         inputs, dssp, description_options or DescriptionOptions(cutoff=options.cutoff),
     )
     return PatchMetrics(rows, descriptions, targets, model_scores, fold_ids, sequence_ids)
+
+
+def extract_interface_patches(locator, chains, *, record, seeds, model_scores, dssp, distance_cutoff=10.0):
+    result = extract_patch_metrics(
+        locator, options=Options(cutoff=distance_cutoff), chains=chains,
+        model_records=[record], model_seeds=seeds, model_scores=model_scores, dssp=dssp,
+    )
+    return Evaluation(result.leaves(), result.fold_ids, result.sequence_ids, result.descriptions.models)

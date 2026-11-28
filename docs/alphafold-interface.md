@@ -36,9 +36,9 @@ match a profile.
 
 Each patch has two rows, identified by `patch_id` and `sequence_index`.
 Every export starts with the same identity, chain, shared measurement, and
-call columns. A death-only or TRAF-only run appends that profile's columns.
-A mixed run appends both blocks in registry order. Unavailable measurements
-and inapplicable profile fields are empty TSV fields. The shared `interface`
+call columns. Each run appends columns for the evaluated profiles in registry
+order. Unavailable measurements and inapplicable profile fields are empty
+TSV fields. The shared `interface`
 column reports `Canonical`, `Atypical`, or `Variant` when classified, and is
 empty otherwise. The shared `candidate face` column gives the profile's
 face or pose on the corresponding chain row. All profiles use `High`,
@@ -52,7 +52,7 @@ thresholds are `High` at 0.70 or higher, `Medium` from 0.50 to below 0.70,
 Shared measurements include per-partner burial, tight-contact residue counts
 at 4.5 Å, region mean pLDDT, and Cα distance summaries. `contact basis`
 identifies the residue pairs used for the Cα summaries. TRAF selects pairs
-by heavy-atom distance and the death profile selects them by Cα distance.
+by heavy-atom distance. Death and TIR select pairs by Cα distance.
 `pDockQ2 contact count` and `pDockQ2 distance cutoff` describe the
 independent scoring selection. Interface structure comes from DSSP, with
 unassigned positions marked in the summary.
@@ -69,6 +69,31 @@ TRAF, burial, tight-contact counts, and chemistry use the selected receptor
 region and `traf_chemistry_window`. Contact counts and Cα distances,
 structure, hydropathy, and confidence summarize the original geometry window
 reported in `region`.
+
+## TIR profile
+
+Use `--domain A:TIR --domain B:TIR` for two TIR-domain chains. The profile uses
+the same 10 Å Cα patch extraction and chemical feasibility rule as Death, and
+the shared pDockQ2 confidence function. For face calls, DSSP and the input
+coordinates must yield a unique parallel sheet with βB–βA–βC–βD–βE adjacency.
+`tir_strands` gives the inferred strand ranges. `tir_alpha_contacts` counts
+residues in the intervals after βA through βE that make tight heavy-atom
+contacts (4.5 Å) in the patch. The last interval runs to the chain end, so use
+domain-only chains. Each interval groups its helices and loops without merging
+helices. The BB and CD loops still use the raw helix boundaries.
+
+`candidate face` reports BB, EE, BC, or CD per chain. A full call needs at least
+two residues covering a majority of that chain's tight-contact footprint.
+The BC call also requires contact evidence from the αC side. With at least two
+residues on each face contacting the other face, `tir_mode` and `interface`
+report BE (BB–EE, `Canonical`), BCD (BC–CD, `Canonical`), or BC–BC
+(`Variant`). Other sufficiently mapped contacts are `Atypical`. Insufficient
+or ambiguous evidence leaves the pair call blank. These provisional calls
+describe face pairing. Different docked poses with the same face pairing
+can receive the same call.
+
+Face definitions follow the [MyD88 assembly study](https://doi.org/10.1038/s41467-021-22590-6).
+The BC–BC assignment follows the [antiparallel MyD88 study](https://doi.org/10.1038/s41467-026-71836-8).
 
 ## Death-family profile
 

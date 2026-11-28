@@ -1,0 +1,176 @@
+import csv
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest import TestCase
+from unittest.mock import patch
+
+from Bio.PDB import MMCIFIO
+from Bio.PDB.MMCIF2Dict import MMCIF2Dict
+import numpy as np
+
+from sieve.alphafold_interface import run
+from sieve.alphafold_result_format import PatchInput
+from sieve.alphafold_secondary import load_secondary
+from sieve.interface import domain, tir
+from sieve.interface.measurements import pdockq2_confidence
+from sieve.interface.registry import resolve
+from sieve.interface_description import protein_residues
+from tests.sieve.test_alphafold_overlap import fixture
+
+
+STRAND_STARTS = (1, 10, 19, 28, 37)
+FACE_RESIDUES = {'BB': (13, 14, 15), 'EE': (40, 41, 42), 'BC': (22, 23, 24),
+                 'CD': (31, 32, 33), 'none': (4, 5, 6)}
+
+
+def synthetic_fold(left=(), right=(), *, offset=0):
+    """Two synthetic parallel sheets with optional tight contacts at selected positions."""
+    points = np.array([(80, 0, number * 10) for number in range(1, 46)], dtype=float)
+    codes = {n: '-' for n in range(1, 46)}
+    for start, column in zip(STRAND_STARTS, (1, 0, 2, 3, 4)):
+        for i in range(3):
+            points[start + i - 1] = (column * 4.5, i * 3.3, 0)
+            codes[start + i] = 'E'
+    for n in (5, 6, 7, 16, 17, 18, 22, 23, 24, 25, 32, 33, 34, 41, 42, 43):
+        codes[n] = 'H'
+
+    with patch('tests.sieve.test_alphafold_overlap.POINTS', points):
+        cif = fixture([('A', 'A' * 45, [0, 0, 0]), ('B', 'A' * 45, [300, 0, 0])], auth_offset=offset)
+    data = MMCIF2Dict(io.StringIO(cif))
+    atom = '_atom_site.'
+    for chain, selection, y in (('A', left, 0), ('B', right, 3)):
+        positions = {number: (900 + 3 * index, y, 0) for index, number in enumerate(selection)}
+        for i, (label, number, name) in enumerate(zip(data[atom + 'label_asym_id'],
+                                                       data[atom + 'label_seq_id'],
+                                                       data[atom + 'label_atom_id'])):
+            if label == chain and int(number) in positions:
+                x, y0, z = positions[int(number)]
+                data[atom + 'Cartn_x'][i] = str(x - (name == 'N'))
+                data[atom + 'Cartn_y'][i] = str(y0 + (name == 'O'))
+                data[atom + 'Cartn_z'][i] = str(z)
+    stream = io.StringIO()
+    writer = MMCIFIO()
+    writer.set_dict(data)
+    writer.save(stream)
+    return stream.getvalue(), {(chain, n + offset): code for chain in 'AB' for n, code in codes.items()}
+
+
+def classify(left, right, *, offset=0, reverse=False, change_codes=None):
+    cif, codes = synthetic_fold(left, right, offset=offset)
+    if change_codes:
+        codes.update(change_codes)
+    model = load_secondary(cif, None)[0]
+    selected = dict(zip('AB', (left, right)))
+    chains = ('B', 'A') if reverse else ('A', 'B')
+    row = {}
+    for i, chain in enumerate(chains, 1):
+        row[f'chain {i}'] = chain
+        row[f'interface residues {i}'] = ','.join(str(n + offset) for n in selected[chain])
+    return tir.classify_interface(row, (model, codes, [], {'status': 'assigned'}),
+                                  dict.fromkeys('AB', 'TIR'), chains=chains)
+
+
+class TirTests(TestCase):
+    def test_alpha_regions_count_loops_and_multiple_helices(self):
+        cif, codes = synthetic_fold()
+        model = load_secondary(cif, None)[0]
+        residues = protein_residues(model['A'])
+        before = tir.find_topology(residues, codes, 'A')
+        codes['A', 17] = 'T'
+        codes['A', 20] = 'T'
+        after = tir.find_topology(residues, codes, 'A')
+        self.assertEqual(before, after)
+        self.assertEqual(tuple(after.strands.values()), tuple(tuple(range(n, n + 3)) for n in STRAND_STARTS))
+        self.assertEqual(after.alpha_regions['B'], tuple(range(13, 19)))
+        self.assertEqual(after.alpha_regions['E'], tuple(range(40, 46)))
+        side, _ = tir.describe_face(after, codes, 'A', {16, 17, 18, 22})
+        self.assertEqual(side['candidate face'], 'BC')
+        self.assertEqual(side['tir_alpha_contacts'], 'A=0,B=3,C=1,D=0,E=0')
+
+    def test_unrelated_or_ambiguous_sheets_are_unresolved(self):
+        cif, codes = synthetic_fold()
+        model = load_secondary(cif, None)[0]
+        residues = protein_residues(model['A'])
+        without_e = {key: code for key, code in codes.items() if key[1] not in (37, 38, 39)}
+        self.assertIsNone(tir.find_topology(residues, without_e, 'A'))
+        extra = []
+        for residue in residues:
+            copy = residue.copy()
+            copy.id = (' ', residue.id[1] + 100, ' ')
+            copy['CA'].coord += (0, 100, 0)
+            extra.append(copy)
+            codes['A', copy.id[1]] = codes['A', residue.id[1]]
+        self.assertIsNone(tir.find_topology(residues + extra, codes, 'A'))
+
+    def test_pair_calls_keep_chain_faces_when_reversed_or_renumbered(self):
+        for left, right, mode, label in (
+            ('BB', 'EE', 'BE', 'Canonical'), ('BC', 'CD', 'BCD', 'Canonical'),
+            ('BC', 'BC', 'BC–BC', 'Variant'), ('BB', 'CD', None, 'Atypical'),
+            ('none', 'EE', None, 'Atypical'),
+        ):
+            with self.subTest(left=left, right=right):
+                result = classify(FACE_RESIDUES[left], FACE_RESIDUES[right], offset=100, reverse=True)
+                self.assertEqual(result.interface, label)
+                self.assertEqual(result.settings['tir_mode'], mode)
+                self.assertEqual(result.sides['A']['candidate face'], left)
+                self.assertEqual(result.sides['B']['candidate face'], right)
+
+    def test_sparse_missing_and_ambiguous_faces_leave_pair_blank(self):
+        for left, right, changes, expected in (
+            ((), (), {}, None), ((13,), (40,), {}, 'BB (partial)'),
+            ((16, 17, 18), FACE_RESIDUES['EE'], {}, None),
+            (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', 15): '?'}, None),
+            (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', n): '-' for n in (16, 17, 18)}, None),
+        ):
+            with self.subTest(left=left, changes=changes):
+                result = classify(left, right, change_codes=changes)
+                self.assertIsNone(result.interface)
+                self.assertEqual(result.sides['A']['candidate face'], expected)
+
+    def test_registry_and_tall_export(self):
+        profile, _ = resolve(('B', 'A'), dict.fromkeys('AB', 'TIR'))
+        self.assertIs(profile.confidence, pdockq2_confidence)
+        self.assertIs(profile.feasibility, domain.feasibility)
+        left, right = FACE_RESIDUES['BB'], FACE_RESIDUES['EE']
+        cif, codes = synthetic_fold(left, right)
+        model = load_secondary(cif, None)[0]
+        with TemporaryDirectory() as directory:
+            source = Path(directory) / 'model.cif'
+            source.write_text(cif)
+            full_data = source.with_suffix('.json')
+            scores = dict(token_chain_ids=['A'] * 45 + ['B'] * 45,
+                          token_res_ids=list(range(1, 46)) * 2,
+                          pae=[[1] * 90 for _ in range(90)])
+            full_data.write_text(json.dumps(scores))
+            output = source.with_suffix('.tsv')
+            flags = dict(chains=('B', 'A'), domains=['A:TIR', 'B:TIR'], full_data=full_data)
+            request = PatchInput(str(source))
+            with patch('sieve.patch_description_summary.load_secondary',
+                       return_value=(model, codes, [], {'status': 'assigned'})):
+                self.assertEqual(run([request], output, **flags), 0)
+            rows = list(csv.DictReader(io.StringIO(output.read_text()), delimiter='\t'))
+            self.assertEqual([(row['chain'], row['candidate face']) for row in rows], [('A', 'BB'), ('B', 'EE')])
+            self.assertEqual({row['interface'] for row in rows}, {'Canonical'})
+            self.assertEqual({row['tir_mode'] for row in rows}, {'BE'})
+            self.assertEqual(rows[0]['tir_alpha_contacts'], 'A=0,B=3,C=0,D=0,E=0')
+            scores['pae'] = [[30] * 90 for _ in range(90)]
+            full_data.write_text(json.dumps(scores))
+            with patch('sieve.patch_description_summary.load_secondary',
+                       return_value=(model, codes, [], {'status': 'assigned'})):
+                self.assertEqual(run([request], output, **flags), 0)
+            lower_confidence = list(csv.DictReader(io.StringIO(output.read_text()), delimiter='\t'))
+            self.assertNotEqual(rows[0]['confidence'], lower_confidence[0]['confidence'])
+            for field in ('patch_id', 'candidate face', 'interface', 'tir_mode', 'chemical feasibility'):
+                self.assertEqual([row[field] for row in rows], [row[field] for row in lower_confidence])
+            scores['pae'] = [[1] * 90 for _ in range(90)]
+            full_data.write_text(json.dumps(scores))
+            with patch('sieve.patch_description_summary.load_secondary',
+                       return_value=(model, {}, [], {'status': 'unavailable', 'reason': 'DSSP unavailable'})):
+                self.assertEqual(run([request], output, **flags), 0)
+            unassigned = list(csv.DictReader(io.StringIO(output.read_text()), delimiter='\t'))
+        self.assertEqual({row['face status'] for row in unassigned}, {'DSSP unavailable'})
+        self.assertEqual({row['interface'] for row in unassigned}, {''})
+        for field in ('patch_id', 'confidence', 'chemical feasibility'):
+            self.assertEqual([row[field] for row in rows], [row[field] for row in unassigned])
