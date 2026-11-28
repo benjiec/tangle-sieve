@@ -122,7 +122,7 @@ def describe_face(topology, codes, chain, contacts):
         return {**details, 'face status': 'ambiguous face footprint'}, set()
     face, = best
     if count < 2 or 2 * count <= len(contacts):
-        return {**details, 'candidate face': f'{face} (partial)', 'face status': 'partial footprint'}, set()
+        return {**details, 'candidate face': f'{face} (partial)', 'face status': 'partial footprint'}, support[face]
     return {**details, 'candidate face': face, 'face status': 'assigned'}, support[face]
 
 
@@ -153,6 +153,16 @@ def classify_interface(patch, structure, domains, *, chains):
     paired = [(a, b) for a, b in contacts if a in footprints[0] and b in footprints[1]]
     if any(len({pair[i] for pair in paired}) < 2 for i in (0, 1)):
         return Classification(None, sides, {})
-    faces = frozenset(side['candidate face'] for side in sides.values())
+    calls = [sides[chain]['candidate face'] for chain in ordered]
+    faces = frozenset(call.removesuffix(' (partial)') for call in calls)
     mode, label = PAIR_TYPES.get(faces, (None, InterfaceLabel.ATYPICAL))
+    partial = [i for i, call in enumerate(calls) if call.endswith(' (partial)')]
+    if partial:
+        if len(partial) != 1 or mode is None:
+            return Classification(None, sides, {})
+        partner = 1 - partial[0]
+        partner_contacts = sum(pair[partner] in footprints[partner] for pair in contacts)
+        if 2 * len(paired) <= partner_contacts:
+            return Classification(None, sides, {})
+        label = InterfaceLabel.VARIANT
     return Classification(label, sides, {'tir_mode': mode})

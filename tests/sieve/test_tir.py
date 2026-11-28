@@ -138,6 +138,26 @@ class TirTests(TestCase):
         self.assertEqual(result.settings['tir_mode'], 'BE')
         self.assertEqual(result.interface, 'Canonical')
 
+    def test_full_face_can_support_pair_with_one_partial_face(self):
+        left = (22, 23, 24, 4, 5, 6)
+        right = (22, 23, 24, 25, 4, 5)
+        for reverse in (False, True):
+            with self.subTest(reverse=reverse):
+                result = classify(left, right, reverse=reverse)
+                self.assertEqual(result.sides['A']['candidate face'], 'BC (partial)')
+                self.assertEqual(result.sides['B']['candidate face'], 'BC')
+                self.assertEqual(result.settings['tir_mode'], 'BC–BC')
+                self.assertEqual(result.interface, 'Variant')
+
+    def test_partial_faces_without_dominant_pair_contacts_leave_pair_blank(self):
+        left = (22, 23, 24, 4, 5, 6)
+        for right, expected in (((4, 5, 22, 23, 24, 25), 'BC'), (left, 'BC (partial)')):
+            with self.subTest(right=right):
+                result = classify(left, right)
+                self.assertEqual(result.sides['A']['candidate face'], 'BC (partial)')
+                self.assertEqual(result.sides['B']['candidate face'], expected)
+                self.assertIsNone(result.interface)
+
     def test_registry_and_tall_export(self):
         profile, _ = resolve(('B', 'A'), dict.fromkeys('AB', 'TIR'))
         self.assertIs(profile.confidence, pdockq2_confidence)

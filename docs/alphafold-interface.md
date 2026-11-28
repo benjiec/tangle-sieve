@@ -90,7 +90,9 @@ two residues covering a majority of that chain's tight-contact footprint.
 The BC call also requires contact evidence from the αC side. With at least two
 residues on each face contacting the other face, `tir_mode` and `interface`
 report BE (BB–EE, `Canonical`), BCD (BC–CD, `Canonical`), or BC–BC
-(`Variant`). Other sufficiently mapped contacts are `Atypical`. Insufficient
+(`Variant`). A known face pair with one partial face also yields `Variant`
+when the pair accounts for a majority of the residue-pair contacts to the
+fully assigned face. Other sufficiently mapped contacts are `Atypical`. Insufficient
 or ambiguous evidence leaves the pair call blank. These provisional calls
 describe face pairing. Different docked poses with the same face pairing
 can receive the same call.
