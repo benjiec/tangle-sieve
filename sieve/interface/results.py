@@ -25,18 +25,6 @@ def available_number(value):
     return isinstance(value, (int, float)) and isfinite(value)
 
 
-def confidence_level(score, *, medium_cutoff=0.50):
-    if not available_number(score):
-        return None
-    if score >= 0.70:
-        return Confidence.HIGH
-    if score >= medium_cutoff:
-        return Confidence.MEDIUM
-    if score >= 0.23:
-        return Confidence.LOW
-    return Confidence.REJECT
-
-
 def result_fields(confidence, feasibility, interface):
     """Validate the shared vocabulary and return the values for TSV export."""
     if feasibility is not None and not isinstance(feasibility, bool):

@@ -6,15 +6,16 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from sieve.alphafold_interface import COLUMNS, run
 from sieve.alphafold_manifest import fold_id, run as build_manifest, sequence_id
 from sieve.alphafold_pdockq2_patches import PATCH_COLUMNS, Options, analyze, input_models, patch_export_rows
-from sieve.alphafold_patch_metrics import extract_patch_metrics
+from sieve.alphafold_patch_metrics import PatchMetrics, extract_patch_metrics
 from sieve.alphafold_result_format import PatchInput, ResultRecord, write_result
 from sieve.alphafold_secondary import load_secondary
 from sieve.interface import death
+from sieve.interface.measurements import pdockq2_confidence
 from sieve.interface.registry import INTERFACES, resolve
 from sieve.interface.results import Confidence, InterfaceLabel, result_fields
 from tests.scripts.helpers import load_script
@@ -26,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = load_script(ROOT / 'scripts/alphafold-interface.py')
 
 
-class DeathTests(unittest.TestCase):
+class SharedResultTests(unittest.TestCase):
     def test_shared_result_vocabulary_validates_values_and_missing_fields(self):
         self.assertEqual(result_fields(Confidence.HIGH, False, InterfaceLabel.VARIANT),
                          {'confidence': 'High', 'chemical feasibility': False, 'interface': 'Variant'})
@@ -37,17 +38,25 @@ class DeathTests(unittest.TestCase):
                 result_fields(*invalid)
 
     def test_confidence_boundaries(self):
-        for score, area, expected in (
-            (0.229, 700, 'Reject'), (0.23, 700, 'Low'), (0.399, 700, 'Low'),
-            (0.40, 999, 'Medium'), (0.40, 1000, 'Low'), (0.499, 1000, 'Low'),
-            (0.50, 1000, 'Medium'), (0.699, 1000, 'Medium'), (0.70, 1000, 'High'),
-            (None, 700, None), (0.70, None, None),
+        self.assertIsNone(pdockq2_confidence({}))
+        for score, expected in (
+            (None, None), (float('nan'), None), (float('inf'), None),
+            (float('-inf'), None), ('0.70', None),
+            (0, 'Reject'), (0.229999, 'Reject'), (0.23, 'Low'),
+            (0.499999, 'Low'), (0.50, 'Medium'), (0.699999, 'Medium'),
+            (0.70, 'High'), (1, 'High'),
         ):
-            with self.subTest(score=score, area=area):
-                self.assertEqual(death.confidence({
-                    'pDockQ2 max': score, 'total buried surface area': area,
-                }), expected)
+            with self.subTest(score=score):
+                self.assertEqual(pdockq2_confidence({'pDockQ2 max': score}), expected)
 
+    def test_death_and_traf_share_pdockq2_confidence(self):
+        for domains in ({'A': 'DD', 'B': 'DED'}, {'A': 'TRAF6', 'B': 'SLiM'}):
+            with self.subTest(domains=domains):
+                profile, _ = resolve(('A', 'B'), domains)
+                self.assertIs(profile.confidence, pdockq2_confidence)
+
+
+class DeathTests(unittest.TestCase):
     def test_feasibility_predicates_and_missing_metrics(self):
         zipper = {
             'total buried surface area': 700, 'total C/S contribution percent': 25,
@@ -256,6 +265,17 @@ class PipelineTests(unittest.TestCase):
                                  domains=['A:DD', 'B:DED'], chains=('A', 'B')), 0)
         self.assertEqual(self.read(), [])
 
+    def test_registry_profile_controls_confidence(self):
+        death_profile, chains = resolve(('A', 'B'), {'A': 'DD', 'B': 'DED'})
+        confidence = Mock(return_value=Confidence.HIGH)
+        custom = replace(death_profile, confidence=confidence)
+        with patch('sieve.alphafold_interface.resolve', return_value=(custom, chains)):
+            self.assertEqual(run([PatchInput(self.locator, 1)], self.output,
+                                 domains=['A:DD', 'B:DED'], chains=chains), 0)
+        confidence.assert_called_once()
+        self.assertIn('pDockQ2 max', confidence.call_args.args[0])
+        self.assertEqual([row['confidence'] for row in self.read()], ['High', 'High'])
+
     def test_manifest_identity_mismatch_preserves_output(self):
         self.output.write_text('original')
         text = self.manifest.read_text()
@@ -286,6 +306,24 @@ class PipelineTests(unittest.TestCase):
                          [('A', 'Ia'), ('B', 'Ib')])
         self.assertEqual({row['face status'] for row in after}, {'eligible; merged example'})
         self.assertEqual({row['interface'] for row in after}, {'Canonical'})
+
+    def test_death_confidence_depends_only_on_pdockq2_max(self):
+        request = PatchInput(self.locator, 1)
+        metrics = extract_patch_metrics(self.locator, options=Options(cutoff=10.0),
+                                        chains=('A', 'B'), selected_model=1)
+        leaf, = metrics.leaves()
+        for score, area, expected in (
+            (0.40, 999, 'Low'), (0.40, 1000, 'Low'),
+            (0.70, None, 'High'), (None, 999, 'NULL'),
+        ):
+            with self.subTest(score=score, area=area), patch.object(
+                PatchMetrics, 'leaves', return_value=[{
+                    **leaf, 'pDockQ2 max': score, 'total buried surface area': area,
+                }],
+            ):
+                self.assertEqual(run([request], self.output, chains=('A', 'B'),
+                                     domains=['A:DD', 'B:DED']), 0)
+                self.assertEqual([row['confidence'] for row in self.read()], [expected, expected])
 
     def test_death_classifications_keep_labels_and_render_no_face_as_blank(self):
         request = PatchInput(self.locator, 1)

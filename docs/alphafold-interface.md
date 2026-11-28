@@ -45,6 +45,10 @@ face or pose on the corresponding chain row. All profiles use `High`,
 `Medium`, `Low`, or `Reject` for `confidence`, and `true` or `false` for
 `chemical feasibility`. Both fields use `NULL` for unavailable calls.
 
+All profiles use the unrounded `pDockQ2 max` for `confidence`. The shared
+thresholds are `High` at 0.70 or higher, `Medium` from 0.50 to below 0.70,
+`Low` from 0.23 to below 0.50, and `Reject` below 0.23.
+
 Shared measurements include per-partner burial, tight-contact residue counts
 at 4.5 Å, region mean pLDDT, and Cα distance summaries. `contact basis`
 identifies the residue pairs used for the Cα summaries. TRAF selects pairs
@@ -71,8 +75,8 @@ reported in `region`.
 The death profile accepts DD, DED, and CARD on either side. It detects patches at
 10 Å, and normalizes helices for classification with a one-residue maximum
 connector and an angle strictly below 75°. The interface field comes from the
-face classifier. The confidence and chemical feasibility calculations use
-unrounded metrics. The electrostatic predicate uses the magnitude of the signed
+face classifier. Chemical feasibility uses unrounded metrics. The
+electrostatic predicate uses the magnitude of the signed
 charge difference. Feasibility uses 100 Å when the minimum salt-bridge candidate
 distance is unavailable. The raw distance column is empty.
 
@@ -218,8 +222,6 @@ For a rule with multiple matching lengths, the shortest matching span is
 used. An explicit `--motif-window` is used as supplied for chemistry.
 
 Both directional pDockQ2 scores use the existing 8 Å Cα scoring contacts.
-TRAF confidence uses `pDockQ2 max` and assigns `High` at 0.70 or higher,
-`Medium` at 0.50 or higher, `Low` at 0.23 or higher, and `Reject` below 0.23.
 Chemical feasibility uses summed buried area and geometric contacts.
 The provisional area floors are 250 Å² for mixed support, 400 Å² for
 packing-only support, and 150 Å² for backbone pairing, with no upper area

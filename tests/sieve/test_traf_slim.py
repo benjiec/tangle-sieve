@@ -77,15 +77,6 @@ def append_copy(chain, residues, first, offset):
 
 
 class TrafTests(TestCase):
-    def test_confidence_threshold_boundaries(self):
-        for score, label in (
-            (None, None), (float('nan'), None), (float('inf'), None),
-            (0, 'Reject'), (0.229999, 'Reject'), (0.23, 'Low'),
-            (0.499999, 'Low'), (0.50, 'Medium'), (0.699999, 'Medium'), (0.70, 'High'),
-        ):
-            with self.subTest(score=score):
-                self.assertEqual(traf.confidence({'pDockQ2 max': score}), label)
-
     def test_cli_confidence_uses_higher_direction(self):
         model = load_model('1LB5')
         for atom in model.get_atoms():

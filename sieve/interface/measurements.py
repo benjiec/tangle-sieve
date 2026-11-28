@@ -1,4 +1,4 @@
-"""Coordinate measurements shared across interface profiles."""
+"""Measurements and confidence shared across interface profiles."""
 from collections import defaultdict
 from dataclasses import dataclass
 import math
@@ -6,9 +6,25 @@ import math
 import numpy as np
 
 from sieve.alphafold_pdockq2 import _distance, ca_distance_metrics, region_confidence, score_selections
+from sieve.interface.results import Confidence, available_number
 from sieve.interface_description import BACKBONE, hydrogen_bond_roles, protein_residues
 
 TIGHT_CONTACT_CUTOFF = 4.5
+
+
+def pdockq2_confidence(patch):
+    """Classify the maximum directional pDockQ2 score for a patch."""
+    score = patch.get('pDockQ2 max')
+    if not available_number(score):
+        return None
+    if score >= 0.70:
+        return Confidence.HIGH
+    if score >= 0.50:
+        return Confidence.MEDIUM
+    if score >= 0.23:
+        return Confidence.LOW
+    return Confidence.REJECT
+
 
 def angle(first, second):
     scale = np.linalg.norm(first) * np.linalg.norm(second)

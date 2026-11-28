@@ -4,7 +4,7 @@ from sieve.alphafold_helix_normalization import normalize_helices
 from sieve.alphafold_patch_metrics import extract_patch_metrics
 from sieve.alphafold_pdockq2_patches import Options
 from sieve.alphafold_structure import canonical, digest
-from sieve.interface.results import Classification, Evaluation, InterfaceLabel, available_number, confidence_level
+from sieve.interface.results import Classification, Evaluation, InterfaceLabel, available_number
 
 # Transcribed from coral/notes/interactome/dd_face_rules.tsv.
 # Domain, face, element, minimum contacting residues, requirement, notes.
@@ -82,13 +82,6 @@ def extract(locator, chains, *, record, seeds, model_scores, dssp, distance_cuto
         model_records=[record], model_seeds=seeds, model_scores=model_scores, dssp=dssp,
     )
     return Evaluation(result.leaves(), result.fold_ids, result.sequence_ids, result.descriptions.models)
-
-
-def confidence(patch):
-    area = patch.get('total buried surface area')
-    if not available_number(area):
-        return None
-    return confidence_level(patch.get('pDockQ2 max'), medium_cutoff=0.40 if area < 1000 else 0.50)
 
 
 def feasibility(patch):

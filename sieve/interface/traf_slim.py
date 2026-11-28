@@ -18,7 +18,7 @@ from sieve.interface.measurements import (
     ContactEvidence, TIGHT_CONTACT_CUTOFF, atom_model_ca_metrics, donor_hydrogens,
     heavy_contacts, qualify_contacts, selected_confidence,
 )
-from sieve.interface.results import Classification, Evaluation, InterfaceLabel, confidence_level
+from sieve.interface.results import Classification, Evaluation, InterfaceLabel
 from sieve.interface.traf_motif import motif_faces
 from sieve.patch_description_summary import PatchDescriptions
 from sieve.interface.traf_topology import complete_backbone, find_dssp_groove, find_groove
@@ -203,10 +203,6 @@ def feasibility_rule(metrics, span, limits):
     if metrics['unresolved hydrogen-bond candidates'] and area >= limits.mixed_area and nonpolar >= 2:
         return 'unresolved'
     return 'insufficient_support'
-
-
-def confidence(row):
-    return confidence_level(row.get('pDockQ2 max'))
 
 
 def feasibility(row):
