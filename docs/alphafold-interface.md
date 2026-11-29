@@ -87,6 +87,8 @@ last DSSP α-helix before βD.
 
 `candidate face` reports BB, EE, BC, or CD per chain. A full call needs at least
 two residues covering a majority of that chain's tight-contact footprint.
+Tied leading faces are listed as comma-separated partial calls, such as
+`BB (partial), BC (partial)`, with the interface call left blank.
 Face and pair calls exclude contacts to residues outside the mapped TIR region.
 Full BC calls require αC contact evidence. A uniquely leading BC footprint
 with at least two contacts from distinct αB residues can yield `BC (partial)`

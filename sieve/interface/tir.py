@@ -120,7 +120,8 @@ def describe_face(topology, codes, chain, contacts):
 
     best = [face for face, residues in support.items() if len(residues) == count]
     if len(best) != 1:
-        return {**details, 'face status': 'ambiguous face footprint'}, set()
+        candidates = ', '.join(f'{face} (partial)' for face in sorted(best))
+        return {**details, 'candidate face': candidates, 'face status': 'ambiguous face footprint'}, set()
     face, = best
     if face == 'BC' and not contacts & bc_anchor:
         if count < 2:

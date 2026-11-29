@@ -121,7 +121,7 @@ class TirTests(TestCase):
         for left, right, changes, expected in (
             ((), (), {}, None), ((13,), (40,), {}, 'BB (partial)'),
             ((16,), (40,), {}, None),
-            ((13, 16, 4), FACE_RESIDUES['EE'], {}, None),
+            ((13, 16, 4), FACE_RESIDUES['EE'], {}, 'BB (partial), BC (partial)'),
             (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', 15): '?'}, None),
             (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', n): '-' for n in (16, 17, 18)}, None),
         ):
@@ -129,6 +129,14 @@ class TirTests(TestCase):
                 result = classify(left, right, change_codes=changes)
                 self.assertIsNone(result.interface)
                 self.assertEqual(result.sides['A']['candidate face'], expected)
+
+    def test_tied_face_candidates_use_commas_and_leave_pair_unresolved(self):
+        result = classify((13, 14, 22, 23), (40, 41, 42, 43))
+        self.assertEqual(result.sides['A']['candidate face'], 'BB (partial), BC (partial)')
+        self.assertEqual(result.sides['A']['face status'], 'ambiguous face footprint')
+        self.assertEqual(result.sides['B']['candidate face'], 'EE')
+        self.assertIsNone(result.interface)
+        self.assertIsNone(result.settings.get('tir_mode'))
 
     def test_alpha_b_only_footprint_can_support_partial_bc(self):
         result = classify(FACE_RESIDUES['BB'], (16, 17, 18))
