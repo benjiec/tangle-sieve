@@ -25,6 +25,11 @@ class Topology:
     strands: dict
     alpha_regions: dict
 
+    @property
+    def mapped_range(self):
+        end = (self.alpha_regions['E'] or self.strands['E'])[-1]
+        return range(self.strands['A'][0], end + 1)
+
 
 def parallel_neighbors(residues, spans):
     coordinates = [np.array([r['CA'].coord for r in residues[start:end + 1]]) for start, end in spans]
@@ -103,11 +108,7 @@ def describe_face(topology, codes, chain, contacts):
         return {**details, 'face status': 'no tight contacts'}, set()
 
     faces, ambiguous, bc_anchor = face_regions(topology, codes, chain)
-    start = topology.strands['A'][0]
-    end = (topology.alpha_regions['E'] or topology.strands['E'])[-1]
-    if contacts & ambiguous or any(
-        not start <= n <= end or codes.get((chain, n), '?') == '?' for n in contacts
-    ):
+    if contacts & ambiguous or any(codes.get((chain, n), '?') == '?' for n in contacts):
         return {**details, 'face status': 'unresolved contact region'}, set()
 
     support = {face: contacts & region for face, region in faces.items()}
@@ -118,9 +119,13 @@ def describe_face(topology, codes, chain, contacts):
         return {**details, 'face status': 'sparse contact footprint'}, set()
 
     best = [face for face, residues in support.items() if len(residues) == count]
-    if len(best) != 1 or (best[0] == 'BC' and not contacts & bc_anchor):
+    if len(best) != 1:
         return {**details, 'face status': 'ambiguous face footprint'}, set()
     face, = best
+    if face == 'BC' and not contacts & bc_anchor:
+        if count < 2:
+            return {**details, 'face status': 'sparse alphaB-only footprint'}, set()
+        return {**details, 'candidate face': 'BC (partial)', 'face status': 'alphaB-only footprint'}, support[face]
     if count < 2 or 2 * count <= len(contacts):
         return {**details, 'candidate face': f'{face} (partial)', 'face status': 'partial footprint'}, support[face]
     return {**details, 'candidate face': face, 'face status': 'assigned'}, support[face]
@@ -134,14 +139,18 @@ def classify_interface(patch, structure, domains, *, chains):
     model, codes, _, _ = structure
     ordered = (patch['chain 1'], patch['chain 2'])
     residues = [protein_residues(model[chain]) for chain in ordered]
+    topologies = [find_topology(chain_residues, codes, chain)
+                  for chain, chain_residues in zip(ordered, residues)]
     selections = []
-    for side, chain_residues in enumerate(residues, 1):
+    for side, (chain_residues, topology) in enumerate(zip(residues, topologies), 1):
         selected = {int(n) for n in patch[f'interface residues {side}'].split(',') if n}
+        if topology is not None:
+            mapped = topology.mapped_range
+            selected = {n for n in selected if n in mapped}
         selections.append([r for r in chain_residues if r.id[1] in selected])
     contacts = heavy_contacts(*selections, TIGHT_CONTACT_CUTOFF)
     sides, footprints = {}, []
-    for index, (chain, chain_residues) in enumerate(zip(ordered, residues)):
-        topology = find_topology(chain_residues, codes, chain)
+    for index, (chain, topology) in enumerate(zip(ordered, topologies)):
         if topology is None:
             sides[chain], footprint = {'face status': 'TIR sheet unresolved'}, set()
         else:
@@ -157,12 +166,13 @@ def classify_interface(patch, structure, domains, *, chains):
     faces = frozenset(call.removesuffix(' (partial)') for call in calls)
     mode, label = PAIR_TYPES.get(faces, (None, InterfaceLabel.ATYPICAL))
     partial = [i for i, call in enumerate(calls) if call.endswith(' (partial)')]
-    if partial:
-        if len(partial) != 1 or mode is None:
+    if label is InterfaceLabel.CANONICAL and partial:
+        label = InterfaceLabel.VARIANT
+    elif label is InterfaceLabel.VARIANT and partial:
+        if len(partial) != 1:
             return Classification(None, sides, {})
         partner = 1 - partial[0]
         partner_contacts = sum(pair[partner] in footprints[partner] for pair in contacts)
         if 2 * len(paired) <= partner_contacts:
             return Classification(None, sides, {})
-        label = InterfaceLabel.VARIANT
     return Classification(label, sides, {'tir_mode': mode})

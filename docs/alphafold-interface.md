@@ -87,15 +87,19 @@ last DSSP α-helix before βD.
 
 `candidate face` reports BB, EE, BC, or CD per chain. A full call needs at least
 two residues covering a majority of that chain's tight-contact footprint.
-The BC call also requires contact evidence from the αC side. With at least two
+Face and pair calls exclude contacts to residues outside the mapped TIR region.
+Full BC calls require αC contact evidence. A uniquely leading BC footprint
+with at least two contacts from distinct αB residues can yield `BC (partial)`
+when αC contacts are absent. With at least two
 residues on each face contacting the other face, `tir_mode` and `interface`
-report BE (BB–EE, `Canonical`), BCD (BC–CD, `Canonical`), or BC–BC
-(`Variant`). A known face pair with one partial face also yields `Variant`
-when the pair accounts for a majority of the residue-pair contacts to the
-fully assigned face. Other sufficiently mapped contacts are `Atypical`. Insufficient
-or ambiguous evidence leaves the pair call blank. These provisional calls
-describe face pairing. Different docked poses with the same face pairing
-can receive the same call.
+report BE (BB–EE) or BCD (BC–CD) as `Canonical` with two full faces and
+`Variant` with one or two partial faces. BC–BC is `Variant` with two full
+faces, or with one partial face when the pair accounts for a majority of
+the residue-pair contacts to the fully assigned face. Unrecognized face pairs
+that meet the direct-contact minimum are `Atypical` with full or partial
+faces. Insufficient or ambiguous evidence leaves the pair call blank. These
+provisional calls describe face pairing. Different docked poses with the same
+face pairing can receive the same call.
 
 Face definitions follow the [MyD88 assembly study](https://doi.org/10.1038/s41467-021-22590-6).
 The BC–BC assignment follows the [antiparallel MyD88 study](https://doi.org/10.1038/s41467-026-71836-8).

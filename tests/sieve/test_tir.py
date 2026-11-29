@@ -120,7 +120,8 @@ class TirTests(TestCase):
     def test_sparse_missing_and_ambiguous_faces_leave_pair_blank(self):
         for left, right, changes, expected in (
             ((), (), {}, None), ((13,), (40,), {}, 'BB (partial)'),
-            ((16, 17, 18), FACE_RESIDUES['EE'], {}, None),
+            ((16,), (40,), {}, None),
+            ((13, 16, 4), FACE_RESIDUES['EE'], {}, None),
             (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', 15): '?'}, None),
             (FACE_RESIDUES['BB'], FACE_RESIDUES['EE'], {('A', n): '-' for n in (16, 17, 18)}, None),
         ):
@@ -128,6 +129,26 @@ class TirTests(TestCase):
                 result = classify(left, right, change_codes=changes)
                 self.assertIsNone(result.interface)
                 self.assertEqual(result.sides['A']['candidate face'], expected)
+
+    def test_alpha_b_only_footprint_can_support_partial_bc(self):
+        result = classify(FACE_RESIDUES['BB'], (16, 17, 18))
+        self.assertEqual(result.sides['A']['candidate face'], 'BB')
+        self.assertEqual(result.sides['B']['candidate face'], 'BC (partial)')
+        self.assertEqual(result.sides['B']['face status'], 'alphaB-only footprint')
+        self.assertEqual(result.interface, 'Atypical')
+
+    def test_contacts_before_beta_a_are_ignored_for_face_and_pair_calls(self):
+        bc = FACE_RESIDUES['BC']
+        result = classify((*bc, 4), (*bc, 1), change_codes={('B', 1): '-'})
+        self.assertEqual(result.sides['B']['tir_strands'].split(',')[0], 'A=2-3')
+        self.assertEqual([result.sides[chain]['candidate face'] for chain in 'AB'], ['BC', 'BC'])
+        self.assertEqual(result.settings['tir_mode'], 'BC–BC')
+        self.assertEqual(result.interface, 'Variant')
+
+        tail_only = classify((22,), (1,), change_codes={('B', 1): '-'})
+        self.assertIsNone(tail_only.interface)
+        self.assertEqual([tail_only.sides[chain]['face status'] for chain in 'AB'],
+                         ['no tight contacts', 'no tight contacts'])
 
     def test_bb_footprint_includes_short_helix_and_bridge_before_main_alpha_b(self):
         result = classify(FACE_RESIDUES['BB'], FACE_RESIDUES['EE'],
@@ -157,6 +178,28 @@ class TirTests(TestCase):
                 self.assertEqual(result.sides['A']['candidate face'], 'BC (partial)')
                 self.assertEqual(result.sides['B']['candidate face'], expected)
                 self.assertIsNone(result.interface)
+
+    def test_canonical_pair_is_variant_with_one_or_two_partial_faces(self):
+        for left, right, mode in (('BB', 'EE', 'BE'), ('BC', 'CD', 'BCD')):
+            for partial_a, partial_b in ((True, False), (False, True), (True, True)):
+                with self.subTest(mode=mode, partial_a=partial_a, partial_b=partial_b):
+                    a = FACE_RESIDUES[left] + ((4, 5, 6) if partial_a else (4, 5))
+                    b = FACE_RESIDUES[right] + ((4, 5, 6) if partial_b else (4, 5))
+                    result = classify(a, b, reverse=partial_b)
+                    self.assertEqual(result.sides['A']['candidate face'], left + (' (partial)' if partial_a else ''))
+                    self.assertEqual(result.sides['B']['candidate face'], right + (' (partial)' if partial_b else ''))
+                    self.assertEqual(result.settings['tir_mode'], mode)
+                    self.assertEqual(result.interface, 'Variant')
+
+    def test_unrecognized_partial_pair_needs_direct_contacts_for_atypical_call(self):
+        bb, bc, off_face = FACE_RESIDUES['BB'], FACE_RESIDUES['BC'], FACE_RESIDUES['none']
+        for right, expected in ((bc + off_face, 'Atypical'), (off_face + bc, None)):
+            with self.subTest(expected=expected):
+                result = classify(bb + off_face, right)
+                self.assertEqual(result.sides['A']['candidate face'], 'BB (partial)')
+                self.assertEqual(result.sides['B']['candidate face'], 'BC (partial)')
+                self.assertEqual(result.interface, expected)
+                self.assertIsNone(result.settings.get('tir_mode'))
 
     def test_registry_and_tall_export(self):
         profile, _ = resolve(('B', 'A'), dict.fromkeys('AB', 'TIR'))
