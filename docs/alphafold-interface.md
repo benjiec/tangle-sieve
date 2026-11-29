@@ -88,20 +88,20 @@ last DSSP α-helix before βD.
 `candidate face` reports BB, EE, BC, or CD per chain. A full call needs at least
 two residues covering a majority of that chain's tight-contact footprint.
 Tied leading faces are listed as comma-separated partial calls, such as
-`BB (partial), BC (partial)`, with the interface call left blank.
+`BB (partial), BC (partial)`.
 Face and pair calls exclude contacts to residues outside the mapped TIR region.
 Full BC calls require αC contact evidence. A uniquely leading BC footprint
 with at least two contacts from distinct αB residues can yield `BC (partial)`
-when αC contacts are absent. With at least two
-residues on each face contacting the other face, `tir_mode` and `interface`
-report BE (BB–EE) or BCD (BC–CD) as `Canonical` with two full faces and
-`Variant` with one or two partial faces. BC–BC is `Variant` with two full
-faces, or with one partial face when the pair accounts for a majority of
-the residue-pair contacts to the fully assigned face. Unrecognized face pairs
-that meet the direct-contact minimum are `Atypical` with full or partial
-faces. Insufficient or ambiguous evidence leaves the pair call blank. These
-provisional calls describe face pairing. Different docked poses with the same
-face pairing can receive the same call.
+when αC contacts are absent. The pair call is blank if either chain has a
+blank face call. With two full faces and direct contacts involving at least
+two distinct residues per face, BE (BB–EE) and BCD (BC–CD) are `Canonical`,
+and BC–BC is `Variant`. With partial or tied faces, a recognized mode is
+`Variant` when it meets the same direct-contact minimum and accounts for
+more than half of all tight residue-pair contacts used in face calling.
+Other pairings with two face calls are `Atypical`, including exact contact
+ties and explicitly mapped `none` faces. These provisional calls describe
+face pairing. Different docked poses with the same face pairing can receive
+the same call.
 
 Face definitions follow the [MyD88 assembly study](https://doi.org/10.1038/s41467-021-22590-6).
 The BC–BC assignment follows the [antiparallel MyD88 study](https://doi.org/10.1038/s41467-026-71836-8).

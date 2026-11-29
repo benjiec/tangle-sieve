@@ -117,7 +117,7 @@ class TirTests(TestCase):
                 self.assertEqual(result.sides['A']['candidate face'], left)
                 self.assertEqual(result.sides['B']['candidate face'], right)
 
-    def test_sparse_missing_and_ambiguous_faces_leave_pair_blank(self):
+    def test_interface_is_blank_only_if_a_face_is_missing(self):
         for left, right, changes, expected in (
             ((), (), {}, None), ((13,), (40,), {}, 'BB (partial)'),
             ((16,), (40,), {}, None),
@@ -127,16 +127,36 @@ class TirTests(TestCase):
         ):
             with self.subTest(left=left, changes=changes):
                 result = classify(left, right, change_codes=changes)
-                self.assertIsNone(result.interface)
                 self.assertEqual(result.sides['A']['candidate face'], expected)
+                self.assertEqual(result.interface, 'Atypical' if expected else None)
 
-    def test_tied_face_candidates_use_commas_and_leave_pair_unresolved(self):
-        result = classify((13, 14, 22, 23), (40, 41, 42, 43))
-        self.assertEqual(result.sides['A']['candidate face'], 'BB (partial), BC (partial)')
-        self.assertEqual(result.sides['A']['face status'], 'ambiguous face footprint')
-        self.assertEqual(result.sides['B']['candidate face'], 'EE')
-        self.assertIsNone(result.interface)
-        self.assertIsNone(result.settings.get('tir_mode'))
+    def test_tied_face_candidates_require_a_recognized_contact_majority(self):
+        bb, bc, ee = (13, 14), (22, 23), (40, 41)
+        recognized = [(a, b) for a in bb for b in ee]
+        other = [(a, b) for a in bc for b in ee]
+        for contacts, expected, mode in (
+            (recognized + other[:-1], 'Variant', 'BE'),
+            (recognized + other, 'Atypical', None),
+            (recognized[:-1] + other, 'Atypical', None),
+        ):
+            with self.subTest(expected=expected, contacts=contacts), patch(
+                'sieve.interface.tir.heavy_contacts', return_value=dict.fromkeys(contacts, 3.0),
+            ):
+                result = classify(bb + bc, ee)
+                self.assertEqual(result.sides['A']['candidate face'], 'BB (partial), BC (partial)')
+                self.assertEqual(result.sides['A']['face status'], 'ambiguous face footprint')
+                self.assertEqual(result.sides['B']['candidate face'], 'EE')
+                self.assertEqual(result.interface, expected)
+                self.assertEqual(result.settings['tir_mode'], mode)
+
+    def test_contact_votes_for_the_same_mode_count_in_both_face_orders(self):
+        bb, ee = (13, 14), (40, 41)
+        contacts = [(a, b) for left, right in ((bb, ee), (ee, bb)) for a in left for b in right]
+        contacts.extend(zip(bb, bb))
+        with patch('sieve.interface.tir.heavy_contacts', return_value=dict.fromkeys(contacts, 3.0)):
+            result = classify(bb + ee, bb + ee)
+        self.assertEqual(result.interface, 'Variant')
+        self.assertEqual(result.settings['tir_mode'], 'BE')
 
     def test_alpha_b_only_footprint_can_support_partial_bc(self):
         result = classify(FACE_RESIDUES['BB'], (16, 17, 18))
@@ -168,45 +188,52 @@ class TirTests(TestCase):
         self.assertEqual(result.interface, 'Canonical')
 
     def test_full_face_can_support_pair_with_one_partial_face(self):
-        left = (22, 23, 24, 4, 5, 6)
-        right = (22, 23, 24, 25, 4, 5)
+        bc, extra = FACE_RESIDUES['BC'], FACE_RESIDUES['none']
+        contacts = [(a, b) for a in bc for b in bc] + [(a, bc[0]) for a in extra]
         for reverse in (False, True):
-            with self.subTest(reverse=reverse):
-                result = classify(left, right, reverse=reverse)
+            oriented = [(b, a) for a, b in contacts] if reverse else contacts
+            with self.subTest(reverse=reverse), patch(
+                'sieve.interface.tir.heavy_contacts', return_value=dict.fromkeys(oriented, 3.0),
+            ):
+                result = classify(bc + extra, bc, reverse=reverse)
                 self.assertEqual(result.sides['A']['candidate face'], 'BC (partial)')
                 self.assertEqual(result.sides['B']['candidate face'], 'BC')
                 self.assertEqual(result.settings['tir_mode'], 'BC–BC')
                 self.assertEqual(result.interface, 'Variant')
 
-    def test_partial_faces_without_dominant_pair_contacts_leave_pair_blank(self):
+    def test_partial_faces_without_a_contact_majority_are_atypical(self):
         left = (22, 23, 24, 4, 5, 6)
         for right, expected in (((4, 5, 22, 23, 24, 25), 'BC'), (left, 'BC (partial)')):
             with self.subTest(right=right):
                 result = classify(left, right)
                 self.assertEqual(result.sides['A']['candidate face'], 'BC (partial)')
                 self.assertEqual(result.sides['B']['candidate face'], expected)
-                self.assertIsNone(result.interface)
+                self.assertEqual(result.interface, 'Atypical')
 
     def test_canonical_pair_is_variant_with_one_or_two_partial_faces(self):
         for left, right, mode in (('BB', 'EE', 'BE'), ('BC', 'CD', 'BCD')):
             for partial_a, partial_b in ((True, False), (False, True), (True, True)):
                 with self.subTest(mode=mode, partial_a=partial_a, partial_b=partial_b):
-                    a = FACE_RESIDUES[left] + ((4, 5, 6) if partial_a else (4, 5))
-                    b = FACE_RESIDUES[right] + ((4, 5, 6) if partial_b else (4, 5))
-                    result = classify(a, b, reverse=partial_b)
+                    a, b = FACE_RESIDUES[left], FACE_RESIDUES[right]
+                    extra_a = FACE_RESIDUES['none'] if partial_a else ()
+                    extra_b = FACE_RESIDUES['none'] if partial_b else ()
+                    pairs = [(i, j) for i in a for j in b]
+                    pairs += [(i, b[0]) for i in extra_a] + [(a[0], j) for j in extra_b]
+                    with patch('sieve.interface.tir.heavy_contacts', return_value=dict.fromkeys(pairs, 3.0)):
+                        result = classify(a + extra_a, b + extra_b)
                     self.assertEqual(result.sides['A']['candidate face'], left + (' (partial)' if partial_a else ''))
                     self.assertEqual(result.sides['B']['candidate face'], right + (' (partial)' if partial_b else ''))
                     self.assertEqual(result.settings['tir_mode'], mode)
                     self.assertEqual(result.interface, 'Variant')
 
-    def test_unrecognized_partial_pair_needs_direct_contacts_for_atypical_call(self):
+    def test_unrecognized_partial_pair_is_atypical(self):
         bb, bc, off_face = FACE_RESIDUES['BB'], FACE_RESIDUES['BC'], FACE_RESIDUES['none']
-        for right, expected in ((bc + off_face, 'Atypical'), (off_face + bc, None)):
-            with self.subTest(expected=expected):
+        for right in (bc + off_face, off_face + bc):
+            with self.subTest(right=right):
                 result = classify(bb + off_face, right)
                 self.assertEqual(result.sides['A']['candidate face'], 'BB (partial)')
                 self.assertEqual(result.sides['B']['candidate face'], 'BC (partial)')
-                self.assertEqual(result.interface, expected)
+                self.assertEqual(result.interface, 'Atypical')
                 self.assertIsNone(result.settings.get('tir_mode'))
 
     def test_registry_and_tall_export(self):

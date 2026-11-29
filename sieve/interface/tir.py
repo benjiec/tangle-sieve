@@ -1,6 +1,7 @@
 """Assign TIR faces from DSSP strand topology and patch contacts."""
+from collections import Counter
 from dataclasses import dataclass
-from itertools import combinations, groupby
+from itertools import combinations, groupby, product
 
 import numpy as np
 
@@ -105,31 +106,33 @@ def describe_face(topology, codes, chain, contacts):
                       for name, region in topology.alpha_regions.items())
     details = {'candidate face': None, 'tir_strands': strands, 'tir_alpha_contacts': counts}
     if not contacts:
-        return {**details, 'face status': 'no tight contacts'}, set()
+        return {**details, 'face status': 'no tight contacts'}, {}
 
     faces, ambiguous, bc_anchor = face_regions(topology, codes, chain)
     if contacts & ambiguous or any(codes.get((chain, n), '?') == '?' for n in contacts):
-        return {**details, 'face status': 'unresolved contact region'}, set()
+        return {**details, 'face status': 'unresolved contact region'}, {}
 
     support = {face: contacts & region for face, region in faces.items()}
     count = max(map(len, support.values()))
     if not count:
         if len(contacts) >= 2:
-            return {**details, 'candidate face': 'none', 'face status': 'outside named faces'}, contacts
-        return {**details, 'face status': 'sparse contact footprint'}, set()
+            return {**details, 'candidate face': 'none', 'face status': 'outside named faces'}, {'none': contacts}
+        return {**details, 'face status': 'sparse contact footprint'}, {}
 
     best = [face for face, residues in support.items() if len(residues) == count]
     if len(best) != 1:
         candidates = ', '.join(f'{face} (partial)' for face in sorted(best))
-        return {**details, 'candidate face': candidates, 'face status': 'ambiguous face footprint'}, set()
+        return ({**details, 'candidate face': candidates, 'face status': 'ambiguous face footprint'},
+                {face: support[face] for face in best})
     face, = best
+    footprint = {face: support[face]}
     if face == 'BC' and not contacts & bc_anchor:
         if count < 2:
-            return {**details, 'face status': 'sparse alphaB-only footprint'}, set()
-        return {**details, 'candidate face': 'BC (partial)', 'face status': 'alphaB-only footprint'}, support[face]
+            return {**details, 'face status': 'sparse alphaB-only footprint'}, {}
+        return {**details, 'candidate face': 'BC (partial)', 'face status': 'alphaB-only footprint'}, footprint
     if count < 2 or 2 * count <= len(contacts):
-        return {**details, 'candidate face': f'{face} (partial)', 'face status': 'partial footprint'}, support[face]
-    return {**details, 'candidate face': face, 'face status': 'assigned'}, support[face]
+        return {**details, 'candidate face': f'{face} (partial)', 'face status': 'partial footprint'}, footprint
+    return {**details, 'candidate face': face, 'face status': 'assigned'}, footprint
 
 
 def classify_interface(patch, structure, domains, *, chains):
@@ -153,27 +156,29 @@ def classify_interface(patch, structure, domains, *, chains):
     sides, footprints = {}, []
     for index, (chain, topology) in enumerate(zip(ordered, topologies)):
         if topology is None:
-            sides[chain], footprint = {'face status': 'TIR sheet unresolved'}, set()
+            sides[chain], footprint = {'face status': 'TIR sheet unresolved'}, {}
         else:
             sides[chain], footprint = describe_face(topology, codes, chain, {pair[index] for pair in contacts})
         footprints.append(footprint)
 
     if not all(footprints):
         return Classification(None, sides, {})
-    paired = [(a, b) for a, b in contacts if a in footprints[0] and b in footprints[1]]
-    if any(len({pair[i] for pair in paired}) < 2 for i in (0, 1)):
-        return Classification(None, sides, {})
-    calls = [sides[chain]['candidate face'] for chain in ordered]
-    faces = frozenset(call.removesuffix(' (partial)') for call in calls)
-    mode, label = PAIR_TYPES.get(faces, (None, InterfaceLabel.ATYPICAL))
-    partial = [i for i, call in enumerate(calls) if call.endswith(' (partial)')]
-    if label is InterfaceLabel.CANONICAL and partial:
-        label = InterfaceLabel.VARIANT
-    elif label is InterfaceLabel.VARIANT and partial:
-        if len(partial) != 1:
-            return Classification(None, sides, {})
-        partner = 1 - partial[0]
-        partner_contacts = sum(pair[partner] in footprints[partner] for pair in contacts)
-        if 2 * len(paired) <= partner_contacts:
-            return Classification(None, sides, {})
-    return Classification(label, sides, {'tir_mode': mode})
+
+    full = all(side['face status'] == 'assigned' for side in sides.values())
+    votes = Counter()
+    for (left, residues_left), (right, residues_right) in product(*(side.items() for side in footprints)):
+        mode = PAIR_TYPES.get(frozenset((left, right)))
+        if mode is None:
+            continue
+        paired = [(a, b) for a, b in contacts if a in residues_left and b in residues_right]
+        if any(len({pair[i] for pair in paired}) < 2 for i in (0, 1)):
+            continue
+        name, label = mode
+        if full:
+            return Classification(label, sides, {'tir_mode': name})
+        votes[name] += len(paired)
+
+    for name, count in votes.items():
+        if 2 * count > len(contacts):
+            return Classification(InterfaceLabel.VARIANT, sides, {'tir_mode': name})
+    return Classification(InterfaceLabel.ATYPICAL, sides, {'tir_mode': None})
