@@ -103,6 +103,8 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(self.run_manifest(), 0)
         rows = self.rows()
         self.assertEqual(len(rows), 3)
+        self.assertEqual(list(rows[0])[-1], 'seed')
+        self.assertEqual([r['seed'] for r in rows], ['42'] * 3)
         self.assertEqual([r['input chain'] for r in rows], ['A','B','C'])
         self.assertEqual([r['input description'] for r in rows], ['first full header']*2+['second full header'])
         self.fasta.write_text('>new full header\nAC\n>second\nDE\n>added\nAA\n')
@@ -115,16 +117,17 @@ class ManifestTests(unittest.TestCase):
         self.fold()
         self.assertEqual(self.run_manifest(), 0)
         rows = self.rows()
-        for row in rows:
-            del row['sequence_id']
-        with self.output.open('w', newline='') as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), delimiter='\t')
-            writer.writeheader()
-            writer.writerows(rows)
-        original = self.output.read_bytes()
-        with self.assertRaisesRegex(ValueError, 'remove it and regenerate'):
-            self.run_manifest()
-        self.assertEqual(self.output.read_bytes(), original)
+        for missing_column in ('sequence_id', 'seed'):
+            with self.subTest(missing_column=missing_column):
+                columns = [column for column in COLUMNS if column != missing_column]
+                with self.output.open('w', newline='') as stream:
+                    writer = csv.DictWriter(stream, fieldnames=columns, delimiter='\t', extrasaction='ignore')
+                    writer.writeheader()
+                    writer.writerows(rows)
+                original = self.output.read_bytes()
+                with self.assertRaisesRegex(ValueError, 'remove it and regenerate'):
+                    self.run_manifest()
+                self.assertEqual(self.output.read_bytes(), original)
 
     def test_fail_continue_then_retry(self):
         self.fold('bad', ('AA',))
@@ -188,6 +191,7 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(self.run_manifest(), 0)
         rows = self.rows()
         self.assertEqual(len(rows), 9)
+        self.assertEqual({r['seed'] for r in rows}, {'42'})
         self.assertEqual(len({r['fold_id'] for r in rows}), 1)
         self.assertEqual({r['fold_path'] for r in rows}, {'.', 'inside.zip!/deep', 'other'})
 
@@ -262,7 +266,7 @@ class ManifestTests(unittest.TestCase):
         self.fold('six', (*seqs, 'A'))
         self.assertEqual(self.run_manifest(), 0)
         self.assertEqual(len(self.rows()), 7)
-        self.assertEqual(len(self.rows()[0]), 9)
+        self.assertEqual(len(self.rows()[0]), 10)
 
     def test_directory_timestamp_latest_model_and_cache_frozen(self):
         folder = self.fold()
@@ -338,14 +342,18 @@ class ManifestTests(unittest.TestCase):
         self.assertEqual(len(self.rows()), 6)
         self.assertEqual(len({r['fold_id'] for r in self.rows()}), 1)
 
-    def test_seed_changes_fold_id_only(self):
-        self.fold('one')
+    def test_distinct_seeds_change_fold_id_and_preserve_sequence_id(self):
+        first = self.fold('one')
         other = self.fold('two')
-        (other/'fold_job_request.json').write_text(json.dumps([{'modelSeeds': ['43']}]))
+        large_seed = '12345678901234567890'
+        (first/'fold_job_request.json').write_text(json.dumps({'modelSeeds': [0]}))
+        (other/'fold_job_request.json').write_text(json.dumps([{'modelSeeds': [large_seed]}]))
         self.assertEqual(self.run_manifest(), 0)
         rows = self.rows()
-        self.assertEqual(rows[0]['sequence_id'], rows[1]['sequence_id'])
-        self.assertNotEqual(rows[0]['fold_id'], rows[3]['fold_id'])
+        self.assertEqual([row['seed'] for row in rows], ['0'] * 3 + [large_seed] * 3)
+        self.assertEqual(len({row['sequence_id'] for row in rows}), 1)
+        self.assertEqual(rows[0]['fold_id'], fold_id(0, ['AC', 'AC', 'DE']))
+        self.assertEqual(rows[3]['fold_id'], fold_id(int(large_seed), ['AC', 'AC', 'DE']))
 
     def test_model_filter(self):
         self.assertEqual(model_number('dir/fold_model_4.cif'), 4)
@@ -401,3 +409,5 @@ class TallManifestTests(unittest.TestCase):
         for bad in (base,dict(second,sequence_id='bbbbbbbb'),dict(second,timestamp='different'),
                     dict(second,**{'input description':''}),dict(second,**{'input chain':''})):
             with self.assertRaises(ValueError):group_manifest_rows([base,bad])
+        with self.assertRaisesRegex(ValueError, 'contradictory manifest metadata'):
+            group_manifest_rows([dict(base, seed='42'), dict(second, seed='43')])

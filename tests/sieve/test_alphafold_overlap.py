@@ -159,7 +159,9 @@ class OverlapTests(unittest.TestCase):
         manifest_path=self.root/'manifest.tsv'
         self.assertEqual(manifest(out,fasta,manifest_path,io.StringIO()),0)
         cached,_=load_manifest(manifest_path)
-        self.assertEqual(next(iter(cached.values()))[0]['source_type'],'assembled')
+        rows = next(iter(cached.values()))
+        self.assertEqual(rows[0]['source_type'],'assembled')
+        self.assertEqual({row['seed'] for row in rows}, {''})
         text=io.StringIO()
         self.assertEqual(results(manifest_path,meta['sequence_id'],text,io.StringIO(),include_seed=True),0)
         self.assertTrue(text.getvalue().endswith('\t0\tNA\tNA\tNA\n'))

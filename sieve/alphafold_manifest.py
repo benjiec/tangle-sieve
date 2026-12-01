@@ -16,7 +16,7 @@ from sieve.alphafold_composition import chain_compositions, hash_payload
 
 BASE_COLUMNS = ['source_path', 'fold_path', 'fold_locator', 'fold_id', 'sequence_id', 'timestamp', 'source_type']
 INPUT_COLUMNS = ['input description', 'input chain']
-COLUMNS = BASE_COLUMNS + INPUT_COLUMNS
+COLUMNS = BASE_COLUMNS + INPUT_COLUMNS + ['seed']
 
 
 
@@ -121,7 +121,7 @@ def identify(fold, candidates):
     return make_rows(fold.source_path, fold.fold_path, identity['fold_id'], identity['sequence_id'],
                     fold.timestamp, [(candidates[seq], author_chains[chain]) for chain, seq in
                                      sorted(chains.items(), key=lambda item: author_chains[item[0]])],
-                    source_type=identity['source_type'])
+                    source_type=identity['source_type'], seed=identity['seed'])
 
 
 def author_chain_ids(text, compositions):
@@ -147,9 +147,10 @@ def author_chain_ids(text, compositions):
     return {chain: mapping[chain] for chain in compositions}
 
 
-def make_rows(source, member, identifier, sequence_identifier, timestamp, inputs, source_type='alphafold'):
+def make_rows(source, member, identifier, sequence_identifier, timestamp, inputs, *, source_type, seed):
     base = dict(source_path=source, fold_path=member, fold_locator=fold_locator(source, member),
-                fold_id=identifier, sequence_id=sequence_identifier, timestamp=timestamp, source_type=source_type)
+                fold_id=identifier, sequence_id=sequence_identifier, timestamp=timestamp,
+                source_type=source_type, seed='' if seed is None else str(seed))
     return [dict(base, **{'input description': description, 'input chain': chain})
             for description, chain in inputs]
 
@@ -167,7 +168,7 @@ def group_manifest_rows(rows):
             raise ValueError('invalid manifest ID')
         locator = row['fold_locator']
         group = grouped.setdefault(locator, [])
-        if group and any(row.get(c) != group[0].get(c) for c in BASE_COLUMNS):
+        if group and any(row.get(c) != group[0].get(c) for c in (*BASE_COLUMNS, 'seed')):
             raise ValueError(f'contradictory manifest metadata for locator {locator}')
         if any(r['input chain'] == row['input chain'] for r in group):
             raise ValueError(f'duplicate manifest chain {row["input chain"]} at {locator}')
@@ -206,7 +207,7 @@ def load_manifest(path):
     if columns is None:
         return {}, False
     if len(set(columns)) != len(columns) or any(c not in columns for c in COLUMNS):
-        raise ValueError('manifest uses an older or incomplete format; remove it and regenerate with input description and input chain')
+        raise ValueError('manifest uses an older or incomplete format; remove it and regenerate, or use a new output TSV')
     return validate_cache(rows), False
 
 

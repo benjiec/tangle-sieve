@@ -32,7 +32,7 @@ errors occurred, otherwise 0. Errors and a final count go to stderr.
 
 ## TSV columns
 
-One row per chain, with nine columns. Fold metadata repeats on every chain row:
+One row per chain, with ten columns. Fold metadata repeats on every chain row:
 
 - `source_path`: absolute extracted fold directory, or outermost filesystem ZIP.
 - `fold_path`: directory within that source, `.` at its root. Nested archive
@@ -53,6 +53,8 @@ One row per chain, with nine columns. Fold metadata repeats on every chain row:
   CIF label IDs are mapped explicitly to author IDs; ambiguous or missing
   mappings are errors. Mappings and sequence/PTM assignments must agree across
   models. No chain IDs are invented. Rows within a fold are sorted by chain ID.
+- `seed`: the validated AlphaFold job seed as a decimal integer. The field is
+  empty for assembled structures.
 
 Three copies produce three rows with distinct chain IDs and the same description.
 There is no five-input limit. Sequence and fold hash algorithms are unchanged.
@@ -75,8 +77,8 @@ one manifest simultaneously. Discovery still lists directories and opens archive
 including nested archives, but cached model contents are not read or hashed.
 Output-write failures stop the run.
 
-Manifests from before `sequence_id` was added must be removed and regenerated;
-there is no ID migration. Existing files with an old schema are rejected unchanged.
+To regenerate a manifest that lacks the `seed` column, use a new output TSV.
+The generator rejects older schemas and leaves the existing file intact.
 
 ## Seed validation
 
