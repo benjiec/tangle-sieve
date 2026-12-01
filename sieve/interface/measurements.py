@@ -17,11 +17,11 @@ def pdockq2_confidence(patch):
     score = patch.get('pDockQ2 max')
     if not available_number(score):
         return None
-    if score >= 0.70:
+    if score >= 0.60:
         return Confidence.HIGH
-    if score >= 0.50:
+    if score >= 0.30:
         return Confidence.MEDIUM
-    if score >= 0.23:
+    if score >= 0.15:
         return Confidence.LOW
     return Confidence.REJECT
 
