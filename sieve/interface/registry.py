@@ -2,7 +2,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from sieve.interface import death, domain, tir, traf_slim
+from sieve.interface import death, domain, ring_ubc, tir, traf_slim
 from sieve.interface.measurements import pdockq2_confidence
 
 
@@ -31,6 +31,9 @@ INTERFACES = (
     InterfaceProfile('tir', tir.DOMAINS, tir.DOMAINS, tir.extract,
                      pdockq2_confidence, domain.feasibility, tir.classify_interface,
                      ('tir_mode',), ('face status', 'tir_strands', 'tir_alpha_contacts')),
+    InterfaceProfile('ring_ubc', ring_ubc.RING_DOMAINS, ring_ubc.UBC_DOMAINS, ring_ubc.extract,
+                     pdockq2_confidence, domain.feasibility, ring_ubc.classify_interface,
+                     side_fields=ring_ubc.SIDE_FIELDS),
 )
 
 

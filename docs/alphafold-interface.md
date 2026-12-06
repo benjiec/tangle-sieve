@@ -106,6 +106,43 @@ the same call.
 Face definitions follow the [MyD88 assembly study](https://doi.org/10.1038/s41467-021-22590-6).
 The BC–BC assignment follows the [antiparallel MyD88 study](https://doi.org/10.1038/s41467-026-71836-8).
 
+## RING–Ubc13 profile
+
+Use `--domain A:RING --domain B:Ubc13`, or assign those domain types through
+the manifest and domain TSV. The `ring_ubc` profile uses TIR's 10 Å Cα patch
+extraction, pDockQ2 confidence, and chemical feasibility. Its topology calls
+use heavy-atom residue-pair contacts at 4.5 Å within the current patch.
+
+Ubc13 α1 is the unique DSSP α helix before the first β strand. The modeled
+prefix must have uninterrupted DSSP assignments. The RING core requires a
+unique pair of neighboring antiparallel β strands with an upstream `CxxC`
+and a following α helix. The loop starts one residue before the first
+cysteine and ends just before β1. The first cysteine is four to nine positions
+before β1. The central helix has at least five residues and starts within
+five sequence positions of the end of β2. A downstream strand paired with
+either core strand is reported when present. Additional secondary structure
+around the core is allowed.
+
+`Canonical` requires at least two distinct Ubc13 α1 residues contacting at
+least two distinct RING loop-1 residues, plus at least two distinct RING
+central-helix residues contacting Ubc13 outside α1 in the same patch. `Variant`
+requires two distinct α1 residues contacting the RING chain when the complete
+RING footprint is unresolved or unsupported. `Atypical` requires a resolved
+α1 with zero contacts and at least two contacting residues on each chain.
+Unresolved α1 or sparse contacts without a verified α1 footprint yield a blank
+interface call.
+
+`candidate face` reports `Ubc alpha1` and `RING loop 1 + central alpha` on
+the supported chain rows. `face status` reports assignment or the reason a
+face is blank. `ring_ubc_spans` lists inclusive residue ranges.
+`ring_ubc_contacts` counts distinct residues. On the RING side, `loop1` and
+`alpha1_to_loop1` count the two partners of the loop-1 contact, and `alpha`
+counts central-helix residues contacting Ubc13 outside α1. On the Ubc13
+side, `alpha1` counts residues contacting the RING chain.
+
+The reference footprint occurs in [3HCT](https://www.rcsb.org/structure/3HCT)
+chains A/B and [3HCU](https://www.rcsb.org/structure/3HCU) chains A/B and C/D.
+
 ## Death-family profile
 
 The death profile accepts DD, DED, and CARD on either side. It detects patches at
