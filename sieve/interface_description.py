@@ -128,17 +128,28 @@ def secondary_structure(model, cif, executable):
                               'unassigned_residues': [f'{c}:{r}' for c, r in sorted(expected - set(codes))]}
 
 
-def sasa_burial(model, chains, points):
-    """Rigid separation SASA, all residues retained; no mutation or relaxation."""
+def sasa_burial(model, chains, points, *, partner_selections=None):
+    """Rigid separation SASA with full own-chain context and optional partner masks."""
     pair = copy.deepcopy(model)
     for chain in list(pair):
         if chain.id not in chains:
             pair.detach_child(chain.id)
     sr = ShrakeRupley(n_points=points, probe_radius=1.4)
-    sr.compute(pair, level='A')
-    bound = {(c.id, r.id, a.name): float(a.sasa) for c in pair for r in c for a in r}
+    if partner_selections is None:
+        sr.compute(pair, level='A')
+        bound = {(c.id, r.id, a.name): float(a.sasa) for c in pair for r in c for a in r}
     result = {}
     for chain in pair:
+        if partner_selections is not None:
+            bound_pair = copy.deepcopy(pair)
+            for partner in bound_pair:
+                if partner.id != chain.id:
+                    for residue in list(partner):
+                        if 'CA' not in residue or residue.id[1] not in partner_selections[partner.id]:
+                            partner.detach_child(residue.id)
+            sr.compute(bound_pair, level='A')
+            bound = {(chain.id, r.id, a.name): float(a.sasa)
+                     for r in bound_pair[chain.id] for a in r}
         sr.compute(chain, level='A')
         for r in protein_residues(chain):
             values = [(a, float(a.sasa) - bound[(chain.id, r.id, a.name)]) for a in r]

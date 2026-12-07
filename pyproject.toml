@@ -22,3 +22,6 @@ dev = [
 where = ["."]
 include = ["sieve", "sieve.interface", "scripts"]
 namespaces = true
+
+[tool.setuptools.package-data]
+"sieve.interface" = ["monoub_nzf_reference.json"]

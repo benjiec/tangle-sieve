@@ -111,12 +111,13 @@ class PatchDescriptions:
         print('  Codes: H alpha, G 3₁₀, I pi, E strand, B isolated beta bridge, P polyproline; T/S/– loop; ? unassigned.', file=stream)
         print(file=stream)
 
-    def describe(self, row, *, context=None, tight_contacts=None):
+    def describe(self, row, *, context=None, tight_contacts=None, full_chain_context=False):
         """One descriptor calculation shared by TSV and human-readable summaries."""
         key = (row['source'], row['model'])
         chains = (row['chain 1'], row['chain 2'])
         context_key = tuple(frozenset(context[c]) for c in chains) if context is not None else None
-        cache_key = (*key, *chains, row['interface residues 1'], row['interface residues 2'], context_key)
+        cache_key = (*key, *chains, row['interface residues 1'], row['interface residues 2'],
+                     context_key, full_chain_context)
         if cache_key in self.details:
             return self.details[cache_key]
         model, codes, segments, _ = self.models[key]
@@ -129,6 +130,9 @@ class PatchDescriptions:
                 self.pairs[pair_key] = (atom_interactions(model, chains, self.options),
                                        sasa_burial(model, chains, self.options.sasa_points))
             interactions, burial = self.pairs[pair_key]
+        elif full_chain_context:
+            interactions = atom_interactions(model, chains, self.options, selections=context)
+            burial = sasa_burial(model, chains, self.options.sasa_points, partner_selections=context)
         else:
             pair = deepcopy(model)
             for chain in list(pair):

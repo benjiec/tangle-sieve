@@ -46,8 +46,8 @@ face or pose on the corresponding chain row. All profiles use `High`,
 `chemical feasibility`. Both fields use `NULL` for unavailable calls.
 
 All profiles use the unrounded `pDockQ2 max` for `confidence`. The shared
-thresholds are `High` at 0.70 or higher, `Medium` from 0.50 to below 0.70,
-`Low` from 0.23 to below 0.50, and `Reject` below 0.23.
+thresholds are `High` at 0.60 or higher, `Medium` from 0.30 to below 0.60,
+`Low` from 0.15 to below 0.30, and `Reject` below 0.15.
 
 Shared measurements include per-partner burial, tight-contact residue counts
 at 4.5 Å, region mean pLDDT, and Cα distance summaries. `contact basis`
@@ -142,6 +142,88 @@ side, `alpha1` counts residues contacting the RING chain.
 
 The reference footprint occurs in [3HCT](https://www.rcsb.org/structure/3HCT)
 chains A/B and [3HCU](https://www.rcsb.org/structure/3HCU) chains A/B and C/D.
+
+## Loop-linked coiled-coil profile
+
+Use `Domain Type` value `coil` for both chains. The exported `interface_family`
+is `loop_linked_coiled_coil`. Each discovery patch has two rows. The
+`candidate face` lists participating DSSP α-helices by model residue number.
+On a multi-helix face, the connector must have continuous peptide bonds and
+be assigned as a loop, turn, bend, or polyproline II. A resolved intervening helix, strand, or
+β-bridge fails the connector rule. `face status` gives the assignment or reason
+for failure and lists the contacting helix partners, directions, and angles.
+
+Each substantial helix pair requires at least 14 residues per helix, four
+contacting residues per side at 4.5 Å heavy-atom distance, and 10 Å of contact
+span per helix. Directions are parallel at 30° or less and antiparallel at
+150° or more. The profile groups connected contacts with at least 10 Å of
+common axial overlap. Contacts on separate stretches can belong to the same
+discovery patch.
+
+`Canonical` requires repeated complementary knobs-into-holes packing in
+each region and a qualifying connector wherever one is needed. In a shared
+region, the packing must connect all participating helices. `Variant` covers
+partial complementary packing on a single region or a mixture of complete and
+incomplete packing across regions. Resolved off-axis contacts, structured
+connectors, or inadequate packing can yield `Atypical`. Sparse contacts and
+missing assignments or atoms that could change the call leave it blank.
+
+The profile discovers patches at 10 Å Cα distance, then scores pDockQ2 at
+8 Å Cα distance on the combined helical contact footprint. It calculates
+domain–domain chemical feasibility on that footprint with full-chain burial
+context. Confidence and chemistry are independent of the interface label.
+
+## monoUb–NZF profile
+
+Use `Domain Type` values `mono_Ub` for one ubiquitin moiety and `TAB2_NZF`
+for a TAB2/3-like NZF. The exported `interface_family` is `monoub_nzf`.
+TAB2 may be an isolated domain or a full-length protein.
+
+```sh
+alphafold-interface.py predictions.zip --chains A B \
+  --domain A:mono_Ub --domain B:TAB2_NZF --output monoub_nzf.tsv
+```
+
+The profile discovers patches at 10 Å Cα distance and scores pDockQ2 at 8 Å
+using the mapped domains within each patch. The pose call uses minimum
+heavy-atom residue-pair distances to identify a face. Sequence alignment maps
+the reference positions to the input, and the four NZF cysteines are required.
+DSSP codes are recorded when available.
+
+- `Canonical` requires both TAB2-equivalent anchors (674/44 and 675/44)
+  within 4.5 Å and at least half of the 17 recurrent distal-face pairs.
+- `Variant` includes an assigned proximal-like face. It requires at least
+  half of its 17 recurrent pairs and one tight contact from each proximal
+  anchor group (678/44 or 681/44, and 685/46 or 685/47). A distal footprint
+  with the same minimum recovery and one tight anchor also qualifies if the
+  other anchor is within 5.5 Å. Its status is `partial footprint`.
+- `Atypical` requires at least five tight pairs across three residues per
+  domain, zero tight anchors, and less than one quarter of the recurrent pairs
+  for each known face.
+- Blank covers unresolved mappings, missing anchor atoms that prevent a call,
+  sparse footprints, competing face assignments, and patches confined to TAB2
+  flanking regions.
+
+An assigned distal pose reports `NZF distal` and `Ub Ile44 patch (distal-like)`
+on the respective chain rows. An assigned proximal pose reports `NZF proximal`
+and `Ub Ile44 patch (proximal-like)`. Audit fields include mapped spans and
+secondary structure, the reference set, anchor distances, and contact recall
+for both faces. Matched and missing pairs refer to the assigned face or, for
+unassigned rows, the face with higher recall. If those recalls tie, the list
+describes the distal face. Core pairs use reference numbering. Flanking pairs
+use input numbering. Both list the NZF residue first.
+
+The shared chemical feasibility rule runs on the mapped patch. Burial retains
+each full chain as its own structural context and counts occlusion by the
+mapped partner selection. Flanking contacts are available for audit. The
+reference contacts come from both faces of bound diubiquitin.
+`Canonical` describes distal face agreement. MonoUb affinity and K63 linkage require
+separate evidence.
+
+The recurrent pairs come from
+[3A9J](https://www.rcsb.org/structure/3A9J), [2WWZ](https://www.rcsb.org/structure/2WWZ),
+and two copies in [2WX0](https://www.rcsb.org/structure/2WX0).
+[3A9K](https://www.rcsb.org/structure/3A9K) is a held-out TAB3 structure.
 
 ## Death-family profile
 

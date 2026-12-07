@@ -41,10 +41,10 @@ class SharedResultTests(unittest.TestCase):
         self.assertIsNone(pdockq2_confidence({}))
         for score, expected in (
             (None, None), (float('nan'), None), (float('inf'), None),
-            (float('-inf'), None), ('0.70', None),
-            (0, 'Reject'), (0.229999, 'Reject'), (0.23, 'Low'),
-            (0.499999, 'Low'), (0.50, 'Medium'), (0.699999, 'Medium'),
-            (0.70, 'High'), (1, 'High'),
+            (float('-inf'), None), ('0.60', None),
+            (0, 'Reject'), (0.149999, 'Reject'), (0.15, 'Low'),
+            (0.299999, 'Low'), (0.30, 'Medium'), (0.599999, 'Medium'),
+            (0.60, 'High'), (1, 'High'),
         ):
             with self.subTest(score=score):
                 self.assertEqual(pdockq2_confidence({'pDockQ2 max': score}), expected)
@@ -316,8 +316,8 @@ class PipelineTests(unittest.TestCase):
                                         chains=('A', 'B'), selected_model=1)
         leaf, = metrics.leaves()
         for score, area, expected in (
-            (0.40, 999, 'Low'), (0.40, 1000, 'Low'),
-            (0.70, None, 'High'), (None, 999, 'NULL'),
+            (0.40, 999, 'Medium'), (0.40, 1000, 'Medium'),
+            (0.60, None, 'High'), (None, 999, 'NULL'),
         ):
             with self.subTest(score=score, area=area), patch.object(
                 PatchMetrics, 'leaves', return_value=[{

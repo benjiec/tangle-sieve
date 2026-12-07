@@ -2,7 +2,7 @@
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from sieve.interface import death, domain, ring_ubc, tir, traf_slim
+from sieve.interface import coiled_coil, death, domain, monoub_nzf, ring_ubc, tir, traf_slim
 from sieve.interface.measurements import pdockq2_confidence
 
 
@@ -34,6 +34,12 @@ INTERFACES = (
     InterfaceProfile('ring_ubc', ring_ubc.RING_DOMAINS, ring_ubc.UBC_DOMAINS, ring_ubc.extract,
                      pdockq2_confidence, domain.feasibility, ring_ubc.classify_interface,
                      side_fields=ring_ubc.SIDE_FIELDS),
+    InterfaceProfile('monoub_nzf', monoub_nzf.NZF_DOMAINS, monoub_nzf.UB_DOMAINS, monoub_nzf.extract,
+                     pdockq2_confidence, monoub_nzf.feasibility, monoub_nzf.classify_interface,
+                     monoub_nzf.COLUMNS, monoub_nzf.SIDE_FIELDS),
+    InterfaceProfile('loop_linked_coiled_coil', coiled_coil.DOMAINS, coiled_coil.DOMAINS, coiled_coil.extract,
+                     pdockq2_confidence, coiled_coil.feasibility, coiled_coil.classify_interface,
+                     side_fields=('face status',)),
 )
 
 
