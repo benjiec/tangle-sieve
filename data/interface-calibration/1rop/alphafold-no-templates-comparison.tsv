@@ -1,0 +1,6 @@
+model	seed	server_ranking_score	iptm	ptm	pDockQ2_max	confidence	chemical_feasibility	interface	buried_area_A2	steric_clash_residue_pairs	reference_contacts	predicted_contacts_on_resolved_positions	recovered_contacts	contact_recall	contact_precision	predicted_contacts_involving_unresolved_positions	dimer_CA_RMSD_A
+0	580330178	0.85	0.780000	0.800000	0.796946	High	true	Canonical	2036.536071	0	80	66	62	0.775000	0.939394	0	0.527160
+1	580330178	0.83	0.790000	0.810000	0.883026	High	true	Canonical	2313.563507	1	80	78	71	0.887500	0.910256	0	0.563201
+2	580330178	0.8	0.800000	0.810000	0.878954	High	true	Variant	1905.699340	1	80	79	70	0.875000	0.886076	0	0.493860
+3	580330178	0.8	0.790000	0.810000	0.871582	High	true	Canonical	1861.263659	0	80	70	66	0.825000	0.942857	0	0.469436
+4	580330178	0.8	0.800000	0.810000	0.891301	High	true	Canonical	2017.901945	0	80	70	63	0.787500	0.900000	0	0.518193
