@@ -13,6 +13,7 @@ from sieve.alphafold_secondary import find_dssp
 from sieve.interface.registry import INTERFACES, resolve
 from sieve.interface.results import RESULT_COLUMNS, result_fields
 from sieve.interface import traf_slim
+from sieve.interface.experimental import experimental_record
 
 SIDE_FIELDS = {
     'sequence name': 'sequence name {side}',
@@ -53,11 +54,15 @@ def manifest_rows(groups, locator):
 
 def evaluate_model(locator, number, request, *, groups, domain_table, overrides,
                    chains, full_data, dssp, error, motif_windows=None, traf_thresholds=None,
-                   math_windows=None, evaluated_profiles=None):
+                   math_windows=None, evaluated_profiles=None, experimental=False):
     seeds, model_scores = {}, {}
-    record, = input_models(
-        locator, full_data, selected_model=number, model_seeds=seeds, model_scores=model_scores,
-    )
+    if experimental:
+        record = experimental_record(locator)
+        seeds[(record[0], '')] = None
+    else:
+        record, = input_models(
+            locator, full_data, selected_model=number, model_seeds=seeds, model_scores=model_scores,
+        )
     parsed = parse_model(record[2], record[3])
     residues, _ = parsed
     if chains and any(chain not in residues for chain in chains):
@@ -138,7 +143,7 @@ def evaluate_model(locator, number, request, *, groups, domain_table, overrides,
 
 def run(requests, output, *, manifest=None, domain_file=None, domains=(), chains=None,
         full_data=None, dssp=None, stderr=None, motif_windows=(), traf_thresholds=(),
-        math_windows=()):
+        math_windows=(), experimental=False):
     stderr = sys.stderr if stderr is None else stderr
     if chains is not None and (len(chains) != 2 or chains[0] == chains[1]):
         raise ValueError('--chains requires two distinct chains')
@@ -154,6 +159,10 @@ def run(requests, output, *, manifest=None, domain_file=None, domains=(), chains
             'or both --manifest and --domain-file'
         )
     requests = list(requests)
+    if experimental and (manifest or domain_file or full_data or not explicit_mapping):
+        raise ValueError('--experimental requires explicit --chains and --domain, without fold metadata')
+    if experimental and any(request.model_id is not None for request in requests):
+        raise ValueError('--experimental expects prepared single-model CIFs, without model selectors')
     target = Path(output).resolve()
     protected = {Path(path).resolve() for path in (manifest, domain_file, full_data) if path}
     protected.update(Path(request.locator.split('::', 1)[0]).resolve() for request in requests)
@@ -175,7 +184,8 @@ def run(requests, output, *, manifest=None, domain_file=None, domains=(), chains
     evaluated_profiles = set()
     seen = set()
     for request in requests:
-        for locator, number in jobs_for(request, error):
+        jobs = [(str(Path(request.locator).resolve()), None)] if experimental else jobs_for(request, error)
+        for locator, number in jobs:
             key = locator, number
             if key in seen:
                 continue
@@ -186,6 +196,7 @@ def run(requests, output, *, manifest=None, domain_file=None, domains=(), chains
                     overrides=overrides, chains=chains, full_data=full_data,
                     dssp=executable, error=error, motif_windows=windows, traf_thresholds=thresholds,
                     math_windows=math_regions, evaluated_profiles=evaluated_profiles,
+                    experimental=experimental,
                 ))
             except ERRORS as exc:
                 error(f'{locator} model {number}: {exc}')

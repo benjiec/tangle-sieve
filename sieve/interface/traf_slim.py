@@ -393,12 +393,13 @@ def extract(locator, chains, *, record, seeds, model_scores, dssp, domains,
     motif = select_window(peptide, explicit_motif) if explicit_motif else peptide
 
     seed = seeds.get((source, model_id))
-    try:
-        composition = list(chain_compositions(cif, data.get('_job_request')).values())
-    except (ValueError, KeyError):
-        if '_entity_poly_seq.' in cif or data.get('_job_request', {}).get('sequences'):
-            raise
-        composition = []
+    composition = []
+    if not data.get('_experimental'):
+        try:
+            composition = list(chain_compositions(cif, data.get('_job_request')).values())
+        except (ValueError, KeyError):
+            if '_entity_poly_seq.' in cif or data.get('_job_request', {}).get('sequences'):
+                raise
     sequence = sequence_id(composition) if composition else None
     fold = (data['_assembly']['fold_id'] if '_assembly' in data
             else fold_id(seed, composition) if seed is not None and composition else None)
@@ -425,6 +426,8 @@ def extract(locator, chains, *, record, seeds, model_scores, dssp, domains,
                    traf_polar_loop=residue_span(groove.loop), traf_pocket=residue_span(groove.pocket))
     if '_assembly' in data:
         row['confidence origin'] = 'inherited per-chain values; no assembled confidence'
+    if data.get('_experimental'):
+        row['confidence origin'] = 'experimental coordinates; confidence unavailable'
     if not scoring_region:
         row['traf_status'] = ('missing MATH window coordinates' if explicit_math
                               else 'complete terminal MATH topology unresolved')

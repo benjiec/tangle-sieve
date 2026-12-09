@@ -109,6 +109,15 @@ def _pdockq2(normalized_pae, interface_plddt):
 
 
 def parse_model(cif_text, full_data):
+    if full_data.get('_experimental'):
+        from sieve.interface.experimental import load_prepared_model
+
+        model = load_prepared_model(cif_text)
+        return {
+            chain.id: [Residue(chain.id, residue.id[1], -1, None, tuple(map(float, residue['CA'].coord)))
+                       for residue in chain if 'CA' in residue]
+            for chain in model
+        }, None
     if '_assembly' in full_data:
         metadata = full_data['_assembly']
         structure = MMCIFParser(QUIET=True).get_structure('assembled', io.StringIO(cif_text))

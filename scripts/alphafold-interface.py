@@ -18,7 +18,10 @@ def main(argv=None):
                         help='explicit domain assignment, repeatable')
     parser.add_argument('--domain-file', '--domains', help='TSV with Sequence Name and Domain Type columns')
     parser.add_argument('--manifest', help='manifest mapping fold locators and chains to sequence names')
-    parser.add_argument('--full-data', help='matching confidence JSON for direct CIF input')
+    confidence_input = parser.add_mutually_exclusive_group()
+    confidence_input.add_argument('--full-data', help='matching confidence JSON for direct CIF input')
+    confidence_input.add_argument('--experimental', action='store_true',
+                                  help='score a prepared experimental mmCIF without AlphaFold confidence')
     parser.add_argument('--dssp', help='mkdssp executable')
     parser.add_argument('--motif-window', action='append', default=[], metavar='CHAIN:START-END',
                         help='TRAF-binding motif residues, inclusive, repeatable across chains')
@@ -32,7 +35,7 @@ def main(argv=None):
         return run(requests, args.output, manifest=args.manifest, domain_file=args.domain_file,
                    domains=args.domain, chains=args.chains, full_data=args.full_data, dssp=args.dssp,
                    motif_windows=args.motif_window, traf_thresholds=args.traf_threshold,
-                   math_windows=args.math_window)
+                   math_windows=args.math_window, experimental=args.experimental)
     except (*ERRORS, csv.Error) as error:
         parser.error(str(error))
 

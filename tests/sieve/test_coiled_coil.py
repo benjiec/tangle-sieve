@@ -14,6 +14,7 @@ from Bio.PDB import MMCIFIO, PDBParser
 from sieve.alphafold_interface import COLUMNS, run
 from sieve.alphafold_result_format import PatchInput
 from sieve.interface import coiled_coil as coil
+from sieve.interface.experimental import load_prepared_model
 from sieve.interface.registry import resolve
 
 
@@ -189,6 +190,12 @@ class CoiledCoilTests(TestCase):
                     reader = csv.DictReader(f, delimiter='\t')
                     self.assertEqual(reader.fieldnames, [*COLUMNS, 'face status'])
                     outputs.append(list(reader))
+            codes['B', 30] = 'T'
+            with patch('sieve.patch_description_summary.load_secondary', return_value=original):
+                self.assertEqual(run([PatchInput(str(source))], output, chains=('A', 'B'),
+                                     domains=('A:coil', 'B:coil'), experimental=True), 0)
+            with output.open() as f:
+                experimental = list(csv.DictReader(f, delimiter='\t'))
         for rows, label in zip(outputs, ('Canonical', 'Atypical')):
             self.assertEqual(len(rows), 2)
             self.assertEqual(len({r['patch_id'] for r in rows}), 1)
@@ -198,3 +205,39 @@ class CoiledCoilTests(TestCase):
         for first, second in zip(*outputs):
             for column in ('confidence', 'chemical feasibility', 'pDockQ2 to partner'):
                 self.assertEqual(first[column], second[column])
+        for predicted, observed in zip(outputs[0], experimental, strict=True):
+            for column in ('patch_id', 'chain', 'region', 'contact count', 'tight-contact residues',
+                           'total buried surface area', 'nonpolar contacts', 'steric overlap candidates',
+                           'chemical feasibility', 'interface', 'candidate face', 'face status'):
+                self.assertEqual(predicted[column], observed[column], column)
+            self.assertNotEqual(predicted['confidence'], 'NULL')
+            self.assertEqual(observed['confidence'], 'NULL')
+            for column in ('region mean pLDDT', 'pDockQ2 to partner', 'iptm', 'ptm'):
+                self.assertEqual(observed[column], '', column)
+
+    def test_experimental_input_validation(self):
+        model = structure('1ROP')[0]
+
+        def text_for_model():
+            writer = MMCIFIO()
+            writer.set_structure(model)
+            stream = StringIO()
+            writer.save(stream)
+            return stream.getvalue()
+
+        model['A'].detach_child((' ', 2, ' '))
+        model['A'][3].detach_child('CB')
+        loaded = load_prepared_model(text_for_model())
+        self.assertEqual([residue.id[1] for residue in loaded['A']][:3], [1, 3, 4])
+        self.assertNotIn('CB', loaded['A'][3])
+        model['A'][3].id = (' ', 3, 'A')
+        with self.assertRaisesRegex(ValueError, 'expected construct numbering'):
+            load_prepared_model(text_for_model())
+        model['A'][(' ', 3, 'A')].id = (' ', 3, ' ')
+        model['A'][3].resname = 'MSE'
+        with self.assertRaisesRegex(ValueError, 'unsupported experimental residue'):
+            load_prepared_model(text_for_model())
+        model['A'][3].resname = 'LYS'
+        model['A'][3]['CA'].set_altloc('A')
+        with self.assertRaisesRegex(ValueError, 'choose a conformer'):
+            load_prepared_model(text_for_model())

@@ -301,7 +301,12 @@ def analyze(path, full_data=None, options=None, chains=None, summary_targets=Non
     compositions = {}
     records = model_records if model_records is not None else input_models(path, full_data, model_scores=model_scores, model_seeds=seeds, selected_model=selected_model)
     for source, model, cif, data in records:
-        if fold_ids is not None or sequence_ids is not None:
+        if data.get('_experimental'):
+            if sequence_ids is not None:
+                sequence_ids[source] = None
+            if fold_ids is not None:
+                fold_ids[source] = None
+        elif fold_ids is not None or sequence_ids is not None:
             try:
                 sequences = list(chain_compositions(cif, data.get('_job_request')).values())
                 composition = sequence_id(sequences)
@@ -348,6 +353,8 @@ def analyze(path, full_data=None, options=None, chains=None, summary_targets=Non
             row.update(source=source, model='' if model is None else model)
             if '_assembly' in data:
                 row['confidence origin'] = 'inherited per-chain values; no assembled confidence'
+            if data.get('_experimental'):
+                row['confidence origin'] = 'experimental coordinates; confidence unavailable'
             rows.append(row)
     return rows
 
