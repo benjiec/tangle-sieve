@@ -1,0 +1,23 @@
+case	model	patch label	confidence	chemical feasibility	interface	total buried surface area	pDockQ2 max	tight-contact residues 1	tight-contact residues 2
+1rop-crystal	1	p1	NULL	true	Canonical	2154.78		26	26
+1rop-af	0	p1	High	true	Canonical	2036.54	0.796946	23	23
+1rop-af	1	p1	High	true	Canonical	2313.56	0.883026	27	27
+1rop-af	2	p1	High	true	Variant	1905.70	0.878954	23	23
+1rop-af	3	p1	High	true	Canonical	1861.26	0.871582	22	23
+1rop-af	4	p1	High	true	Canonical	2017.90	0.891301	23	23
+3mop-crystal	1	p1	NULL	false	Variant	956.86		9	13
+3mop-af	0	p1	High	true	Variant	1074.39	0.937148	11	15
+3mop-af	1	p1	High	true	Variant	1036.75	0.936967	10	15
+3mop-af	2	p1	High	true	Variant	1076.77	0.936397	11	15
+3mop-af	3	p1	High	true	Variant	1069.59	0.935698	11	15
+3mop-af	4	p1	High	true	Variant	1059.17	0.934207	11	15
+7csq-nmr	1	p1	NULL	true	Variant	1169.65		14	11
+7csq-nmr	2	p1	NULL	true	Canonical	1305.40		13	14
+7csq-nmr	3	p1	NULL	true	Variant	1287.17		13	12
+7csq-nmr	4	p1	NULL	true	Variant	1248.63		13	11
+7csq-nmr	5	p1	NULL	true	Variant	1215.87		13	11
+7csq-nmr	6	p1	NULL	true	Variant	1259.86		13	14
+7csq-nmr	7	p1	NULL	true	Variant	1192.37		13	12
+7csq-nmr	8	p1	NULL	true	Variant	1062.55		12	10
+7csq-nmr	9	p1	NULL	true	Variant	1267.38		13	13
+7csq-nmr	10	p1	NULL	true	Variant	1209.48		13	13
