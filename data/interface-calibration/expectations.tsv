@@ -21,3 +21,34 @@ case	model	patch label	confidence	chemical feasibility	interface	total buried su
 7csq-nmr	8	p1	NULL	true	Variant	1062.55		12	10
 7csq-nmr	9	p1	NULL	true	Variant	1267.38		13	13
 7csq-nmr	10	p1	NULL	true	Variant	1209.48		13	13
+2n97-nmr	1	p1	NULL	false	Variant	1111.52		14	13
+2n97-nmr	2	p1	NULL	true	Variant	1135.89		14	14
+2n97-nmr	3	p1	NULL	false	Variant	915.03		10	11
+2n97-nmr	4	p1	NULL	false	Variant	958.01		11	12
+2n97-nmr	5	p1	NULL	false	Variant	1049.02		12	15
+2n97-nmr	6	p1	NULL	false	Variant	934.97		13	12
+2n97-nmr	7	p1	NULL	true	Variant	1071.01		14	14
+2n97-nmr	8	p1	NULL	false	Variant	969.29		12	12
+2n97-nmr	9	p1	NULL	false	Variant	1140.36		15	14
+2n97-nmr	10	p1	NULL	false	Variant	994.88		13	14
+2of5-crystal	1	p1	NULL	false	Canonical	503.06		5	5
+2n97-af	0	p1	Medium	true	Canonical	2907.680116	0.504815	32	32
+2n97-af	1	p1	Medium	false	Canonical	3091.543454	0.442516	34	34
+2n97-af	2	p1	Low	false	Canonical	3245.179278	0.284757	32	32
+2n97-af	3	p1	Reject	false	Canonical	3264.720974	0.131146	36	37
+2n97-af	4	p1	Reject	false	Canonical	3124.514998	0.070954	35	35
+2of5-af	0	p1	High	true		973.214898	0.912515	11	13
+2of5-af	1	p1	High	true		916.729486	0.916568	9	12
+2of5-af	2	p1	High	true		982.707204	0.914218	13	13
+2of5-af	3	p1	High	false		961.954204	0.915830	11	13
+2of5-af	4	p1	High	true		999.704613	0.908868	14	13
+2n97-af-templates	0	p1	Medium	true	Canonical	5339.204207	0.305068	54	54
+2n97-af-templates	1	p1	Low	true	Canonical	5124.555349	0.268893	51	51
+2n97-af-templates	2	p1	Medium	false	Canonical	5421.302269	0.387475	57	57
+2n97-af-templates	3	p1	Reject	true	Canonical	5213.906276	0.086127	53	53
+2n97-af-templates	4	p1	Low	false	Canonical	5635.902034	0.215847	54	53
+2of5-af-trimmed2-templates	0	p1	High	true	Variant	969.276723	0.908860	12	13
+2of5-af-trimmed2-templates	1	p1	High	true	Canonical	992.244561	0.919920	13	13
+2of5-af-trimmed2-templates	2	p1	High	true	Variant	946.011370	0.912333	12	11
+2of5-af-trimmed2-templates	3	p1	High	true	Variant	974.362391	0.913004	12	12
+2of5-af-trimmed2-templates	4	p1	High	true	Variant	982.922466	0.899129	9	13

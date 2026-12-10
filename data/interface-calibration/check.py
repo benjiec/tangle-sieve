@@ -25,6 +25,12 @@ CASES = {
     '3mop-crystal': ('3mop/3mop-prepared.cif', ('C', 'G'), 'DD'),
     '3mop-af': ('3mop/fold_3mop_myd88_c_3mop_irak_g.zip', ('A', 'B'), 'DD'),
     '7csq-nmr': ('7csq/7csq-source.cif.gz', ('A', 'B'), 'DD'),
+    '2n97-nmr': ('2n97/2n97-source.cif.gz', ('A', 'B'), 'DD'),
+    '2n97-af': ('2n97/fold_2n97_p75ntr_2n97_p75ntr.zip', ('A', 'B'), 'DD'),
+    '2n97-af-templates': ('2n97/fold_2n97_p75ntr_2n97_p75ntr_template.zip', ('A', 'B'), 'DD'),
+    '2of5-crystal': ('2of5/2of5-prepared.cif', ('D', 'K'), 'DD'),
+    '2of5-af': ('2of5/fold_2of5_pidd1_k_2of5_raidd_d.zip', ('A', 'B'), 'DD'),
+    '2of5-af-trimmed2-templates': ('2of5/fold_2of5_pidd1_k_2of5_raidd_d_trimmed2_template.zip', ('A', 'B'), 'DD'),
 }
 EXACT_FIELDS = ('confidence', 'chemical feasibility', 'interface')
 TOLERANCES = {'total buried surface area': 2.0, 'pDockQ2 max': 0.005}
@@ -54,9 +60,10 @@ def expectations(path):
 
 def prepare_ensemble(source, target):
     """Write each deposited NMR conformer as a single-model heavy-atom CIF."""
+    entry = source.name.removesuffix('-source.cif.gz')
     parser = MMCIFParser(auth_chains=False, auth_residues=False, QUIET=True)
     with gzip.open(source, 'rt') as stream:
-        ensemble = parser.get_structure('7CSQ', stream)
+        ensemble = parser.get_structure(entry.upper(), stream)
     prepared = {}
     for model in ensemble:
         conformer = str(model.serial_num)
@@ -65,7 +72,7 @@ def prepare_ensemble(source, target):
             for atom in list(residue):
                 if atom.element in ('H', 'D'):
                     residue.detach_child(atom.id)
-        path = target / f'7csq-conformer-{conformer}.cif'
+        path = target / f'{entry}-conformer-{conformer}.cif'
         writer = MMCIFIO()
         writer.set_structure(model)
         writer.save(str(path))
