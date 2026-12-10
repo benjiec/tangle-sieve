@@ -247,7 +247,7 @@ def score_patch(row, descriptions, mapped, parsed):
     patch.update(metrics)
     nearest = min(float(first['CA'] - second['CA']) for first in selections[0] for second in selections[1])
     patch['monoub_nzf_chemistry_ca_min'] = nearest
-    patch['_monoub_nzf_feasibility'] = domain.feasibility({**metrics, 'contact distance min': nearest})
+    patch['_monoub_nzf_feasibility'] = domain.feasibility(metrics)
     return patch
 
 

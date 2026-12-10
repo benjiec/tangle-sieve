@@ -57,6 +57,13 @@ by heavy-atom distance. Death and TIR select pairs by Cα distance.
 independent scoring selection. Interface structure comes from DSSP, with
 unassigned positions marked in the summary.
 
+The shared domain–domain feasibility rule vetoes a patch when nonpolar contact
+density is at most 0.4 pairs per 100 Å², either partner has fewer than two
+residues in 4.5 Å interchain heavy-atom contacts, and there is no salt bridge
+candidate within 4 Å. Three or more steric overlap candidates independently
+veto the patch. An unavailable heavy-atom footprint leaves feasibility
+unavailable unless the steric veto already applies.
+
 Hydrogen-bond candidates are counted by atom pair. The shared qualified
 bond columns use a donor–hydrogen–acceptor angle of at least 120° and
 report unresolved donor geometry separately. The new nonpolar, salt, and

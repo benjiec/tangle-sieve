@@ -349,10 +349,7 @@ def score_patch(row, descriptions, parsed):
     metrics = descriptions.describe({**row, **selection}, context=scope, tight_contacts=tight,
                                     full_chain_context=True)['metrics']
     patch.update(metrics)
-    model = structure[0]
-    nearest = min(float(model[chains[0]][a]['CA'] - model[chains[1]][b]['CA'])
-                  for a in ids[0] for b in ids[1])
-    patch['_coiled_coil_feasibility'] = domain.feasibility({**metrics, 'contact distance min': nearest})
+    patch['_coiled_coil_feasibility'] = domain.feasibility(metrics)
     return patch
 
 

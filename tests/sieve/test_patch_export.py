@@ -9,6 +9,20 @@ from tests.sieve.test_alphafold_pdockq2_patches import CIF, DATA
 
 
 class ExportTests(unittest.TestCase):
+    def test_tight_contact_counts_use_heavy_atoms_at_the_cutoff(self):
+        for z, expected in ((2.5, 1), (2.49, 0)):
+            with self.subTest(side_chain_z=z):
+                atom = f'ATOM 3 C CB . ALA A 1 1 ? 0 0 {z} 1 90 1 A 1\n'
+                cif = CIF.replace('#\n', atom + '#\n')
+                descriptions = PatchDescriptions({('fold', 0): cif}, None)
+                residues, pae = parse_model(cif, DATA)
+                options = Options(min_residues_per_chain=1, min_contacts=1)
+                row = dict(detect_patches(residues, pae, options)[-1], source='fold', model=0)
+                self.assertEqual(row['contact distance min'], 7.0)
+                metrics = descriptions.describe(row)['metrics']
+                self.assertEqual(metrics['tight-contact residues 1'], expected)
+                self.assertEqual(metrics['tight-contact residues 2'], expected)
+
     def test_metrics_strict_patch_scope_dedup_and_zero_area(self):
         descriptions=PatchDescriptions({('fold',0):CIF},None)
         residues,pae=parse_model(CIF,DATA)

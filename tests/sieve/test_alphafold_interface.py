@@ -63,7 +63,7 @@ class DomainFeasibilityTests(unittest.TestCase):
             'nonpolar contacts': 2, 'salt bridge candidates': 2,
             'salt bridge candidate heavy-atom distance min': 3,
             'nominal patch charge difference': -3, 'steric overlap candidates': 1,
-            'contact distance min': 4.5,
+            'tight-contact residues 1': 2, 'tight-contact residues 2': 2,
         }
         self.assertTrue(domain.feasibility(zipper))
         for key in zipper:
@@ -83,26 +83,54 @@ class DomainFeasibilityTests(unittest.TestCase):
         self.assertIsNone(domain.feasibility({**zipper, 'total buried surface area': 0}))
         self.assertIsNone(domain.feasibility({**zipper, 'nominal patch charge difference': '+2 / +3'}))
 
-        for area, cs, contacts, salts, distance, overlaps, ca, expected in (
-            (499, 40, 2, 1, 4, 1, 4.5, False),
-            (500, 40, 2, 1, 4, 1, 4.5, True),  # lateral
-            (600, 40, 5, 0, 5, 1, 4.5, True),  # lateral, density branch
-            (800, 40, 4, 1, 4, 1, 4.5, True),  # cooperative
-            (800, 40, 3, 1, 4, 1, 4.5, False),
-            (800, 40, 7, 0, 5, 1, 4.5, True),  # cooperative, density branch
-            (1000, 40, 4, 0, 4.01, 2, 4.5, True),  # hydrophobic
-            (1000, 40, 4, 0, 4.01, 2, 4.51, False),  # hovering
-            (1000, 40, 4, 0, 4, 2, 4.51, True),
-            (1000, 40, 5, 0, 4, 3, 4.5, False),  # overlaps
-            (1799, 40, 5, 0, 4, 2, 4.5, True),
-            (1800, 40, 5, 0, 4, 2, 4.5, False),
-            (1800, 45, 10, 1, 3.5, 2, 4.5, True),  # clamp
-            (1800, 45, 9, 1, 3.5, 2, 4.5, False),
-            (1800, 45, 11, 0, 5, 2, 4.5, True),  # clamp, density branch
+        for area, cs, contacts, salts, distance, overlaps, expected in (
+            (499, 40, 2, 1, 4, 1, False),
+            (500, 40, 2, 1, 4, 1, True),  # lateral
+            (600, 40, 5, 0, 5, 1, True),  # lateral, density branch
+            (800, 40, 4, 1, 4, 1, True),  # cooperative
+            (800, 40, 3, 1, 4, 1, False),
+            (800, 40, 7, 0, 5, 1, True),  # cooperative, density branch
+            (1000, 40, 4, 0, None, 2, True),  # hydrophobic
+            (1000, 40, 5, 0, None, 3, False),  # overlaps
+            (1799, 40, 5, 0, None, 2, True),
+            (1800, 40, 5, 0, None, 2, False),
+            (1800, 45, 10, 1, 3.5, 2, True),  # clamp
+            (1800, 45, 9, 1, 3.5, 2, False),
+            (1800, 45, 11, 0, 5, 2, True),  # clamp, density branch
         ):
-            with self.subTest(area=area, cs=cs, contacts=contacts, distance=distance, ca=ca):
+            with self.subTest(area=area, cs=cs, contacts=contacts, distance=distance):
                 self.assertIs(domain.feasibility({
                     **zipper, 'total buried surface area': area, 'total C/S contribution percent': cs,
+                    'nonpolar contacts': contacts, 'salt bridge candidates': salts,
+                    'salt bridge candidate heavy-atom distance min': distance,
+                    'steric overlap candidates': overlaps,
+                }), expected)
+
+    def test_hovering_uses_contact_coverage_on_both_chains(self):
+        base = {
+            'total buried surface area': 1000, 'total C/S contribution percent': 40,
+            'nonpolar contacts': 4, 'salt bridge candidates': 0,
+            'salt bridge candidate heavy-atom distance min': None,
+            'nominal patch charge difference': 0, 'steric overlap candidates': 2,
+        }
+        for first, second, contacts, salts, distance, overlaps, ca, expected in (
+            (2, 2, 4, 0, None, 2, 7.0, True),
+            (1, 3, 4, 0, None, 2, 4.0, False),
+            (3, 1, 4, 0, None, 2, 4.0, False),
+            (0, 0, 4, 0, None, 2, 4.0, False),
+            (1, 3, 5, 0, None, 2, 7.0, True),
+            (1, 3, 4, 1, 4.0, 2, 7.0, True),
+            (1, 3, 4, 1, 4.01, 2, 7.0, False),
+            (1, 3, 4, 0, 4.0, 2, 7.0, False),
+            (2, 2, 4, 1, 3.0, 3, 7.0, False),
+            (None, 2, 4, 0, None, 2, 7.0, None),
+            (2, float('nan'), 4, 0, None, 2, 7.0, None),
+            (None, None, 4, 0, None, 3, 7.0, False),
+        ):
+            with self.subTest(first=first, second=second, contacts=contacts, salts=salts,
+                              distance=distance, overlaps=overlaps, ca=ca):
+                self.assertIs(domain.feasibility({
+                    **base, 'tight-contact residues 1': first, 'tight-contact residues 2': second,
                     'nonpolar contacts': contacts, 'salt bridge candidates': salts,
                     'salt bridge candidate heavy-atom distance min': distance,
                     'steric overlap candidates': overlaps, 'contact distance min': ca,
@@ -114,7 +142,7 @@ class DomainFeasibilityTests(unittest.TestCase):
             'nonpolar contacts': 1, 'salt bridge candidates': 0,
             'salt bridge candidate heavy-atom distance min': None,
             'nominal patch charge difference': 2, 'steric overlap candidates': 0,
-            'contact distance min': 5.185086,
+            'tight-contact residues 1': 1, 'tight-contact residues 2': 1,
         }
         self.assertIs(domain.feasibility(patch_row), False)
         self.assertIs(domain.feasibility({**patch_row, 'nonpolar contacts': 5}), True)
