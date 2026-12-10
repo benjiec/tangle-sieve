@@ -84,7 +84,7 @@ def qualify_contacts(model, chains, features):
         ordered = list(residues.values())
         previous.update({right: left for left, right in zip(ordered, ordered[1:])})
     pairs = defaultdict(set)
-    bonds, backbone, uncertain, clashes = set(), set(), set(), set()
+    bonds, backbone, donor_residues, uncertain, clashes = set(), set(), set(), set(), set()
     for item in features:
         first, second = item['residue_1'], item['residue_2']
         atoms = item['atom_1'], item['atom_2']
@@ -112,6 +112,7 @@ def qualify_contacts(model, chains, features):
                 theta = angle(donor.coord - h, acceptor.coord - h)
                 if theta is not None and theta >= 120:
                     bonds.add(key)
+                    donor_residues.add((source.parent.id, source.id[1]))
                     if all(atom in BACKBONE for atom in atoms):
                         backbone.add(key)
     metrics = {
@@ -120,6 +121,8 @@ def qualify_contacts(model, chains, features):
         'steric clash residue pairs': len({(a, b) for a, b, _, _ in clashes - bonds}),
         'backbone hydrogen bonds': len(backbone),
         'side-chain hydrogen bonds': len(bonds - backbone),
+        'qualified hydrogen-bond residue pairs': len({(a, b) for a, b, _, _ in bonds}),
+        'hydrogen-bond donor residues': len(donor_residues),
         'unresolved hydrogen-bond candidates': len(uncertain - bonds),
         'hydrogen-bond atom pairs': ','.join(f'{chains[0]}:{a}/{c}-{chains[1]}:{b}/{d}'
                                              for a, b, c, d in sorted(bonds)),

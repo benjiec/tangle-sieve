@@ -147,6 +147,29 @@ class DomainFeasibilityTests(unittest.TestCase):
         self.assertIs(domain.feasibility(patch_row), False)
         self.assertIs(domain.feasibility({**patch_row, 'nonpolar contacts': 5}), True)
 
+    def test_cooperative_polar_support_requires_residue_pairs_and_distinct_donors(self):
+        patch_row = {
+            'total buried surface area': 800, 'total C/S contribution percent': 40,
+            'nonpolar contacts': 2, 'salt bridge candidates': 0,
+            'nominal patch charge difference': -1, 'steric overlap candidates': 1,
+            'tight-contact residues 1': 3, 'tight-contact residues 2': 2,
+            'qualified hydrogen-bond residue pairs': 3, 'hydrogen-bond donor residues': 3,
+        }
+        self.assertTrue(domain.feasibility(patch_row))
+        for changes in (
+            {'total buried surface area': 799.99},
+            {'total C/S contribution percent': 39.99},
+            {'steric overlap candidates': 2},
+            {'qualified hydrogen-bond residue pairs': 2},
+            {'hydrogen-bond donor residues': 2},
+            {'hydrogen-bond donor residues': None},
+            {'qualified hydrogen-bond residue pairs': float('nan')},
+            {'tight-contact residues 2': 1, 'salt bridge candidates': 1,
+             'salt bridge candidate heavy-atom distance min': 4.0},
+        ):
+            with self.subTest(changes=changes):
+                self.assertFalse(domain.feasibility({**patch_row, **changes}))
+
 
 class DeathTests(unittest.TestCase):
     def test_classification_uses_rule_evidence_and_normalization_defaults(self):

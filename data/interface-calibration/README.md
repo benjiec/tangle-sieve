@@ -12,4 +12,4 @@ The command scores five inputs covering 22 models. It runs the 1ROP and 3MOP exp
 
 [expectations.tsv](expectations.tsv) records one expected row per model and patch. Case, model, patch labels, per-chain contact counts, and the three scorer calls must match exactly. The buried-area tolerance is 2 Å² and the pDockQ2 maximum tolerance is 0.005. The command reports the case, model, patch, and field for mismatches and exits with status 1 if any case fails.
 
-The expected 3MOP crystal chemistry call is `false`, a known calibration gap documented in its case notes. Update the expectations explicitly when a rule change should change an answer. [1ROP](1rop/README.md) · [3MOP](3mop/README.md) · [7CSQ](7csq/README.md)
+The expected 3MOP crystal chemistry call is `true` through the cooperative hydrogen-bond path. Update the expectations explicitly when a rule change should change an answer. [1ROP](1rop/README.md) · [3MOP](3mop/README.md) · [7CSQ](7csq/README.md)

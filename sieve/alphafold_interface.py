@@ -27,7 +27,8 @@ EXTRA_COLUMNS = (
     'contact basis', 'tight-contact cutoff', 'pDockQ2 contact count', 'pDockQ2 distance cutoff',
     'nonpolar residue pairs', 'salt bridge residue pairs', 'steric clash residue pairs',
     'backbone hydrogen bonds', 'side-chain hydrogen bonds', 'unresolved hydrogen-bond candidates',
-    'hydrogen-bond atom pairs', 'iptm', 'ptm', 'interface_family',
+    'hydrogen-bond atom pairs', 'qualified hydrogen-bond residue pairs', 'hydrogen-bond donor residues',
+    'iptm', 'ptm', 'interface_family',
 )
 COLUMNS = (*PATCH_COLUMNS, *SIDE_FIELDS, *EXTRA_COLUMNS, *RESULT_COLUMNS)
 

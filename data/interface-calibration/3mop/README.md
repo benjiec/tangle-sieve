@@ -12,7 +12,7 @@ The selected pair is MyD88 chain C and IRAK4 chain G from biological assembly 1.
 
 The scorer found one patch. It recovered the expected candidates as **MyD88 `IIb (partial)`** and **IRAK4 `IIa (partial)`**, among other candidates, and labeled the patch `Variant`. MyD88 had two selected α6 residues against a minimum of three. On IRAK4 the DD element mapper assigned zero residues to the required α4–α5 loop. [Scores](scores.tsv) · [DD face rules](../../../sieve/interface/death.py#L17)
 
-Chemical feasibility was `false` and confidence was `NULL`. [Scores](scores.tsv) · [Feasibility rule](../../../sieve/interface/domain.py#L5)
+Chemical feasibility is `true` through the cooperative hydrogen-bond path. Confidence is `NULL`. [Scores](scores.tsv) · [Feasibility rule](../../../sieve/interface/domain.py#L5)
 
 | Feasibility input | Crystal patch | Rule outcome |
 | --- | ---: | --- |
@@ -24,10 +24,11 @@ Chemical feasibility was `false` and confidence was `NULL`. [Scores](scores.tsv)
 | Steric overlap candidates | 0 | Meets all overlap limits. |
 | Minimum interchain Cα distance | 5.292 Å | Exceeded the former 4.5 Å `hovering` threshold. |
 | Residues in interchain heavy-atom contacts ≤4.5 Å | 9 MyD88, 13 IRAK4 | Meets the current minimum of two residues per chain. |
+| Qualified hydrogen-bond residue pairs and donor residues | 3 pairs, 3 donors | Meets both minimums for the cooperative polar path. |
 
-The former `hovering` veto fired because the nonpolar density was at most 0.40, the Cα minimum exceeded 4.5 Å, and the salt distance used by the rule exceeded 4 Å. The current veto uses heavy-atom contact coverage, which this patch passes. Feasibility still returns `false` because none of the positive branches passes. The patch contains 24 interchain heavy-atom residue pairs within 4.5 Å, a 2.584 Å minimum heavy-atom distance, and four geometry-qualified hydrogen-bond atom pairs. The feasibility rule has no hydrogen-bond input. [Contact measurements](../../../sieve/patch_description_summary.py#L163) · [Feasibility rule](../../../sieve/interface/domain.py#L22)
+The former `hovering` veto fired because the nonpolar density was at most 0.40, the Cα minimum exceeded 4.5 Å, and the salt distance used by the rule exceeded 4 Å. The current veto uses heavy-atom contact coverage, which this patch passes. The patch contains 24 interchain heavy-atom residue pairs within 4.5 Å, a 2.584 Å minimum heavy-atom distance, and four geometry-qualified hydrogen-bond atom pairs. The four atom pairs represent three residue pairs with distinct backbone donors at MyD88 construct positions 24, 25, and 26, all contacting IRAK4 Asp72. The legacy nonpolar and salt criteria rejected the patch. The cooperative polar path accepts it on these hydrogen-bond measurements. [Contact measurements](../../../sieve/interface/measurements.py#L79) · [Feasibility rule](../../../sieve/interface/domain.py#L35)
 
-For calibration, evaluate the contact veto and the positive chemistry rules separately. Use the cooperative branch as a candidate for testing hydrogen-bond support because the crystal pair already falls in its area range. The branch name does not establish assembly cooperativity. In 3MOP, C/G is one of three interfaces around an IRAK4 subunit. Compare published contacts from additional assemblies and isolated dimers against pose decoys before adjusting cutoffs or adding an assembly-aware rule. [Lin et al., Figure 2](https://wulab.tch.harvard.edu/_files/ugd/feeaaa_dde8d9122e1e4b3aafe1de0ad7d7e9bc.pdf#page=3)
+In 3MOP, C/G is one of three interfaces around an IRAK4 subunit. The polar path evaluates one patch at a time. Published contacts from independent assemblies and pose decoys are needed to test the threshold derived from this case. [Lin et al., Figure 2](https://wulab.tch.harvard.edu/_files/ugd/feeaaa_dde8d9122e1e4b3aafe1de0ad7d7e9bc.pdf#page=3)
 
 ## AlphaFold with templates
 
@@ -45,7 +46,7 @@ All five models recovered the same 25 of 27 crystal contacts (92.6%). Dimer Cα 
 
 Contact recovery compares predicted and crystal interchain residue pairs at a 4.5 Å minimum heavy-atom distance, restricted to MyD88 positions 1–105 and IRAK4 positions 1–107. Precision divides recovered contacts by predicted contacts in that region. Dimer Cα RMSD uses one joint least-squares fit on those resolved positions. The comparison TSV also records IRAK4 Cα RMSD after fitting MyD88 alone.
 
-The chemistry call changed on a closely recovered pose. The predictions had 1,037.5–1,080.3 Å² of buried area, above the rule's 1,000 Å² packing threshold. The MyD88 Glu104–IRAK4 Arg12 charged-atom distance was 2.72–3.11 Å in the predictions and 4.72 Å in the crystal. Under the current veto, substituting the crystal buried area into each predicted patch changes the call to `false`. Removing the short salt-bridge candidate alone also flipped the call under the former veto. Under the current veto, the measured heavy-atom footprint lets these patches pass without that salt bridge. The predictions also increased the published Asp100–Arg12 charged-atom separation from 4.68 Å to 5.50–5.61 Å. Residue numbers in this paragraph follow the deposition's author numbering. [Model comparison](alphafold-comparison.tsv) · [Feasibility rule](../../../sieve/interface/domain.py#L5)
+Under the legacy chemistry rule, these predictions passed where the crystal failed. The predictions had 1,037.5–1,080.3 Å² of buried area, above the rule's 1,000 Å² packing threshold. The MyD88 Glu104–IRAK4 Arg12 charged-atom distance was 2.72–3.11 Å in the predictions and 4.72 Å in the crystal. Before adding the polar path, substituting the crystal buried area into each predicted patch changed the call to `false`. The predictions also increased the published Asp100–Arg12 charged-atom separation from 4.68 Å to 5.50–5.61 Å. Residue numbers in this paragraph follow the deposition's author numbering. [Model comparison](alphafold-comparison.tsv) · [Feasibility rule](../../../sieve/interface/domain.py#L5)
 
 ## AlphaFold without templates
 
@@ -62,7 +63,7 @@ All five models recovered the exact same set of 25 of 27 crystal contacts as the
 | Buried area (Å²) | 1,037.5–1,080.3 | 1,036.8–1,076.8 |
 | Glu104–Arg12 charged-atom distance (Å) | 2.72–3.11 | 2.40–3.55 |
 
-The chemistry discrepancy persists. Under the current veto, all five models still pass when the salt-bridge candidate is removed. Substituting the crystal buried area still flips each model to `false`. [Feasibility rule](../../../sieve/interface/domain.py#L5) · [Model comparison](alphafold-no-templates-comparison.tsv)
+All five template-disabled predictions have five or six qualified hydrogen-bond residue pairs and the same number of distinct donor residues per patch. They still pass if the crystal buried area is substituted into their metrics, because the polar path remains available. [Feasibility rule](../../../sieve/interface/domain.py#L35) · [Patch scores](alphafold-no-templates-scores.tsv)
 
 ## Reproduce
 

@@ -64,6 +64,14 @@ candidate within 4 Å. Three or more steric overlap candidates independently
 veto the patch. An unavailable heavy-atom footprint leaves feasibility
 unavailable unless the steric veto already applies.
 
+The cooperative branch accepts polar support when buried area is at least
+800 Å² and below 1,400 Å², the carbon/sulfur contribution is at least 40%, and
+there is at most one steric overlap candidate. The polar path also requires
+at least two tight-contact residues per partner, three geometry-qualified
+hydrogen-bond residue pairs, and three distinct donor residues. Donor residues
+are counted by chain and residue number. The TSV reports both counts alongside
+the qualified atom pairs.
+
 Hydrogen-bond candidates are counted by atom pair. The shared qualified
 bond columns use a donor–hydrogen–acceptor angle of at least 120° and
 report unresolved donor geometry separately. The new nonpolar, salt, and

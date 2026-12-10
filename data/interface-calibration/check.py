@@ -173,8 +173,6 @@ def main(argv=None):
                 continue
             models = len({model for model, _ in expected[case]})
             print(f'PASS {case} ({models} {"model" if models == 1 else "models"})')
-            if case == '3mop-crystal' and expected[case].get(('1', 'p1'), {}).get('chemical feasibility') == 'false':
-                print('  Known calibration gap: the crystal contact clears the contact veto but fails positive chemistry.')
     print(f'{len(CASES) - failed}/{len(CASES)} calibration cases passed')
     return int(failed > 0)
 

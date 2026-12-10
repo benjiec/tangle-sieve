@@ -4,11 +4,35 @@ from unittest.mock import patch
 
 from sieve.alphafold_pdockq2_patches import PATCH_COLUMNS, Options, detect_patches, patch_export_rows
 from sieve.alphafold_pdockq2 import parse_model
+from sieve.interface.measurements import qualify_contacts
+from sieve.interface_description import DescriptionOptions, atom_interactions
 from sieve.patch_description_summary import PatchDescriptions
 from tests.sieve.test_alphafold_pdockq2_patches import CIF, DATA
 
 
 class ExportTests(unittest.TestCase):
+    def test_qualified_hydrogen_bond_pairs_and_donors_are_deduplicated(self):
+        atoms = '''ATOM 3 N N . ALA A 1 1 ? 0 0 0.1 1 90 1 A 1
+ATOM 4 H H . ALA A 1 1 ? 1 0 0.1 1 90 1 A 1
+ATOM 5 O O . ALA A 1 1 ? 2.9 0 7 1 90 1 A 1
+ATOM 6 N N . ASP B 2 1 ? 0 0 7 1 80 1 B 1
+ATOM 7 H H . ASP B 2 1 ? 1 0 7 1 80 1 B 1
+ATOM 8 O OD1 . ASP B 2 1 ? 2.9 0.3 0.1 1 80 1 B 1
+ATOM 9 O OD2 . ASP B 2 1 ? 2.9 -0.3 0.1 1 80 1 B 1
+ATOM 10 O O . ASP B 2 1 ? -2.9 0 0.1 1 80 1 B 1
+ATOM 11 C CA . ALA B 2 2 ? 3.5 0 0.1 1 80 2 B 1
+ATOM 12 O O . ALA B 2 2 ? 3.0 0 0.1 1 80 2 B 1
+'''
+        cif = CIF.replace('ALA B 2 1', 'ASP B 2 1').replace('#\n', atoms + '#\n')
+        model = PatchDescriptions({('fold', 0): cif}, None).models[('fold', 0)][0]
+        for chains in (('A', 'B'), ('B', 'A')):
+            with self.subTest(chains=chains):
+                features = atom_interactions(model, chains, DescriptionOptions())
+                metrics, evidence = qualify_contacts(model, chains, features)
+                self.assertEqual(len(evidence.hydrogen_bonds), 4)
+                self.assertEqual(metrics['qualified hydrogen-bond residue pairs'], 2)
+                self.assertEqual(metrics['hydrogen-bond donor residues'], 2)
+
     def test_tight_contact_counts_use_heavy_atoms_at_the_cutoff(self):
         for z, expected in ((2.5, 1), (2.49, 0)):
             with self.subTest(side_chain_z=z):

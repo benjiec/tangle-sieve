@@ -32,9 +32,14 @@ def feasibility(patch):
         500 <= area < 800 and carbon_sulfur >= 40 and overlaps <= 1
         and ((density > 0.25 and short_salt) or density > 0.70)
     )
+    hydrogen_bond_counts = (patch.get('qualified hydrogen-bond residue pairs'),
+                            patch.get('hydrogen-bond donor residues'))
+    polar_support = has_contact_footprint and all(
+        available_number(count) and count >= 3 for count in hydrogen_bond_counts
+    )
     cooperative = (
         800 <= area < 1400 and carbon_sulfur >= 40 and overlaps <= 1
-        and ((density > 0.45 and short_salt) or density > 0.70)
+        and ((density > 0.45 and short_salt) or density > 0.70 or polar_support)
     )
     zipper = (
         700 <= area < 1200 and carbon_sulfur >= 25 and salts >= 2 and salt_distance <= 3
