@@ -1,0 +1,667 @@
+pair_id	construct_a	construct_b	gene_a	gene_b	source_id_a	source_id_b	flag_a_biotin_b_RLU	flag_b_biotin_a_RLU	s3_cell_a_b	s3_cell_b_a	assay_call	published_table1_PMIDs	published_s4_PMID	reference_pdb	reference_context	assay_control_warning	known_association_or_label_conflict	panel_cohort	panel_label	matched_set
+zhou-002-002	zhou_002_ANK1	zhou_002_ANK1	ANK1	ANK1	002	002	256		E6		single_orientation_self_below_cutoff									
+zhou-002-003	zhou_002_ANK1	zhou_003_ANK2	ANK1	ANK2	002	003	314	298	F6	E7	below_cutoff_both									
+zhou-002-004	zhou_002_ANK1	zhou_004_ANK3	ANK1	ANK3	002	004	246	258	G6	E8	below_cutoff_both									
+zhou-002-005	zhou_002_ANK1	zhou_005_ANKDD1A	ANK1	ANKDD1A	002	005	258	258	H6	E9	below_cutoff_both									
+zhou-002-006	zhou_002_ANK1	zhou_006_ANKDD1B	ANK1	ANKDD1B	002	006	246	276	I6	E10	below_cutoff_both									
+zhou-002-042	zhou_002_ANK1	zhou_042_CRADD	ANK1	CRADD	002	042	214	478	AS6	E46	below_cutoff_both									
+zhou-002-043	zhou_002_ANK1	zhou_043_DAPK1	ANK1	DAPK1	002	043	258	264	AT6	E47	below_cutoff_both									
+zhou-002-047	zhou_002_ANK1	zhou_047_DTHD1	ANK1	DTHD1	002	047	226	420	AX6	E51	below_cutoff_both									
+zhou-002-048	zhou_002_ANK1	zhou_048_EDAR	ANK1	EDAR	002	048	246	1110	AY6	E52	one_sided_or_at_cutoff									
+zhou-002-049	zhou_002_ANK1	zhou_049_EDARADD	ANK1	EDARADD	002	049	288	256	AZ6	E53	below_cutoff_both									
+zhou-002-050	zhou_002_ANK1	zhou_050_FADD	ANK1	FADD	002	050	256	198	BA6	E54	below_cutoff_both									
+zhou-002-053	zhou_002_ANK1	zhou_053_FAS	ANK1	FAS	002	053	270	240	BD6	E57	below_cutoff_both									
+zhou-002-058	zhou_002_ANK1	zhou_058_IRAK1	ANK1	IRAK1	002	058	248	302	BI6	E62	below_cutoff_both									
+zhou-002-059	zhou_002_ANK1	zhou_059_IRAK2	ANK1	IRAK2	002	059	284	296	BJ6	E63	below_cutoff_both									
+zhou-002-060	zhou_002_ANK1	zhou_060_IRAK3	ANK1	IRAK3	002	060	264	220	BK6	E64	below_cutoff_both									
+zhou-002-061	zhou_002_ANK1	zhou_061_IRAK4	ANK1	IRAK4	002	061	244	336	BL6	E65	below_cutoff_both									
+zhou-002-062	zhou_002_ANK1	zhou_062_LRRD1	ANK1	LRRD1	002	062	258	294	BM6	E66	below_cutoff_both									
+zhou-002-063	zhou_002_ANK1	zhou_063_MALT1	ANK1	MALT1	002	063	234	290	BN6	E67	below_cutoff_both									
+zhou-002-067	zhou_002_ANK1	zhou_067_MYD88	ANK1	MYD88	002	067	222	268	BR6	E71	below_cutoff_both									
+zhou-002-068	zhou_002_ANK1	zhou_068_NFKB1	ANK1	NFKB1	002	068	308	228	BS6	E72	below_cutoff_both									
+zhou-002-069	zhou_002_ANK1	zhou_069_NFKB2	ANK1	NFKB2	002	069	246	230	BT6	E73	below_cutoff_both									
+zhou-002-070	zhou_002_ANK1	zhou_070_NGFR	ANK1	NGFR	002	070	282	216	BU6	E74	below_cutoff_both									
+zhou-002-095	zhou_002_ANK1	zhou_095_PIDD1	ANK1	PIDD1	002	095	280	202	CT6	E99	below_cutoff_both									
+zhou-002-103	zhou_002_ANK1	zhou_103_RIPK1	ANK1	RIPK1	002	103	254	228	DB6	E107	below_cutoff_both									
+zhou-002-105	zhou_002_ANK1	zhou_105_TNFRSF10A	ANK1	TNFRSF10A	002	105	268	238	DD6	E109	below_cutoff_both									
+zhou-002-106	zhou_002_ANK1	zhou_106_TNFRSF10B	ANK1	TNFRSF10B	002	106	308	252	DE6	E110	below_cutoff_both									
+zhou-002-107	zhou_002_ANK1	zhou_107_TNFRSF11B	ANK1	TNFRSF11B	002	107	274	238	DF6	E111	below_cutoff_both									
+zhou-002-108	zhou_002_ANK1	zhou_108_TNFRSF1A	ANK1	TNFRSF1A	002	108	258	302	DG6	E112	below_cutoff_both									
+zhou-002-109	zhou_002_ANK1	zhou_109_TNFRSF21	ANK1	TNFRSF21	002	109	296	216	DH6	E113	below_cutoff_both									
+zhou-002-110	zhou_002_ANK1	zhou_110_TNFRSF25	ANK1	TNFRSF25	002	110	238	228	DI6	E114	below_cutoff_both									
+zhou-002-111	zhou_002_ANK1	zhou_111_TRADD	ANK1	TRADD	002	111	278	230	DJ6	E115	below_cutoff_both									
+zhou-002-112	zhou_002_ANK1	zhou_112_UNC5B	ANK1	UNC5B	002	112	232	224	DK6	E116	below_cutoff_both									
+zhou-002-113	zhou_002_ANK1	zhou_113_UNC5C	ANK1	UNC5C	002	113	260	208	DL6	E117	below_cutoff_both									
+zhou-002-114	zhou_002_ANK1	zhou_114_UNC5CL	ANK1	UNC5CL	002	114	246	264	DM6	E118	below_cutoff_both									
+zhou-002-115	zhou_002_ANK1	zhou_115_UNC5D	ANK1	UNC5D	002	115	244	398	DN6	E119	below_cutoff_both					Control RLU reaches 1000				
+zhou-002-116	zhou_002_ANK1	zhou_116_ZUD	ANK1	ZUD	002	116	248	288	DO6	E120	below_cutoff_both									
+zhou-003-003	zhou_003_ANK2	zhou_003_ANK2	ANK2	ANK2	003	003	248		F7		single_orientation_self_below_cutoff									
+zhou-003-004	zhou_003_ANK2	zhou_004_ANK3	ANK2	ANK3	003	004	242	300	G7	F8	below_cutoff_both									
+zhou-003-005	zhou_003_ANK2	zhou_005_ANKDD1A	ANK2	ANKDD1A	003	005	246	238	H7	F9	below_cutoff_both									
+zhou-003-006	zhou_003_ANK2	zhou_006_ANKDD1B	ANK2	ANKDD1B	003	006	232	258	I7	F10	below_cutoff_both									
+zhou-003-042	zhou_003_ANK2	zhou_042_CRADD	ANK2	CRADD	003	042	258	590	AS7	F46	below_cutoff_both									
+zhou-003-043	zhou_003_ANK2	zhou_043_DAPK1	ANK2	DAPK1	003	043	246	306	AT7	F47	below_cutoff_both									
+zhou-003-047	zhou_003_ANK2	zhou_047_DTHD1	ANK2	DTHD1	003	047	256	11380	AX7	F51	one_sided_or_at_cutoff									
+zhou-003-048	zhou_003_ANK2	zhou_048_EDAR	ANK2	EDAR	003	048	260	326	AY7	F52	below_cutoff_both									
+zhou-003-049	zhou_003_ANK2	zhou_049_EDARADD	ANK2	EDARADD	003	049	276	234	AZ7	F53	below_cutoff_both									
+zhou-003-050	zhou_003_ANK2	zhou_050_FADD	ANK2	FADD	003	050	298	262	BA7	F54	below_cutoff_both									
+zhou-003-053	zhou_003_ANK2	zhou_053_FAS	ANK2	FAS	003	053	242	316	BD7	F57	below_cutoff_both									
+zhou-003-058	zhou_003_ANK2	zhou_058_IRAK1	ANK2	IRAK1	003	058	268	326	BI7	F62	below_cutoff_both									
+zhou-003-059	zhou_003_ANK2	zhou_059_IRAK2	ANK2	IRAK2	003	059	334	270	BJ7	F63	below_cutoff_both									
+zhou-003-060	zhou_003_ANK2	zhou_060_IRAK3	ANK2	IRAK3	003	060	250	230	BK7	F64	below_cutoff_both									
+zhou-003-061	zhou_003_ANK2	zhou_061_IRAK4	ANK2	IRAK4	003	061	232	296	BL7	F65	below_cutoff_both									
+zhou-003-062	zhou_003_ANK2	zhou_062_LRRD1	ANK2	LRRD1	003	062	236	314	BM7	F66	below_cutoff_both									
+zhou-003-063	zhou_003_ANK2	zhou_063_MALT1	ANK2	MALT1	003	063	226	276	BN7	F67	below_cutoff_both									
+zhou-003-067	zhou_003_ANK2	zhou_067_MYD88	ANK2	MYD88	003	067	244	264	BR7	F71	below_cutoff_both									
+zhou-003-068	zhou_003_ANK2	zhou_068_NFKB1	ANK2	NFKB1	003	068	268	234	BS7	F72	below_cutoff_both									
+zhou-003-069	zhou_003_ANK2	zhou_069_NFKB2	ANK2	NFKB2	003	069	244	232	BT7	F73	below_cutoff_both									
+zhou-003-070	zhou_003_ANK2	zhou_070_NGFR	ANK2	NGFR	003	070	278	226	BU7	F74	below_cutoff_both									
+zhou-003-095	zhou_003_ANK2	zhou_095_PIDD1	ANK2	PIDD1	003	095	264	220	CT7	F99	below_cutoff_both									
+zhou-003-103	zhou_003_ANK2	zhou_103_RIPK1	ANK2	RIPK1	003	103	272	252	DB7	F107	below_cutoff_both									
+zhou-003-105	zhou_003_ANK2	zhou_105_TNFRSF10A	ANK2	TNFRSF10A	003	105	234	228	DD7	F109	below_cutoff_both									
+zhou-003-106	zhou_003_ANK2	zhou_106_TNFRSF10B	ANK2	TNFRSF10B	003	106	432	300	DE7	F110	below_cutoff_both									
+zhou-003-107	zhou_003_ANK2	zhou_107_TNFRSF11B	ANK2	TNFRSF11B	003	107	256	256	DF7	F111	below_cutoff_both									
+zhou-003-108	zhou_003_ANK2	zhou_108_TNFRSF1A	ANK2	TNFRSF1A	003	108	242	366	DG7	F112	below_cutoff_both									
+zhou-003-109	zhou_003_ANK2	zhou_109_TNFRSF21	ANK2	TNFRSF21	003	109	318	266	DH7	F113	below_cutoff_both									
+zhou-003-110	zhou_003_ANK2	zhou_110_TNFRSF25	ANK2	TNFRSF25	003	110	252	264	DI7	F114	below_cutoff_both									
+zhou-003-111	zhou_003_ANK2	zhou_111_TRADD	ANK2	TRADD	003	111	274	2292	DJ7	F115	one_sided_or_at_cutoff									
+zhou-003-112	zhou_003_ANK2	zhou_112_UNC5B	ANK2	UNC5B	003	112	210	244	DK7	F116	below_cutoff_both									
+zhou-003-113	zhou_003_ANK2	zhou_113_UNC5C	ANK2	UNC5C	003	113	256	220	DL7	F117	below_cutoff_both									
+zhou-003-114	zhou_003_ANK2	zhou_114_UNC5CL	ANK2	UNC5CL	003	114	270	292	DM7	F118	below_cutoff_both									
+zhou-003-115	zhou_003_ANK2	zhou_115_UNC5D	ANK2	UNC5D	003	115	234	594	DN7	F119	below_cutoff_both					Control RLU reaches 1000				
+zhou-003-116	zhou_003_ANK2	zhou_116_ZUD	ANK2	ZUD	003	116	248	350	DO7	F120	below_cutoff_both									
+zhou-004-004	zhou_004_ANK3	zhou_004_ANK3	ANK3	ANK3	004	004	272		G8		single_orientation_self_below_cutoff									
+zhou-004-005	zhou_004_ANK3	zhou_005_ANKDD1A	ANK3	ANKDD1A	004	005	380	436	H8	G9	below_cutoff_both									
+zhou-004-006	zhou_004_ANK3	zhou_006_ANKDD1B	ANK3	ANKDD1B	004	006	290	360	I8	G10	below_cutoff_both									
+zhou-004-042	zhou_004_ANK3	zhou_042_CRADD	ANK3	CRADD	004	042	284	570	AS8	G46	below_cutoff_both									
+zhou-004-043	zhou_004_ANK3	zhou_043_DAPK1	ANK3	DAPK1	004	043	318	406	AT8	G47	below_cutoff_both									
+zhou-004-047	zhou_004_ANK3	zhou_047_DTHD1	ANK3	DTHD1	004	047	432	458	AX8	G51	below_cutoff_both									
+zhou-004-048	zhou_004_ANK3	zhou_048_EDAR	ANK3	EDAR	004	048	314	448	AY8	G52	below_cutoff_both									
+zhou-004-049	zhou_004_ANK3	zhou_049_EDARADD	ANK3	EDARADD	004	049	290	358	AZ8	G53	below_cutoff_both									
+zhou-004-050	zhou_004_ANK3	zhou_050_FADD	ANK3	FADD	004	050	234	232	BA8	G54	below_cutoff_both									
+zhou-004-053	zhou_004_ANK3	zhou_053_FAS	ANK3	FAS	004	053	272	272	BD8	G57	below_cutoff_both									
+zhou-004-058	zhou_004_ANK3	zhou_058_IRAK1	ANK3	IRAK1	004	058	388	652	BI8	G62	below_cutoff_both									
+zhou-004-059	zhou_004_ANK3	zhou_059_IRAK2	ANK3	IRAK2	004	059	352	430	BJ8	G63	below_cutoff_both									
+zhou-004-060	zhou_004_ANK3	zhou_060_IRAK3	ANK3	IRAK3	004	060	294	238	BK8	G64	below_cutoff_both									
+zhou-004-061	zhou_004_ANK3	zhou_061_IRAK4	ANK3	IRAK4	004	061	400	560	BL8	G65	below_cutoff_both									
+zhou-004-062	zhou_004_ANK3	zhou_062_LRRD1	ANK3	LRRD1	004	062	276	440	BM8	G66	below_cutoff_both									
+zhou-004-063	zhou_004_ANK3	zhou_063_MALT1	ANK3	MALT1	004	063	306	404	BN8	G67	below_cutoff_both									
+zhou-004-067	zhou_004_ANK3	zhou_067_MYD88	ANK3	MYD88	004	067	424	548	BR8	G71	below_cutoff_both									
+zhou-004-068	zhou_004_ANK3	zhou_068_NFKB1	ANK3	NFKB1	004	068	262	208	BS8	G72	below_cutoff_both									
+zhou-004-069	zhou_004_ANK3	zhou_069_NFKB2	ANK3	NFKB2	004	069	308	204	BT8	G73	below_cutoff_both									
+zhou-004-070	zhou_004_ANK3	zhou_070_NGFR	ANK3	NGFR	004	070	324	240	BU8	G74	below_cutoff_both									
+zhou-004-095	zhou_004_ANK3	zhou_095_PIDD1	ANK3	PIDD1	004	095	304	224	CT8	G99	below_cutoff_both									
+zhou-004-103	zhou_004_ANK3	zhou_103_RIPK1	ANK3	RIPK1	004	103	256	426	DB8	G107	below_cutoff_both									
+zhou-004-105	zhou_004_ANK3	zhou_105_TNFRSF10A	ANK3	TNFRSF10A	004	105	308	290	DD8	G109	below_cutoff_both									
+zhou-004-106	zhou_004_ANK3	zhou_106_TNFRSF10B	ANK3	TNFRSF10B	004	106	350	248	DE8	G110	below_cutoff_both									
+zhou-004-107	zhou_004_ANK3	zhou_107_TNFRSF11B	ANK3	TNFRSF11B	004	107	380	448	DF8	G111	below_cutoff_both									
+zhou-004-108	zhou_004_ANK3	zhou_108_TNFRSF1A	ANK3	TNFRSF1A	004	108	290	1338	DG8	G112	one_sided_or_at_cutoff									
+zhou-004-109	zhou_004_ANK3	zhou_109_TNFRSF21	ANK3	TNFRSF21	004	109	338	250	DH8	G113	below_cutoff_both									
+zhou-004-110	zhou_004_ANK3	zhou_110_TNFRSF25	ANK3	TNFRSF25	004	110	288	384	DI8	G114	below_cutoff_both									
+zhou-004-111	zhou_004_ANK3	zhou_111_TRADD	ANK3	TRADD	004	111	294	314	DJ8	G115	below_cutoff_both									
+zhou-004-112	zhou_004_ANK3	zhou_112_UNC5B	ANK3	UNC5B	004	112	302	222	DK8	G116	below_cutoff_both									
+zhou-004-113	zhou_004_ANK3	zhou_113_UNC5C	ANK3	UNC5C	004	113	264	240	DL8	G117	below_cutoff_both									
+zhou-004-114	zhou_004_ANK3	zhou_114_UNC5CL	ANK3	UNC5CL	004	114	260	236	DM8	G118	below_cutoff_both									
+zhou-004-115	zhou_004_ANK3	zhou_115_UNC5D	ANK3	UNC5D	004	115	392	710	DN8	G119	below_cutoff_both					Control RLU reaches 1000				
+zhou-004-116	zhou_004_ANK3	zhou_116_ZUD	ANK3	ZUD	004	116	278	352	DO8	G120	below_cutoff_both									
+zhou-005-005	zhou_005_ANKDD1A	zhou_005_ANKDD1A	ANKDD1A	ANKDD1A	005	005	952		H9		single_orientation_self_below_cutoff									
+zhou-005-006	zhou_005_ANKDD1A	zhou_006_ANKDD1B	ANKDD1A	ANKDD1B	005	006	570	854	I9	H10	below_cutoff_both									
+zhou-005-042	zhou_005_ANKDD1A	zhou_042_CRADD	ANKDD1A	CRADD	005	042	542	2906	AS9	H46	one_sided_or_at_cutoff									
+zhou-005-043	zhou_005_ANKDD1A	zhou_043_DAPK1	ANKDD1A	DAPK1	005	043	1384	2558	AT9	H47	reciprocal_positive							matched_assay	assay_positive	1
+zhou-005-047	zhou_005_ANKDD1A	zhou_047_DTHD1	ANKDD1A	DTHD1	005	047	1022	1916	AX9	H51	reciprocal_positive							matched_assay	assay_positive	2
+zhou-005-048	zhou_005_ANKDD1A	zhou_048_EDAR	ANKDD1A	EDAR	005	048	828	604	AY9	H52	below_cutoff_both									
+zhou-005-049	zhou_005_ANKDD1A	zhou_049_EDARADD	ANKDD1A	EDARADD	005	049	384	502	AZ9	H53	below_cutoff_both									
+zhou-005-050	zhou_005_ANKDD1A	zhou_050_FADD	ANKDD1A	FADD	005	050	246	270	BA9	H54	below_cutoff_both									
+zhou-005-053	zhou_005_ANKDD1A	zhou_053_FAS	ANKDD1A	FAS	005	053	270	266	BD9	H57	below_cutoff_both									
+zhou-005-058	zhou_005_ANKDD1A	zhou_058_IRAK1	ANKDD1A	IRAK1	005	058	1872	5272	BI9	H62	reciprocal_positive							matched_assay	assay_positive	3
+zhou-005-059	zhou_005_ANKDD1A	zhou_059_IRAK2	ANKDD1A	IRAK2	005	059	1050	962	BJ9	H63	one_sided_or_at_cutoff									
+zhou-005-060	zhou_005_ANKDD1A	zhou_060_IRAK3	ANKDD1A	IRAK3	005	060	394	236	BK9	H64	below_cutoff_both									
+zhou-005-061	zhou_005_ANKDD1A	zhou_061_IRAK4	ANKDD1A	IRAK4	005	061	908	2228	BL9	H65	one_sided_or_at_cutoff									
+zhou-005-062	zhou_005_ANKDD1A	zhou_062_LRRD1	ANKDD1A	LRRD1	005	062	590	1764	BM9	H66	one_sided_or_at_cutoff									
+zhou-005-063	zhou_005_ANKDD1A	zhou_063_MALT1	ANKDD1A	MALT1	005	063	480	804	BN9	H67	below_cutoff_both									
+zhou-005-067	zhou_005_ANKDD1A	zhou_067_MYD88	ANKDD1A	MYD88	005	067	732	920	BR9	H71	below_cutoff_both									
+zhou-005-068	zhou_005_ANKDD1A	zhou_068_NFKB1	ANKDD1A	NFKB1	005	068	292	290	BS9	H72	below_cutoff_both									
+zhou-005-069	zhou_005_ANKDD1A	zhou_069_NFKB2	ANKDD1A	NFKB2	005	069	280	236	BT9	H73	below_cutoff_both									
+zhou-005-070	zhou_005_ANKDD1A	zhou_070_NGFR	ANKDD1A	NGFR	005	070	324	242	BU9	H74	below_cutoff_both									
+zhou-005-095	zhou_005_ANKDD1A	zhou_095_PIDD1	ANKDD1A	PIDD1	005	095	344	266	CT9	H99	below_cutoff_both									
+zhou-005-103	zhou_005_ANKDD1A	zhou_103_RIPK1	ANKDD1A	RIPK1	005	103	326	924	DB9	H107	below_cutoff_both							matched_assay	assay_negative	8
+zhou-005-105	zhou_005_ANKDD1A	zhou_105_TNFRSF10A	ANKDD1A	TNFRSF10A	005	105	1122	734	DD9	H109	one_sided_or_at_cutoff									
+zhou-005-106	zhou_005_ANKDD1A	zhou_106_TNFRSF10B	ANKDD1A	TNFRSF10B	005	106	472	278	DE9	H110	below_cutoff_both									
+zhou-005-107	zhou_005_ANKDD1A	zhou_107_TNFRSF11B	ANKDD1A	TNFRSF11B	005	107	724	1038	DF9	H111	one_sided_or_at_cutoff									
+zhou-005-108	zhou_005_ANKDD1A	zhou_108_TNFRSF1A	ANKDD1A	TNFRSF1A	005	108	434	444	DG9	H112	below_cutoff_both							matched_assay	assay_negative	2
+zhou-005-109	zhou_005_ANKDD1A	zhou_109_TNFRSF21	ANKDD1A	TNFRSF21	005	109	592	326	DH9	H113	below_cutoff_both									
+zhou-005-110	zhou_005_ANKDD1A	zhou_110_TNFRSF25	ANKDD1A	TNFRSF25	005	110	432	522	DI9	H114	below_cutoff_both							matched_assay	assay_negative	1
+zhou-005-111	zhou_005_ANKDD1A	zhou_111_TRADD	ANKDD1A	TRADD	005	111	436	566	DJ9	H115	below_cutoff_both									
+zhou-005-112	zhou_005_ANKDD1A	zhou_112_UNC5B	ANKDD1A	UNC5B	005	112	372	310	DK9	H116	below_cutoff_both									
+zhou-005-113	zhou_005_ANKDD1A	zhou_113_UNC5C	ANKDD1A	UNC5C	005	113	536	314	DL9	H117	below_cutoff_both									
+zhou-005-114	zhou_005_ANKDD1A	zhou_114_UNC5CL	ANKDD1A	UNC5CL	005	114	290	292	DM9	H118	below_cutoff_both									
+zhou-005-115	zhou_005_ANKDD1A	zhou_115_UNC5D	ANKDD1A	UNC5D	005	115	654	3122	DN9	H119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-005-116	zhou_005_ANKDD1A	zhou_116_ZUD	ANKDD1A	ZUD	005	116	304	536	DO9	H120	below_cutoff_both									
+zhou-006-006	zhou_006_ANKDD1B	zhou_006_ANKDD1B	ANKDD1B	ANKDD1B	006	006	430		I10		single_orientation_self_below_cutoff									
+zhou-006-042	zhou_006_ANKDD1B	zhou_042_CRADD	ANKDD1B	CRADD	006	042	436	736	AS10	I46	below_cutoff_both									
+zhou-006-043	zhou_006_ANKDD1B	zhou_043_DAPK1	ANKDD1B	DAPK1	006	043	542	460	AT10	I47	below_cutoff_both									
+zhou-006-047	zhou_006_ANKDD1B	zhou_047_DTHD1	ANKDD1B	DTHD1	006	047	568	596	AX10	I51	below_cutoff_both									
+zhou-006-048	zhou_006_ANKDD1B	zhou_048_EDAR	ANKDD1B	EDAR	006	048	464	868	AY10	I52	below_cutoff_both									
+zhou-006-049	zhou_006_ANKDD1B	zhou_049_EDARADD	ANKDD1B	EDARADD	006	049	410	524	AZ10	I53	below_cutoff_both									
+zhou-006-050	zhou_006_ANKDD1B	zhou_050_FADD	ANKDD1B	FADD	006	050	278	228	BA10	I54	below_cutoff_both									
+zhou-006-053	zhou_006_ANKDD1B	zhou_053_FAS	ANKDD1B	FAS	006	053	292	302	BD10	I57	below_cutoff_both									
+zhou-006-058	zhou_006_ANKDD1B	zhou_058_IRAK1	ANKDD1B	IRAK1	006	058	726	1048	BI10	I62	one_sided_or_at_cutoff									
+zhou-006-059	zhou_006_ANKDD1B	zhou_059_IRAK2	ANKDD1B	IRAK2	006	059	780	604	BJ10	I63	below_cutoff_both									
+zhou-006-060	zhou_006_ANKDD1B	zhou_060_IRAK3	ANKDD1B	IRAK3	006	060	370	234	BK10	I64	below_cutoff_both									
+zhou-006-061	zhou_006_ANKDD1B	zhou_061_IRAK4	ANKDD1B	IRAK4	006	061	646	694	BL10	I65	below_cutoff_both									
+zhou-006-062	zhou_006_ANKDD1B	zhou_062_LRRD1	ANKDD1B	LRRD1	006	062	540	596	BM10	I66	below_cutoff_both									
+zhou-006-063	zhou_006_ANKDD1B	zhou_063_MALT1	ANKDD1B	MALT1	006	063	428	458	BN10	I67	below_cutoff_both									
+zhou-006-067	zhou_006_ANKDD1B	zhou_067_MYD88	ANKDD1B	MYD88	006	067	852	538	BR10	I71	below_cutoff_both									
+zhou-006-068	zhou_006_ANKDD1B	zhou_068_NFKB1	ANKDD1B	NFKB1	006	068	314	236	BS10	I72	below_cutoff_both									
+zhou-006-069	zhou_006_ANKDD1B	zhou_069_NFKB2	ANKDD1B	NFKB2	006	069	278	248	BT10	I73	below_cutoff_both									
+zhou-006-070	zhou_006_ANKDD1B	zhou_070_NGFR	ANKDD1B	NGFR	006	070	298	388	BU10	I74	below_cutoff_both									
+zhou-006-095	zhou_006_ANKDD1B	zhou_095_PIDD1	ANKDD1B	PIDD1	006	095	336	218	CT10	I99	below_cutoff_both									
+zhou-006-103	zhou_006_ANKDD1B	zhou_103_RIPK1	ANKDD1B	RIPK1	006	103	320	666	DB10	I107	below_cutoff_both									
+zhou-006-105	zhou_006_ANKDD1B	zhou_105_TNFRSF10A	ANKDD1B	TNFRSF10A	006	105	466	274	DD10	I109	below_cutoff_both									
+zhou-006-106	zhou_006_ANKDD1B	zhou_106_TNFRSF10B	ANKDD1B	TNFRSF10B	006	106	394	1154	DE10	I110	one_sided_or_at_cutoff									
+zhou-006-107	zhou_006_ANKDD1B	zhou_107_TNFRSF11B	ANKDD1B	TNFRSF11B	006	107	560	480	DF10	I111	below_cutoff_both									
+zhou-006-108	zhou_006_ANKDD1B	zhou_108_TNFRSF1A	ANKDD1B	TNFRSF1A	006	108	456	468	DG10	I112	below_cutoff_both									
+zhou-006-109	zhou_006_ANKDD1B	zhou_109_TNFRSF21	ANKDD1B	TNFRSF21	006	109	400	706	DH10	I113	below_cutoff_both									
+zhou-006-110	zhou_006_ANKDD1B	zhou_110_TNFRSF25	ANKDD1B	TNFRSF25	006	110	576	586	DI10	I114	below_cutoff_both									
+zhou-006-111	zhou_006_ANKDD1B	zhou_111_TRADD	ANKDD1B	TRADD	006	111	464	352	DJ10	I115	below_cutoff_both									
+zhou-006-112	zhou_006_ANKDD1B	zhou_112_UNC5B	ANKDD1B	UNC5B	006	112	326	248	DK10	I116	below_cutoff_both									
+zhou-006-113	zhou_006_ANKDD1B	zhou_113_UNC5C	ANKDD1B	UNC5C	006	113	414	256	DL10	I117	below_cutoff_both									
+zhou-006-114	zhou_006_ANKDD1B	zhou_114_UNC5CL	ANKDD1B	UNC5CL	006	114	288	248	DM10	I118	below_cutoff_both									
+zhou-006-115	zhou_006_ANKDD1B	zhou_115_UNC5D	ANKDD1B	UNC5D	006	115	510	806	DN10	I119	below_cutoff_both					Control RLU reaches 1000				
+zhou-006-116	zhou_006_ANKDD1B	zhou_116_ZUD	ANKDD1B	ZUD	006	116	302	354	DO10	I120	below_cutoff_both									
+zhou-042-042	zhou_042_CRADD	zhou_042_CRADD	CRADD	CRADD	042	042	882		AS46		single_orientation_self_below_cutoff									
+zhou-042-043	zhou_042_CRADD	zhou_043_DAPK1	CRADD	DAPK1	042	043	1062	544	AT46	AS47	one_sided_or_at_cutoff									
+zhou-042-047	zhou_042_CRADD	zhou_047_DTHD1	CRADD	DTHD1	042	047	1086	710	AX46	AS51	one_sided_or_at_cutoff									
+zhou-042-048	zhou_042_CRADD	zhou_048_EDAR	CRADD	EDAR	042	048	1072	422	AY46	AS52	one_sided_or_at_cutoff									
+zhou-042-049	zhou_042_CRADD	zhou_049_EDARADD	CRADD	EDARADD	042	049	490	424	AZ46	AS53	below_cutoff_both									
+zhou-042-050	zhou_042_CRADD	zhou_050_FADD	CRADD	FADD	042	050	368	238	BA46	AS54	below_cutoff_both									
+zhou-042-053	zhou_042_CRADD	zhou_053_FAS	CRADD	FAS	042	053	344	248	BD46	AS57	below_cutoff_both									
+zhou-042-058	zhou_042_CRADD	zhou_058_IRAK1	CRADD	IRAK1	042	058	1632	964	BI46	AS62	one_sided_or_at_cutoff									
+zhou-042-059	zhou_042_CRADD	zhou_059_IRAK2	CRADD	IRAK2	042	059	2948	710	BJ46	AS63	one_sided_or_at_cutoff									
+zhou-042-060	zhou_042_CRADD	zhou_060_IRAK3	CRADD	IRAK3	042	060	550	220	BK46	AS64	below_cutoff_both									
+zhou-042-061	zhou_042_CRADD	zhou_061_IRAK4	CRADD	IRAK4	042	061	1312	758	BL46	AS65	one_sided_or_at_cutoff									
+zhou-042-062	zhou_042_CRADD	zhou_062_LRRD1	CRADD	LRRD1	042	062	928	694	BM46	AS66	below_cutoff_both									
+zhou-042-063	zhou_042_CRADD	zhou_063_MALT1	CRADD	MALT1	042	063	704	446	BN46	AS67	below_cutoff_both									
+zhou-042-067	zhou_042_CRADD	zhou_067_MYD88	CRADD	MYD88	042	067	3134	668	BR46	AS71	one_sided_or_at_cutoff									
+zhou-042-068	zhou_042_CRADD	zhou_068_NFKB1	CRADD	NFKB1	042	068	368	272	BS46	AS72	below_cutoff_both									
+zhou-042-069	zhou_042_CRADD	zhou_069_NFKB2	CRADD	NFKB2	042	069	368	238	BT46	AS73	below_cutoff_both									
+zhou-042-070	zhou_042_CRADD	zhou_070_NGFR	CRADD	NGFR	042	070	496	256	BU46	AS74	below_cutoff_both									
+zhou-042-095	zhou_042_CRADD	zhou_095_PIDD1	CRADD	PIDD1	042	095	524	192	CT46	AS99	below_cutoff_both		15073321	2OF5	PIDDosome assembly			structure_control	structure_positive	
+zhou-042-103	zhou_042_CRADD	zhou_103_RIPK1	CRADD	RIPK1	042	103	504	812	DB46	AS107	below_cutoff_both						Reported direct DD interaction PMID 9044836			
+zhou-042-105	zhou_042_CRADD	zhou_105_TNFRSF10A	CRADD	TNFRSF10A	042	105	926	354	DD46	AS109	below_cutoff_both									
+zhou-042-106	zhou_042_CRADD	zhou_106_TNFRSF10B	CRADD	TNFRSF10B	042	106	600	238	DE46	AS110	below_cutoff_both									
+zhou-042-107	zhou_042_CRADD	zhou_107_TNFRSF11B	CRADD	TNFRSF11B	042	107	886	570	DF46	AS111	below_cutoff_both									
+zhou-042-108	zhou_042_CRADD	zhou_108_TNFRSF1A	CRADD	TNFRSF1A	042	108	644	550	DG46	AS112	below_cutoff_both									
+zhou-042-109	zhou_042_CRADD	zhou_109_TNFRSF21	CRADD	TNFRSF21	042	109	626	236	DH46	AS113	below_cutoff_both									
+zhou-042-110	zhou_042_CRADD	zhou_110_TNFRSF25	CRADD	TNFRSF25	042	110	846	726	DI46	AS114	below_cutoff_both									
+zhou-042-111	zhou_042_CRADD	zhou_111_TRADD	CRADD	TRADD	042	111	636	406	DJ46	AS115	below_cutoff_both									
+zhou-042-112	zhou_042_CRADD	zhou_112_UNC5B	CRADD	UNC5B	042	112	402	244	DK46	AS116	below_cutoff_both									
+zhou-042-113	zhou_042_CRADD	zhou_113_UNC5C	CRADD	UNC5C	042	113	650	236	DL46	AS117	below_cutoff_both									
+zhou-042-114	zhou_042_CRADD	zhou_114_UNC5CL	CRADD	UNC5CL	042	114	456	298	DM46	AS118	below_cutoff_both									
+zhou-042-115	zhou_042_CRADD	zhou_115_UNC5D	CRADD	UNC5D	042	115	924	1034	DN46	AS119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-042-116	zhou_042_CRADD	zhou_116_ZUD	CRADD	ZUD	042	116	458	352	DO46	AS120	below_cutoff_both									
+zhou-043-043	zhou_043_DAPK1	zhou_043_DAPK1	DAPK1	DAPK1	043	043	542		AT47		single_orientation_self_below_cutoff									
+zhou-043-047	zhou_043_DAPK1	zhou_047_DTHD1	DAPK1	DTHD1	043	047	630	694	AX47	AT51	below_cutoff_both									
+zhou-043-048	zhou_043_DAPK1	zhou_048_EDAR	DAPK1	EDAR	043	048	532	558	AY47	AT52	below_cutoff_both									
+zhou-043-049	zhou_043_DAPK1	zhou_049_EDARADD	DAPK1	EDARADD	043	049	370	804	AZ47	AT53	below_cutoff_both									
+zhou-043-050	zhou_043_DAPK1	zhou_050_FADD	DAPK1	FADD	043	050	228	250	BA47	AT54	below_cutoff_both							matched_assay	assay_negative	9
+zhou-043-053	zhou_043_DAPK1	zhou_053_FAS	DAPK1	FAS	043	053	280	232	BD47	AT57	below_cutoff_both									
+zhou-043-058	zhou_043_DAPK1	zhou_058_IRAK1	DAPK1	IRAK1	043	058	798	854	BI47	AT62	below_cutoff_both							matched_assay	assay_negative	10
+zhou-043-059	zhou_043_DAPK1	zhou_059_IRAK2	DAPK1	IRAK2	043	059	1260	836	BJ47	AT63	one_sided_or_at_cutoff									
+zhou-043-060	zhou_043_DAPK1	zhou_060_IRAK3	DAPK1	IRAK3	043	060	378	268	BK47	AT64	below_cutoff_both									
+zhou-043-061	zhou_043_DAPK1	zhou_061_IRAK4	DAPK1	IRAK4	043	061	694	880	BL47	AT65	below_cutoff_both									
+zhou-043-062	zhou_043_DAPK1	zhou_062_LRRD1	DAPK1	LRRD1	043	062	556	912	BM47	AT66	below_cutoff_both									
+zhou-043-063	zhou_043_DAPK1	zhou_063_MALT1	DAPK1	MALT1	043	063	430	572	BN47	AT67	below_cutoff_both									
+zhou-043-067	zhou_043_DAPK1	zhou_067_MYD88	DAPK1	MYD88	043	067	1818	1310	BR47	AT71	reciprocal_positive							matched_assay	assay_positive	4
+zhou-043-068	zhou_043_DAPK1	zhou_068_NFKB1	DAPK1	NFKB1	043	068	276	232	BS47	AT72	below_cutoff_both									
+zhou-043-069	zhou_043_DAPK1	zhou_069_NFKB2	DAPK1	NFKB2	043	069	256	244	BT47	AT73	below_cutoff_both									
+zhou-043-070	zhou_043_DAPK1	zhou_070_NGFR	DAPK1	NGFR	043	070	288	216	BU47	AT74	below_cutoff_both									
+zhou-043-095	zhou_043_DAPK1	zhou_095_PIDD1	DAPK1	PIDD1	043	095	314	262	CT47	AT99	below_cutoff_both									
+zhou-043-103	zhou_043_DAPK1	zhou_103_RIPK1	DAPK1	RIPK1	043	103	332	1174	DB47	AT107	one_sided_or_at_cutoff									
+zhou-043-105	zhou_043_DAPK1	zhou_105_TNFRSF10A	DAPK1	TNFRSF10A	043	105	544	310	DD47	AT109	below_cutoff_both									
+zhou-043-106	zhou_043_DAPK1	zhou_106_TNFRSF10B	DAPK1	TNFRSF10B	043	106	374	234	DE47	AT110	below_cutoff_both									
+zhou-043-107	zhou_043_DAPK1	zhou_107_TNFRSF11B	DAPK1	TNFRSF11B	043	107	608	544	DF47	AT111	below_cutoff_both									
+zhou-043-108	zhou_043_DAPK1	zhou_108_TNFRSF1A	DAPK1	TNFRSF1A	043	108	506	462	DG47	AT112	below_cutoff_both							matched_assay	assay_negative	17
+zhou-043-109	zhou_043_DAPK1	zhou_109_TNFRSF21	DAPK1	TNFRSF21	043	109	468	272	DH47	AT113	below_cutoff_both									
+zhou-043-110	zhou_043_DAPK1	zhou_110_TNFRSF25	DAPK1	TNFRSF25	043	110	596	736	DI47	AT114	below_cutoff_both									
+zhou-043-111	zhou_043_DAPK1	zhou_111_TRADD	DAPK1	TRADD	043	111	422	482	DJ47	AT115	below_cutoff_both									
+zhou-043-112	zhou_043_DAPK1	zhou_112_UNC5B	DAPK1	UNC5B	043	112	318	290	DK47	AT116	below_cutoff_both									
+zhou-043-113	zhou_043_DAPK1	zhou_113_UNC5C	DAPK1	UNC5C	043	113	412	238	DL47	AT117	below_cutoff_both									
+zhou-043-114	zhou_043_DAPK1	zhou_114_UNC5CL	DAPK1	UNC5CL	043	114	322	266	DM47	AT118	below_cutoff_both									
+zhou-043-115	zhou_043_DAPK1	zhou_115_UNC5D	DAPK1	UNC5D	043	115	560	970	DN47	AT119	below_cutoff_both					Control RLU reaches 1000				
+zhou-043-116	zhou_043_DAPK1	zhou_116_ZUD	DAPK1	ZUD	043	116	278	420	DO47	AT120	below_cutoff_both									
+zhou-047-047	zhou_047_DTHD1	zhou_047_DTHD1	DTHD1	DTHD1	047	047	906		AX51		single_orientation_self_below_cutoff									
+zhou-047-048	zhou_047_DTHD1	zhou_048_EDAR	DTHD1	EDAR	047	048	712	584	AY51	AX52	below_cutoff_both									
+zhou-047-049	zhou_047_DTHD1	zhou_049_EDARADD	DTHD1	EDARADD	047	049	676	768	AZ51	AX53	below_cutoff_both									
+zhou-047-050	zhou_047_DTHD1	zhou_050_FADD	DTHD1	FADD	047	050	372	272	BA51	AX54	below_cutoff_both							matched_assay	assay_negative	6
+zhou-047-053	zhou_047_DTHD1	zhou_053_FAS	DTHD1	FAS	047	053	380	240	BD51	AX57	below_cutoff_both									
+zhou-047-058	zhou_047_DTHD1	zhou_058_IRAK1	DTHD1	IRAK1	047	058	930	836	BI51	AX62	below_cutoff_both							matched_assay	assay_negative	3
+zhou-047-059	zhou_047_DTHD1	zhou_059_IRAK2	DTHD1	IRAK2	047	059	2184	1056	BJ51	AX63	reciprocal_positive							matched_assay	assay_positive	5
+zhou-047-060	zhou_047_DTHD1	zhou_060_IRAK3	DTHD1	IRAK3	047	060	518	232	BK51	AX64	below_cutoff_both									
+zhou-047-061	zhou_047_DTHD1	zhou_061_IRAK4	DTHD1	IRAK4	047	061	918	1174	BL51	AX65	one_sided_or_at_cutoff									
+zhou-047-062	zhou_047_DTHD1	zhou_062_LRRD1	DTHD1	LRRD1	047	062	724	1076	BM51	AX66	one_sided_or_at_cutoff									
+zhou-047-063	zhou_047_DTHD1	zhou_063_MALT1	DTHD1	MALT1	047	063	580	632	BN51	AX67	below_cutoff_both									
+zhou-047-067	zhou_047_DTHD1	zhou_067_MYD88	DTHD1	MYD88	047	067	2670	1380	BR51	AX71	reciprocal_positive							matched_assay	assay_positive	6
+zhou-047-068	zhou_047_DTHD1	zhou_068_NFKB1	DTHD1	NFKB1	047	068	358	258	BS51	AX72	below_cutoff_both									
+zhou-047-069	zhou_047_DTHD1	zhou_069_NFKB2	DTHD1	NFKB2	047	069	390	216	BT51	AX73	below_cutoff_both									
+zhou-047-070	zhou_047_DTHD1	zhou_070_NGFR	DTHD1	NGFR	047	070	416	226	BU51	AX74	below_cutoff_both									
+zhou-047-095	zhou_047_DTHD1	zhou_095_PIDD1	DTHD1	PIDD1	047	095	460	316	CT51	AX99	below_cutoff_both									
+zhou-047-103	zhou_047_DTHD1	zhou_103_RIPK1	DTHD1	RIPK1	047	103	418	1386	DB51	AX107	one_sided_or_at_cutoff									
+zhou-047-105	zhou_047_DTHD1	zhou_105_TNFRSF10A	DTHD1	TNFRSF10A	047	105	716	360	DD51	AX109	below_cutoff_both									
+zhou-047-106	zhou_047_DTHD1	zhou_106_TNFRSF10B	DTHD1	TNFRSF10B	047	106	458	230	DE51	AX110	below_cutoff_both									
+zhou-047-107	zhou_047_DTHD1	zhou_107_TNFRSF11B	DTHD1	TNFRSF11B	047	107	800	596	DF51	AX111	below_cutoff_both									
+zhou-047-108	zhou_047_DTHD1	zhou_108_TNFRSF1A	DTHD1	TNFRSF1A	047	108	752	648	DG51	AX112	below_cutoff_both									
+zhou-047-109	zhou_047_DTHD1	zhou_109_TNFRSF21	DTHD1	TNFRSF21	047	109	592	286	DH51	AX113	below_cutoff_both									
+zhou-047-110	zhou_047_DTHD1	zhou_110_TNFRSF25	DTHD1	TNFRSF25	047	110	756	932	DI51	AX114	below_cutoff_both									
+zhou-047-111	zhou_047_DTHD1	zhou_111_TRADD	DTHD1	TRADD	047	111	528	510	DJ51	AX115	below_cutoff_both							matched_assay	assay_negative	5
+zhou-047-112	zhou_047_DTHD1	zhou_112_UNC5B	DTHD1	UNC5B	047	112	494	260	DK51	AX116	below_cutoff_both									
+zhou-047-113	zhou_047_DTHD1	zhou_113_UNC5C	DTHD1	UNC5C	047	113	514	256	DL51	AX117	below_cutoff_both									
+zhou-047-114	zhou_047_DTHD1	zhou_114_UNC5CL	DTHD1	UNC5CL	047	114	420	278	DM51	AX118	below_cutoff_both									
+zhou-047-115	zhou_047_DTHD1	zhou_115_UNC5D	DTHD1	UNC5D	047	115	808	1112	DN51	AX119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-047-116	zhou_047_DTHD1	zhou_116_ZUD	DTHD1	ZUD	047	116	412	432	DO51	AX120	below_cutoff_both									
+zhou-048-048	zhou_048_EDAR	zhou_048_EDAR	EDAR	EDAR	048	048	638		AY52		single_orientation_self_below_cutoff									
+zhou-048-049	zhou_048_EDAR	zhou_049_EDARADD	EDAR	EDARADD	048	049	310	502	AZ52	AY53	below_cutoff_both						Reported EDAR–EDARADD DD association PMID 11780064 and 11882293			
+zhou-048-050	zhou_048_EDAR	zhou_050_FADD	EDAR	FADD	048	050	248	244	BA52	AY54	below_cutoff_both									
+zhou-048-053	zhou_048_EDAR	zhou_053_FAS	EDAR	FAS	048	053	392	296	BD52	AY57	below_cutoff_both									
+zhou-048-058	zhou_048_EDAR	zhou_058_IRAK1	EDAR	IRAK1	048	058	756	852	BI52	AY62	below_cutoff_both									
+zhou-048-059	zhou_048_EDAR	zhou_059_IRAK2	EDAR	IRAK2	048	059	580	598	BJ52	AY63	below_cutoff_both									
+zhou-048-060	zhou_048_EDAR	zhou_060_IRAK3	EDAR	IRAK3	048	060	554	324	BK52	AY64	below_cutoff_both									
+zhou-048-061	zhou_048_EDAR	zhou_061_IRAK4	EDAR	IRAK4	048	061	532	836	BL52	AY65	below_cutoff_both									
+zhou-048-062	zhou_048_EDAR	zhou_062_LRRD1	EDAR	LRRD1	048	062	1130	850	BM52	AY66	one_sided_or_at_cutoff									
+zhou-048-063	zhou_048_EDAR	zhou_063_MALT1	EDAR	MALT1	048	063	418	564	BN52	AY67	below_cutoff_both									
+zhou-048-067	zhou_048_EDAR	zhou_067_MYD88	EDAR	MYD88	048	067	550	714	BR52	AY71	below_cutoff_both									
+zhou-048-068	zhou_048_EDAR	zhou_068_NFKB1	EDAR	NFKB1	048	068	426	246	BS52	AY72	below_cutoff_both									
+zhou-048-069	zhou_048_EDAR	zhou_069_NFKB2	EDAR	NFKB2	048	069	602	236	BT52	AY73	below_cutoff_both									
+zhou-048-070	zhou_048_EDAR	zhou_070_NGFR	EDAR	NGFR	048	070	292	208	BU52	AY74	below_cutoff_both									
+zhou-048-095	zhou_048_EDAR	zhou_095_PIDD1	EDAR	PIDD1	048	095	362	278	CT52	AY99	below_cutoff_both									
+zhou-048-103	zhou_048_EDAR	zhou_103_RIPK1	EDAR	RIPK1	048	103	324	872	DB52	AY107	below_cutoff_both									
+zhou-048-105	zhou_048_EDAR	zhou_105_TNFRSF10A	EDAR	TNFRSF10A	048	105	534	312	DD52	AY109	below_cutoff_both									
+zhou-048-106	zhou_048_EDAR	zhou_106_TNFRSF10B	EDAR	TNFRSF10B	048	106	370	290	DE52	AY110	below_cutoff_both									
+zhou-048-107	zhou_048_EDAR	zhou_107_TNFRSF11B	EDAR	TNFRSF11B	048	107	398	596	DF52	AY111	below_cutoff_both									
+zhou-048-108	zhou_048_EDAR	zhou_108_TNFRSF1A	EDAR	TNFRSF1A	048	108	950	460	DG52	AY112	below_cutoff_both									
+zhou-048-109	zhou_048_EDAR	zhou_109_TNFRSF21	EDAR	TNFRSF21	048	109	510	316	DH52	AY113	below_cutoff_both									
+zhou-048-110	zhou_048_EDAR	zhou_110_TNFRSF25	EDAR	TNFRSF25	048	110	386	494	DI52	AY114	below_cutoff_both									
+zhou-048-111	zhou_048_EDAR	zhou_111_TRADD	EDAR	TRADD	048	111	866	368	DJ52	AY115	below_cutoff_both									
+zhou-048-112	zhou_048_EDAR	zhou_112_UNC5B	EDAR	UNC5B	048	112	464	290	DK52	AY116	below_cutoff_both									
+zhou-048-113	zhou_048_EDAR	zhou_113_UNC5C	EDAR	UNC5C	048	113	358	262	DL52	AY117	below_cutoff_both									
+zhou-048-114	zhou_048_EDAR	zhou_114_UNC5CL	EDAR	UNC5CL	048	114	296	270	DM52	AY118	below_cutoff_both									
+zhou-048-115	zhou_048_EDAR	zhou_115_UNC5D	EDAR	UNC5D	048	115	408	1092	DN52	AY119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-048-116	zhou_048_EDAR	zhou_116_ZUD	EDAR	ZUD	048	116	340	394	DO52	AY120	below_cutoff_both									
+zhou-049-049	zhou_049_EDARADD	zhou_049_EDARADD	EDARADD	EDARADD	049	049	8052		AZ53		single_orientation_self_signal									
+zhou-049-050	zhou_049_EDARADD	zhou_050_FADD	EDARADD	FADD	049	050	272	282	BA53	AZ54	below_cutoff_both									
+zhou-049-053	zhou_049_EDARADD	zhou_053_FAS	EDARADD	FAS	049	053	316	250	BD53	AZ57	below_cutoff_both									
+zhou-049-058	zhou_049_EDARADD	zhou_058_IRAK1	EDARADD	IRAK1	049	058	858	490	BI53	AZ62	below_cutoff_both							matched_assay	assay_negative	7
+zhou-049-059	zhou_049_EDARADD	zhou_059_IRAK2	EDARADD	IRAK2	049	059	518	352	BJ53	AZ63	below_cutoff_both									
+zhou-049-060	zhou_049_EDARADD	zhou_060_IRAK3	EDARADD	IRAK3	049	060	470	298	BK53	AZ64	below_cutoff_both									
+zhou-049-061	zhou_049_EDARADD	zhou_061_IRAK4	EDARADD	IRAK4	049	061	672	544	BL53	AZ65	below_cutoff_both									
+zhou-049-062	zhou_049_EDARADD	zhou_062_LRRD1	EDARADD	LRRD1	049	062	608	410	BM53	AZ66	below_cutoff_both									
+zhou-049-063	zhou_049_EDARADD	zhou_063_MALT1	EDARADD	MALT1	049	063	378	384	BN53	AZ67	below_cutoff_both									
+zhou-049-067	zhou_049_EDARADD	zhou_067_MYD88	EDARADD	MYD88	049	067	492	394	BR53	AZ71	below_cutoff_both									
+zhou-049-068	zhou_049_EDARADD	zhou_068_NFKB1	EDARADD	NFKB1	049	068	244	244	BS53	AZ72	below_cutoff_both									
+zhou-049-069	zhou_049_EDARADD	zhou_069_NFKB2	EDARADD	NFKB2	049	069	232	220	BT53	AZ73	below_cutoff_both									
+zhou-049-070	zhou_049_EDARADD	zhou_070_NGFR	EDARADD	NGFR	049	070	286	242	BU53	AZ74	below_cutoff_both									
+zhou-049-095	zhou_049_EDARADD	zhou_095_PIDD1	EDARADD	PIDD1	049	095	340	234	CT53	AZ99	below_cutoff_both									
+zhou-049-103	zhou_049_EDARADD	zhou_103_RIPK1	EDARADD	RIPK1	049	103	1038	1524	DB53	AZ107	reciprocal_positive							matched_assay	assay_positive	7
+zhou-049-105	zhou_049_EDARADD	zhou_105_TNFRSF10A	EDARADD	TNFRSF10A	049	105	498	276	DD53	AZ109	below_cutoff_both									
+zhou-049-106	zhou_049_EDARADD	zhou_106_TNFRSF10B	EDARADD	TNFRSF10B	049	106	364	260	DE53	AZ110	below_cutoff_both									
+zhou-049-107	zhou_049_EDARADD	zhou_107_TNFRSF11B	EDARADD	TNFRSF11B	049	107	1098	352	DF53	AZ111	one_sided_or_at_cutoff									
+zhou-049-108	zhou_049_EDARADD	zhou_108_TNFRSF1A	EDARADD	TNFRSF1A	049	108	692	692	DG53	AZ112	below_cutoff_both									
+zhou-049-109	zhou_049_EDARADD	zhou_109_TNFRSF21	EDARADD	TNFRSF21	049	109	562	266	DH53	AZ113	below_cutoff_both									
+zhou-049-110	zhou_049_EDARADD	zhou_110_TNFRSF25	EDARADD	TNFRSF25	049	110	678	982	DI53	AZ114	below_cutoff_both									
+zhou-049-111	zhou_049_EDARADD	zhou_111_TRADD	EDARADD	TRADD	049	111	816	450	DJ53	AZ115	below_cutoff_both									
+zhou-049-112	zhou_049_EDARADD	zhou_112_UNC5B	EDARADD	UNC5B	049	112	266	260	DK53	AZ116	below_cutoff_both									
+zhou-049-113	zhou_049_EDARADD	zhou_113_UNC5C	EDARADD	UNC5C	049	113	462	248	DL53	AZ117	below_cutoff_both									
+zhou-049-114	zhou_049_EDARADD	zhou_114_UNC5CL	EDARADD	UNC5CL	049	114	236	270	DM53	AZ118	below_cutoff_both									
+zhou-049-115	zhou_049_EDARADD	zhou_115_UNC5D	EDARADD	UNC5D	049	115	460	678	DN53	AZ119	below_cutoff_both					Control RLU reaches 1000				
+zhou-049-116	zhou_049_EDARADD	zhou_116_ZUD	EDARADD	ZUD	049	116	282	352	DO53	AZ120	below_cutoff_both									
+zhou-050-050	zhou_050_FADD	zhou_050_FADD	FADD	FADD	050	050	214		BA54		single_orientation_self_below_cutoff									
+zhou-050-053	zhou_050_FADD	zhou_053_FAS	FADD	FAS	050	053	222	322	BD54	BA57	below_cutoff_both			3EZQ	Fas–FADD assembly			structure_control	structure_positive	
+zhou-050-058	zhou_050_FADD	zhou_058_IRAK1	FADD	IRAK1	050	058	302	398	BI54	BA62	below_cutoff_both						Reported interaction PMID 17785432			
+zhou-050-059	zhou_050_FADD	zhou_059_IRAK2	FADD	IRAK2	050	059	292	284	BJ54	BA63	below_cutoff_both									
+zhou-050-060	zhou_050_FADD	zhou_060_IRAK3	FADD	IRAK3	050	060	232	214	BK54	BA64	below_cutoff_both									
+zhou-050-061	zhou_050_FADD	zhou_061_IRAK4	FADD	IRAK4	050	061	238	304	BL54	BA65	below_cutoff_both							matched_assay	assay_negative	11
+zhou-050-062	zhou_050_FADD	zhou_062_LRRD1	FADD	LRRD1	050	062	266	376	BM54	BA66	below_cutoff_both									
+zhou-050-063	zhou_050_FADD	zhou_063_MALT1	FADD	MALT1	050	063	238	284	BN54	BA67	below_cutoff_both									
+zhou-050-067	zhou_050_FADD	zhou_067_MYD88	FADD	MYD88	050	067	232	310	BR54	BA71	below_cutoff_both						Reported IRAK1-dependent association PMID 17785432			
+zhou-050-068	zhou_050_FADD	zhou_068_NFKB1	FADD	NFKB1	050	068	246	204	BS54	BA72	below_cutoff_both									
+zhou-050-069	zhou_050_FADD	zhou_069_NFKB2	FADD	NFKB2	050	069	260	232	BT54	BA73	below_cutoff_both									
+zhou-050-070	zhou_050_FADD	zhou_070_NGFR	FADD	NGFR	050	070	256	242	BU54	BA74	below_cutoff_both									
+zhou-050-095	zhou_050_FADD	zhou_095_PIDD1	FADD	PIDD1	050	095	274	220	CT54	BA99	below_cutoff_both									
+zhou-050-103	zhou_050_FADD	zhou_103_RIPK1	FADD	RIPK1	050	103	3828	52618	DB54	BA107	reciprocal_positive	19524513,26186194,9184224						matched_assay	assay_positive	8
+zhou-050-105	zhou_050_FADD	zhou_105_TNFRSF10A	FADD	TNFRSF10A	050	105	238	242	DD54	BA109	below_cutoff_both		9430227							
+zhou-050-106	zhou_050_FADD	zhou_106_TNFRSF10B	FADD	TNFRSF10B	050	106	310	210	DE54	BA110	below_cutoff_both		9430227							
+zhou-050-107	zhou_050_FADD	zhou_107_TNFRSF11B	FADD	TNFRSF11B	050	107	250	250	DF54	BA111	below_cutoff_both									
+zhou-050-108	zhou_050_FADD	zhou_108_TNFRSF1A	FADD	TNFRSF1A	050	108	232	5854	DG54	BA112	one_sided_or_at_cutoff									
+zhou-050-109	zhou_050_FADD	zhou_109_TNFRSF21	FADD	TNFRSF21	050	109	304	194	DH54	BA113	below_cutoff_both									
+zhou-050-110	zhou_050_FADD	zhou_110_TNFRSF25	FADD	TNFRSF25	050	110	242	304	DI54	BA114	below_cutoff_both							matched_assay	assay_negative	14
+zhou-050-111	zhou_050_FADD	zhou_111_TRADD	FADD	TRADD	050	111	1384	14500	DJ54	BA115	reciprocal_positive	30561431,21145461,9184224						matched_assay	assay_positive	9
+zhou-050-112	zhou_050_FADD	zhou_112_UNC5B	FADD	UNC5B	050	112	226	226	DK54	BA116	below_cutoff_both									
+zhou-050-113	zhou_050_FADD	zhou_113_UNC5C	FADD	UNC5C	050	113	240	248	DL54	BA117	below_cutoff_both									
+zhou-050-114	zhou_050_FADD	zhou_114_UNC5CL	FADD	UNC5CL	050	114	232	244	DM54	BA118	below_cutoff_both									
+zhou-050-115	zhou_050_FADD	zhou_115_UNC5D	FADD	UNC5D	050	115	274	510	DN54	BA119	below_cutoff_both					Control RLU reaches 1000				
+zhou-050-116	zhou_050_FADD	zhou_116_ZUD	FADD	ZUD	050	116	224	266	DO54	BA120	below_cutoff_both									
+zhou-053-053	zhou_053_FAS	zhou_053_FAS	FAS	FAS	053	053	250		BD57		single_orientation_self_below_cutoff									
+zhou-053-058	zhou_053_FAS	zhou_058_IRAK1	FAS	IRAK1	053	058	286	318	BI57	BD62	below_cutoff_both									
+zhou-053-059	zhou_053_FAS	zhou_059_IRAK2	FAS	IRAK2	053	059	282	286	BJ57	BD63	below_cutoff_both									
+zhou-053-060	zhou_053_FAS	zhou_060_IRAK3	FAS	IRAK3	053	060	278	200	BK57	BD64	below_cutoff_both									
+zhou-053-061	zhou_053_FAS	zhou_061_IRAK4	FAS	IRAK4	053	061	276	336	BL57	BD65	below_cutoff_both									
+zhou-053-062	zhou_053_FAS	zhou_062_LRRD1	FAS	LRRD1	053	062	234	306	BM57	BD66	below_cutoff_both									
+zhou-053-063	zhou_053_FAS	zhou_063_MALT1	FAS	MALT1	053	063	224	262	BN57	BD67	below_cutoff_both									
+zhou-053-067	zhou_053_FAS	zhou_067_MYD88	FAS	MYD88	053	067	258	310	BR57	BD71	below_cutoff_both									
+zhou-053-068	zhou_053_FAS	zhou_068_NFKB1	FAS	NFKB1	053	068	238	208	BS57	BD72	below_cutoff_both									
+zhou-053-069	zhou_053_FAS	zhou_069_NFKB2	FAS	NFKB2	053	069	252	178	BT57	BD73	below_cutoff_both									
+zhou-053-070	zhou_053_FAS	zhou_070_NGFR	FAS	NGFR	053	070	262	266	BU57	BD74	below_cutoff_both									
+zhou-053-095	zhou_053_FAS	zhou_095_PIDD1	FAS	PIDD1	053	095	290	200	CT57	BD99	below_cutoff_both									
+zhou-053-103	zhou_053_FAS	zhou_103_RIPK1	FAS	RIPK1	053	103	286	8838	DB57	BD107	one_sided_or_at_cutoff									
+zhou-053-105	zhou_053_FAS	zhou_105_TNFRSF10A	FAS	TNFRSF10A	053	105	268	250	DD57	BD109	below_cutoff_both									
+zhou-053-106	zhou_053_FAS	zhou_106_TNFRSF10B	FAS	TNFRSF10B	053	106	352	206	DE57	BD110	below_cutoff_both									
+zhou-053-107	zhou_053_FAS	zhou_107_TNFRSF11B	FAS	TNFRSF11B	053	107	282	238	DF57	BD111	below_cutoff_both									
+zhou-053-108	zhou_053_FAS	zhou_108_TNFRSF1A	FAS	TNFRSF1A	053	108	266	466	DG57	BD112	below_cutoff_both									
+zhou-053-109	zhou_053_FAS	zhou_109_TNFRSF21	FAS	TNFRSF21	053	109	306	252	DH57	BD113	below_cutoff_both									
+zhou-053-110	zhou_053_FAS	zhou_110_TNFRSF25	FAS	TNFRSF25	053	110	244	544	DI57	BD114	below_cutoff_both									
+zhou-053-111	zhou_053_FAS	zhou_111_TRADD	FAS	TRADD	053	111	258	280	DJ57	BD115	below_cutoff_both									
+zhou-053-112	zhou_053_FAS	zhou_112_UNC5B	FAS	UNC5B	053	112	220	212	DK57	BD116	below_cutoff_both									
+zhou-053-113	zhou_053_FAS	zhou_113_UNC5C	FAS	UNC5C	053	113	256	226	DL57	BD117	below_cutoff_both									
+zhou-053-114	zhou_053_FAS	zhou_114_UNC5CL	FAS	UNC5CL	053	114	256	214	DM57	BD118	below_cutoff_both									
+zhou-053-115	zhou_053_FAS	zhou_115_UNC5D	FAS	UNC5D	053	115	256	430	DN57	BD119	below_cutoff_both					Control RLU reaches 1000				
+zhou-053-116	zhou_053_FAS	zhou_116_ZUD	FAS	ZUD	053	116	228	324	DO57	BD120	below_cutoff_both									
+zhou-058-058	zhou_058_IRAK1	zhou_058_IRAK1	IRAK1	IRAK1	058	058	1302		BI62		single_orientation_self_signal									
+zhou-058-059	zhou_058_IRAK1	zhou_059_IRAK2	IRAK1	IRAK2	058	059	5756	1960	BJ62	BI63	reciprocal_positive	10383454,26186194						matched_assay	assay_positive	10
+zhou-058-060	zhou_058_IRAK1	zhou_060_IRAK3	IRAK1	IRAK3	058	060	542	272	BK62	BI64	below_cutoff_both									
+zhou-058-061	zhou_058_IRAK1	zhou_061_IRAK4	IRAK1	IRAK4	058	061	1644	1630	BL62	BI65	reciprocal_positive	12860405,26496610						matched_assay	assay_positive	11
+zhou-058-062	zhou_058_IRAK1	zhou_062_LRRD1	IRAK1	LRRD1	058	062	778	1240	BM62	BI66	one_sided_or_at_cutoff									
+zhou-058-063	zhou_058_IRAK1	zhou_063_MALT1	IRAK1	MALT1	058	063	636	910	BN62	BI67	below_cutoff_both									
+zhou-058-067	zhou_058_IRAK1	zhou_067_MYD88	IRAK1	MYD88	058	067	4038	2594	BR62	BI71	reciprocal_positive	17567694,22623428						matched_assay	assay_positive	12
+zhou-058-068	zhou_058_IRAK1	zhou_068_NFKB1	IRAK1	NFKB1	058	068	296	300	BS62	BI72	below_cutoff_both									
+zhou-058-069	zhou_058_IRAK1	zhou_069_NFKB2	IRAK1	NFKB2	058	069	312	286	BT62	BI73	below_cutoff_both									
+zhou-058-070	zhou_058_IRAK1	zhou_070_NGFR	IRAK1	NGFR	058	070	412	272	BU62	BI74	below_cutoff_both									
+zhou-058-095	zhou_058_IRAK1	zhou_095_PIDD1	IRAK1	PIDD1	058	095	376	274	CT62	BI99	below_cutoff_both									
+zhou-058-103	zhou_058_IRAK1	zhou_103_RIPK1	IRAK1	RIPK1	058	103	570	1644	DB62	BI107	one_sided_or_at_cutoff									
+zhou-058-105	zhou_058_IRAK1	zhou_105_TNFRSF10A	IRAK1	TNFRSF10A	058	105	748	360	DD62	BI109	below_cutoff_both									
+zhou-058-106	zhou_058_IRAK1	zhou_106_TNFRSF10B	IRAK1	TNFRSF10B	058	106	520	272	DE62	BI110	below_cutoff_both									
+zhou-058-107	zhou_058_IRAK1	zhou_107_TNFRSF11B	IRAK1	TNFRSF11B	058	107	864	746	DF62	BI111	below_cutoff_both									
+zhou-058-108	zhou_058_IRAK1	zhou_108_TNFRSF1A	IRAK1	TNFRSF1A	058	108	1012	576	DG62	BI112	one_sided_or_at_cutoff									
+zhou-058-109	zhou_058_IRAK1	zhou_109_TNFRSF21	IRAK1	TNFRSF21	058	109	648	296	DH62	BI113	below_cutoff_both									
+zhou-058-110	zhou_058_IRAK1	zhou_110_TNFRSF25	IRAK1	TNFRSF25	058	110	958	976	DI62	BI114	below_cutoff_both						Listed as double-sided in Zhou Table 1 despite values below 1000 RLU			
+zhou-058-111	zhou_058_IRAK1	zhou_111_TRADD	IRAK1	TRADD	058	111	560	606	DJ62	BI115	below_cutoff_both							matched_assay	assay_negative	15
+zhou-058-112	zhou_058_IRAK1	zhou_112_UNC5B	IRAK1	UNC5B	058	112	416	324	DK62	BI116	below_cutoff_both									
+zhou-058-113	zhou_058_IRAK1	zhou_113_UNC5C	IRAK1	UNC5C	058	113	746	302	DL62	BI117	below_cutoff_both									
+zhou-058-114	zhou_058_IRAK1	zhou_114_UNC5CL	IRAK1	UNC5CL	058	114	408	298	DM62	BI118	below_cutoff_both									
+zhou-058-115	zhou_058_IRAK1	zhou_115_UNC5D	IRAK1	UNC5D	058	115	1254	1682	DN62	BI119	reciprocal_positive					Control RLU reaches 1000				
+zhou-058-116	zhou_058_IRAK1	zhou_116_ZUD	IRAK1	ZUD	058	116	338	676	DO62	BI120	below_cutoff_both									
+zhou-059-059	zhou_059_IRAK2	zhou_059_IRAK2	IRAK2	IRAK2	059	059	996		BJ63		single_orientation_self_below_cutoff									
+zhou-059-060	zhou_059_IRAK2	zhou_060_IRAK3	IRAK2	IRAK3	059	060	374	242	BK63	BJ64	below_cutoff_both									
+zhou-059-061	zhou_059_IRAK2	zhou_061_IRAK4	IRAK2	IRAK4	059	061	884	1694	BL63	BJ65	one_sided_or_at_cutoff			3MOP	Myddosome assembly, IRAK2–IRAK4			structure_control	structure_positive	
+zhou-059-062	zhou_059_IRAK2	zhou_062_LRRD1	IRAK2	LRRD1	059	062	660	2138	BM63	BJ66	one_sided_or_at_cutoff									
+zhou-059-063	zhou_059_IRAK2	zhou_063_MALT1	IRAK2	MALT1	059	063	560	886	BN63	BJ67	below_cutoff_both									
+zhou-059-067	zhou_059_IRAK2	zhou_067_MYD88	IRAK2	MYD88	059	067	902	1184	BR63	BJ71	one_sided_or_at_cutoff						Reported protein association in UniProt O43187 and shared 3MOP assembly			
+zhou-059-068	zhou_059_IRAK2	zhou_068_NFKB1	IRAK2	NFKB1	059	068	332	214	BS63	BJ72	below_cutoff_both									
+zhou-059-069	zhou_059_IRAK2	zhou_069_NFKB2	IRAK2	NFKB2	059	069	300	222	BT63	BJ73	below_cutoff_both									
+zhou-059-070	zhou_059_IRAK2	zhou_070_NGFR	IRAK2	NGFR	059	070	314	222	BU63	BJ74	below_cutoff_both									
+zhou-059-095	zhou_059_IRAK2	zhou_095_PIDD1	IRAK2	PIDD1	059	095	346	222	CT63	BJ99	below_cutoff_both									
+zhou-059-103	zhou_059_IRAK2	zhou_103_RIPK1	IRAK2	RIPK1	059	103	364	1118	DB63	BJ107	one_sided_or_at_cutoff									
+zhou-059-105	zhou_059_IRAK2	zhou_105_TNFRSF10A	IRAK2	TNFRSF10A	059	105	740	470	DD63	BJ109	below_cutoff_both									
+zhou-059-106	zhou_059_IRAK2	zhou_106_TNFRSF10B	IRAK2	TNFRSF10B	059	106	386	326	DE63	BJ110	below_cutoff_both									
+zhou-059-107	zhou_059_IRAK2	zhou_107_TNFRSF11B	IRAK2	TNFRSF11B	059	107	696	838	DF63	BJ111	below_cutoff_both									
+zhou-059-108	zhou_059_IRAK2	zhou_108_TNFRSF1A	IRAK2	TNFRSF1A	059	108	422	482	DG63	BJ112	below_cutoff_both							matched_assay	assay_negative	13
+zhou-059-109	zhou_059_IRAK2	zhou_109_TNFRSF21	IRAK2	TNFRSF21	059	109	528	268	DH63	BJ113	below_cutoff_both									
+zhou-059-110	zhou_059_IRAK2	zhou_110_TNFRSF25	IRAK2	TNFRSF25	059	110	464	600	DI63	BJ114	below_cutoff_both									
+zhou-059-111	zhou_059_IRAK2	zhou_111_TRADD	IRAK2	TRADD	059	111	504	432	DJ63	BJ115	below_cutoff_both							matched_assay	assay_negative	18
+zhou-059-112	zhou_059_IRAK2	zhou_112_UNC5B	IRAK2	UNC5B	059	112	384	278	DK63	BJ116	below_cutoff_both									
+zhou-059-113	zhou_059_IRAK2	zhou_113_UNC5C	IRAK2	UNC5C	059	113	546	286	DL63	BJ117	below_cutoff_both									
+zhou-059-114	zhou_059_IRAK2	zhou_114_UNC5CL	IRAK2	UNC5CL	059	114	338	280	DM63	BJ118	below_cutoff_both									
+zhou-059-115	zhou_059_IRAK2	zhou_115_UNC5D	IRAK2	UNC5D	059	115	614	3102	DN63	BJ119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-059-116	zhou_059_IRAK2	zhou_116_ZUD	IRAK2	ZUD	059	116	312	510	DO63	BJ120	below_cutoff_both									
+zhou-060-060	zhou_060_IRAK3	zhou_060_IRAK3	IRAK3	IRAK3	060	060	362		BK64		single_orientation_self_below_cutoff									
+zhou-060-061	zhou_060_IRAK3	zhou_061_IRAK4	IRAK3	IRAK4	060	061	248	460	BL64	BK65	below_cutoff_both									
+zhou-060-062	zhou_060_IRAK3	zhou_062_LRRD1	IRAK3	LRRD1	060	062	228	512	BM64	BK66	below_cutoff_both									
+zhou-060-063	zhou_060_IRAK3	zhou_063_MALT1	IRAK3	MALT1	060	063	220	380	BN64	BK67	below_cutoff_both									
+zhou-060-067	zhou_060_IRAK3	zhou_067_MYD88	IRAK3	MYD88	060	067	232	416	BR64	BK71	below_cutoff_both									
+zhou-060-068	zhou_060_IRAK3	zhou_068_NFKB1	IRAK3	NFKB1	060	068	294	232	BS64	BK72	below_cutoff_both									
+zhou-060-069	zhou_060_IRAK3	zhou_069_NFKB2	IRAK3	NFKB2	060	069	248	214	BT64	BK73	below_cutoff_both									
+zhou-060-070	zhou_060_IRAK3	zhou_070_NGFR	IRAK3	NGFR	060	070	234	250	BU64	BK74	below_cutoff_both									
+zhou-060-095	zhou_060_IRAK3	zhou_095_PIDD1	IRAK3	PIDD1	060	095	256	236	CT64	BK99	below_cutoff_both									
+zhou-060-103	zhou_060_IRAK3	zhou_103_RIPK1	IRAK3	RIPK1	060	103	252	532	DB64	BK107	below_cutoff_both									
+zhou-060-105	zhou_060_IRAK3	zhou_105_TNFRSF10A	IRAK3	TNFRSF10A	060	105	262	312	DD64	BK109	below_cutoff_both									
+zhou-060-106	zhou_060_IRAK3	zhou_106_TNFRSF10B	IRAK3	TNFRSF10B	060	106	288	418	DE64	BK110	below_cutoff_both									
+zhou-060-107	zhou_060_IRAK3	zhou_107_TNFRSF11B	IRAK3	TNFRSF11B	060	107	230	352	DF64	BK111	below_cutoff_both									
+zhou-060-108	zhou_060_IRAK3	zhou_108_TNFRSF1A	IRAK3	TNFRSF1A	060	108	222	572	DG64	BK112	below_cutoff_both									
+zhou-060-109	zhou_060_IRAK3	zhou_109_TNFRSF21	IRAK3	TNFRSF21	060	109	346	298	DH64	BK113	below_cutoff_both									
+zhou-060-110	zhou_060_IRAK3	zhou_110_TNFRSF25	IRAK3	TNFRSF25	060	110	238	398	DI64	BK114	below_cutoff_both									
+zhou-060-111	zhou_060_IRAK3	zhou_111_TRADD	IRAK3	TRADD	060	111	248	326	DJ64	BK115	below_cutoff_both									
+zhou-060-112	zhou_060_IRAK3	zhou_112_UNC5B	IRAK3	UNC5B	060	112	294	264	DK64	BK116	below_cutoff_both									
+zhou-060-113	zhou_060_IRAK3	zhou_113_UNC5C	IRAK3	UNC5C	060	113	296	230	DL64	BK117	below_cutoff_both									
+zhou-060-114	zhou_060_IRAK3	zhou_114_UNC5CL	IRAK3	UNC5CL	060	114	236	284	DM64	BK118	below_cutoff_both									
+zhou-060-115	zhou_060_IRAK3	zhou_115_UNC5D	IRAK3	UNC5D	060	115	290	650	DN64	BK119	below_cutoff_both					Control RLU reaches 1000				
+zhou-060-116	zhou_060_IRAK3	zhou_116_ZUD	IRAK3	ZUD	060	116	212	306	DO64	BK120	below_cutoff_both									
+zhou-061-061	zhou_061_IRAK4	zhou_061_IRAK4	IRAK4	IRAK4	061	061	1454		BL65		single_orientation_self_signal									
+zhou-061-062	zhou_061_IRAK4	zhou_062_LRRD1	IRAK4	LRRD1	061	062	1000	1172	BM65	BL66	one_sided_or_at_cutoff									
+zhou-061-063	zhou_061_IRAK4	zhou_063_MALT1	IRAK4	MALT1	061	063	690	640	BN65	BL67	below_cutoff_both									
+zhou-061-067	zhou_061_IRAK4	zhou_067_MYD88	IRAK4	MYD88	061	067	1592	854	BR65	BL71	one_sided_or_at_cutoff			3MOP	Myddosome assembly, IRAK4–MyD88			structure_control	structure_positive	
+zhou-061-068	zhou_061_IRAK4	zhou_068_NFKB1	IRAK4	NFKB1	061	068	368	192	BS65	BL72	below_cutoff_both									
+zhou-061-069	zhou_061_IRAK4	zhou_069_NFKB2	IRAK4	NFKB2	061	069	400	226	BT65	BL73	below_cutoff_both									
+zhou-061-070	zhou_061_IRAK4	zhou_070_NGFR	IRAK4	NGFR	061	070	390	234	BU65	BL74	below_cutoff_both									
+zhou-061-095	zhou_061_IRAK4	zhou_095_PIDD1	IRAK4	PIDD1	061	095	422	248	CT65	BL99	below_cutoff_both									
+zhou-061-103	zhou_061_IRAK4	zhou_103_RIPK1	IRAK4	RIPK1	061	103	568	1092	DB65	BL107	one_sided_or_at_cutoff									
+zhou-061-105	zhou_061_IRAK4	zhou_105_TNFRSF10A	IRAK4	TNFRSF10A	061	105	904	358	DD65	BL109	below_cutoff_both									
+zhou-061-106	zhou_061_IRAK4	zhou_106_TNFRSF10B	IRAK4	TNFRSF10B	061	106	554	228	DE65	BL110	below_cutoff_both									
+zhou-061-107	zhou_061_IRAK4	zhou_107_TNFRSF11B	IRAK4	TNFRSF11B	061	107	948	614	DF65	BL111	below_cutoff_both									
+zhou-061-108	zhou_061_IRAK4	zhou_108_TNFRSF1A	IRAK4	TNFRSF1A	061	108	658	518	DG65	BL112	below_cutoff_both									
+zhou-061-109	zhou_061_IRAK4	zhou_109_TNFRSF21	IRAK4	TNFRSF21	061	109	676	254	DH65	BL113	below_cutoff_both									
+zhou-061-110	zhou_061_IRAK4	zhou_110_TNFRSF25	IRAK4	TNFRSF25	061	110	708	836	DI65	BL114	below_cutoff_both									
+zhou-061-111	zhou_061_IRAK4	zhou_111_TRADD	IRAK4	TRADD	061	111	616	514	DJ65	BL115	below_cutoff_both									
+zhou-061-112	zhou_061_IRAK4	zhou_112_UNC5B	IRAK4	UNC5B	061	112	452	228	DK65	BL116	below_cutoff_both									
+zhou-061-113	zhou_061_IRAK4	zhou_113_UNC5C	IRAK4	UNC5C	061	113	570	242	DL65	BL117	below_cutoff_both									
+zhou-061-114	zhou_061_IRAK4	zhou_114_UNC5CL	IRAK4	UNC5CL	061	114	398	304	DM65	BL118	below_cutoff_both									
+zhou-061-115	zhou_061_IRAK4	zhou_115_UNC5D	IRAK4	UNC5D	061	115	896	1218	DN65	BL119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-061-116	zhou_061_IRAK4	zhou_116_ZUD	IRAK4	ZUD	061	116	390	400	DO65	BL120	below_cutoff_both									
+zhou-062-062	zhou_062_LRRD1	zhou_062_LRRD1	LRRD1	LRRD1	062	062	894		BM66		single_orientation_self_below_cutoff									
+zhou-062-063	zhou_062_LRRD1	zhou_063_MALT1	LRRD1	MALT1	062	063	598	486	BN66	BM67	below_cutoff_both									
+zhou-062-067	zhou_062_LRRD1	zhou_067_MYD88	LRRD1	MYD88	062	067	1962	898	BR66	BM71	one_sided_or_at_cutoff									
+zhou-062-068	zhou_062_LRRD1	zhou_068_NFKB1	LRRD1	NFKB1	062	068	326	196	BS66	BM72	below_cutoff_both									
+zhou-062-069	zhou_062_LRRD1	zhou_069_NFKB2	LRRD1	NFKB2	062	069	344	214	BT66	BM73	below_cutoff_both									
+zhou-062-070	zhou_062_LRRD1	zhou_070_NGFR	LRRD1	NGFR	062	070	348	362	BU66	BM74	below_cutoff_both									
+zhou-062-095	zhou_062_LRRD1	zhou_095_PIDD1	LRRD1	PIDD1	062	095	370	220	CT66	BM99	below_cutoff_both									
+zhou-062-103	zhou_062_LRRD1	zhou_103_RIPK1	LRRD1	RIPK1	062	103	374	1036	DB66	BM107	one_sided_or_at_cutoff									
+zhou-062-105	zhou_062_LRRD1	zhou_105_TNFRSF10A	LRRD1	TNFRSF10A	062	105	894	378	DD66	BM109	below_cutoff_both									
+zhou-062-106	zhou_062_LRRD1	zhou_106_TNFRSF10B	LRRD1	TNFRSF10B	062	106	528	778	DE66	BM110	below_cutoff_both									
+zhou-062-107	zhou_062_LRRD1	zhou_107_TNFRSF11B	LRRD1	TNFRSF11B	062	107	648	468	DF66	BM111	below_cutoff_both									
+zhou-062-108	zhou_062_LRRD1	zhou_108_TNFRSF1A	LRRD1	TNFRSF1A	062	108	738	592	DG66	BM112	below_cutoff_both									
+zhou-062-109	zhou_062_LRRD1	zhou_109_TNFRSF21	LRRD1	TNFRSF21	062	109	532	484	DH66	BM113	below_cutoff_both									
+zhou-062-110	zhou_062_LRRD1	zhou_110_TNFRSF25	LRRD1	TNFRSF25	062	110	676	860	DI66	BM114	below_cutoff_both									
+zhou-062-111	zhou_062_LRRD1	zhou_111_TRADD	LRRD1	TRADD	062	111	528	438	DJ66	BM115	below_cutoff_both									
+zhou-062-112	zhou_062_LRRD1	zhou_112_UNC5B	LRRD1	UNC5B	062	112	398	240	DK66	BM116	below_cutoff_both									
+zhou-062-113	zhou_062_LRRD1	zhou_113_UNC5C	LRRD1	UNC5C	062	113	498	238	DL66	BM117	below_cutoff_both									
+zhou-062-114	zhou_062_LRRD1	zhou_114_UNC5CL	LRRD1	UNC5CL	062	114	322	266	DM66	BM118	below_cutoff_both									
+zhou-062-115	zhou_062_LRRD1	zhou_115_UNC5D	LRRD1	UNC5D	062	115	756	1018	DN66	BM119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-062-116	zhou_062_LRRD1	zhou_116_ZUD	LRRD1	ZUD	062	116	356	332	DO66	BM120	below_cutoff_both									
+zhou-063-063	zhou_063_MALT1	zhou_063_MALT1	MALT1	MALT1	063	063	410		BN67		single_orientation_self_below_cutoff									
+zhou-063-067	zhou_063_MALT1	zhou_067_MYD88	MALT1	MYD88	063	067	770	448	BR67	BN71	below_cutoff_both									
+zhou-063-068	zhou_063_MALT1	zhou_068_NFKB1	MALT1	NFKB1	063	068	266	224	BS67	BN72	below_cutoff_both									
+zhou-063-069	zhou_063_MALT1	zhou_069_NFKB2	MALT1	NFKB2	063	069	258	204	BT67	BN73	below_cutoff_both									
+zhou-063-070	zhou_063_MALT1	zhou_070_NGFR	MALT1	NGFR	063	070	316	222	BU67	BN74	below_cutoff_both									
+zhou-063-095	zhou_063_MALT1	zhou_095_PIDD1	MALT1	PIDD1	063	095	328	208	CT67	BN99	below_cutoff_both									
+zhou-063-103	zhou_063_MALT1	zhou_103_RIPK1	MALT1	RIPK1	063	103	358	512	DB67	BN107	below_cutoff_both									
+zhou-063-105	zhou_063_MALT1	zhou_105_TNFRSF10A	MALT1	TNFRSF10A	063	105	620	284	DD67	BN109	below_cutoff_both									
+zhou-063-106	zhou_063_MALT1	zhou_106_TNFRSF10B	MALT1	TNFRSF10B	063	106	414	236	DE67	BN110	below_cutoff_both									
+zhou-063-107	zhou_063_MALT1	zhou_107_TNFRSF11B	MALT1	TNFRSF11B	063	107	566	466	DF67	BN111	below_cutoff_both									
+zhou-063-108	zhou_063_MALT1	zhou_108_TNFRSF1A	MALT1	TNFRSF1A	063	108	478	388	DG67	BN112	below_cutoff_both									
+zhou-063-109	zhou_063_MALT1	zhou_109_TNFRSF21	MALT1	TNFRSF21	063	109	454	220	DH67	BN113	below_cutoff_both									
+zhou-063-110	zhou_063_MALT1	zhou_110_TNFRSF25	MALT1	TNFRSF25	063	110	480	464	DI67	BN114	below_cutoff_both									
+zhou-063-111	zhou_063_MALT1	zhou_111_TRADD	MALT1	TRADD	063	111	492	360	DJ67	BN115	below_cutoff_both									
+zhou-063-112	zhou_063_MALT1	zhou_112_UNC5B	MALT1	UNC5B	063	112	304	248	DK67	BN116	below_cutoff_both									
+zhou-063-113	zhou_063_MALT1	zhou_113_UNC5C	MALT1	UNC5C	063	113	392	238	DL67	BN117	below_cutoff_both									
+zhou-063-114	zhou_063_MALT1	zhou_114_UNC5CL	MALT1	UNC5CL	063	114	288	258	DM67	BN118	below_cutoff_both									
+zhou-063-115	zhou_063_MALT1	zhou_115_UNC5D	MALT1	UNC5D	063	115	504	736	DN67	BN119	below_cutoff_both					Control RLU reaches 1000				
+zhou-063-116	zhou_063_MALT1	zhou_116_ZUD	MALT1	ZUD	063	116	300	372	DO67	BN120	below_cutoff_both									
+zhou-067-067	zhou_067_MYD88	zhou_067_MYD88	MYD88	MYD88	067	067	798		BR71		single_orientation_self_below_cutoff									
+zhou-067-068	zhou_067_MYD88	zhou_068_NFKB1	MYD88	NFKB1	067	068	300	226	BS71	BR72	below_cutoff_both									
+zhou-067-069	zhou_067_MYD88	zhou_069_NFKB2	MYD88	NFKB2	067	069	312	272	BT71	BR73	below_cutoff_both									
+zhou-067-070	zhou_067_MYD88	zhou_070_NGFR	MYD88	NGFR	067	070	334	222	BU71	BR74	below_cutoff_both									
+zhou-067-095	zhou_067_MYD88	zhou_095_PIDD1	MYD88	PIDD1	067	095	356	204	CT71	BR99	below_cutoff_both									
+zhou-067-103	zhou_067_MYD88	zhou_103_RIPK1	MYD88	RIPK1	067	103	396	520	DB71	BR107	below_cutoff_both							matched_assay	assay_negative	4
+zhou-067-105	zhou_067_MYD88	zhou_105_TNFRSF10A	MYD88	TNFRSF10A	067	105	1022	750	DD71	BR109	one_sided_or_at_cutoff									
+zhou-067-106	zhou_067_MYD88	zhou_106_TNFRSF10B	MYD88	TNFRSF10B	067	106	546	340	DE71	BR110	below_cutoff_both									
+zhou-067-107	zhou_067_MYD88	zhou_107_TNFRSF11B	MYD88	TNFRSF11B	067	107	726	1028	DF71	BR111	one_sided_or_at_cutoff									
+zhou-067-108	zhou_067_MYD88	zhou_108_TNFRSF1A	MYD88	TNFRSF1A	067	108	434	448	DG71	BR112	below_cutoff_both									
+zhou-067-109	zhou_067_MYD88	zhou_109_TNFRSF21	MYD88	TNFRSF21	067	109	572	260	DH71	BR113	below_cutoff_both									
+zhou-067-110	zhou_067_MYD88	zhou_110_TNFRSF25	MYD88	TNFRSF25	067	110	490	508	DI71	BR114	below_cutoff_both							matched_assay	assay_negative	16
+zhou-067-111	zhou_067_MYD88	zhou_111_TRADD	MYD88	TRADD	067	111	478	458	DJ71	BR115	below_cutoff_both							matched_assay	assay_negative	12
+zhou-067-112	zhou_067_MYD88	zhou_112_UNC5B	MYD88	UNC5B	067	112	358	260	DK71	BR116	below_cutoff_both									
+zhou-067-113	zhou_067_MYD88	zhou_113_UNC5C	MYD88	UNC5C	067	113	496	264	DL71	BR117	below_cutoff_both									
+zhou-067-114	zhou_067_MYD88	zhou_114_UNC5CL	MYD88	UNC5CL	067	114	318	272	DM71	BR118	below_cutoff_both									
+zhou-067-115	zhou_067_MYD88	zhou_115_UNC5D	MYD88	UNC5D	067	115	580	3966	DN71	BR119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-067-116	zhou_067_MYD88	zhou_116_ZUD	MYD88	ZUD	067	116	286	438	DO71	BR120	below_cutoff_both									
+zhou-068-068	zhou_068_NFKB1	zhou_068_NFKB1	NFKB1	NFKB1	068	068	206		BS72		single_orientation_self_below_cutoff									
+zhou-068-069	zhou_068_NFKB1	zhou_069_NFKB2	NFKB1	NFKB2	068	069	244	220	BT72	BS73	below_cutoff_both									
+zhou-068-070	zhou_068_NFKB1	zhou_070_NGFR	NFKB1	NGFR	068	070	232	256	BU72	BS74	below_cutoff_both									
+zhou-068-095	zhou_068_NFKB1	zhou_095_PIDD1	NFKB1	PIDD1	068	095	248	238	CT72	BS99	below_cutoff_both									
+zhou-068-103	zhou_068_NFKB1	zhou_103_RIPK1	NFKB1	RIPK1	068	103	232	246	DB72	BS107	below_cutoff_both									
+zhou-068-105	zhou_068_NFKB1	zhou_105_TNFRSF10A	NFKB1	TNFRSF10A	068	105	260	318	DD72	BS109	below_cutoff_both									
+zhou-068-106	zhou_068_NFKB1	zhou_106_TNFRSF10B	NFKB1	TNFRSF10B	068	106	254	332	DE72	BS110	below_cutoff_both									
+zhou-068-107	zhou_068_NFKB1	zhou_107_TNFRSF11B	NFKB1	TNFRSF11B	068	107	224	272	DF72	BS111	below_cutoff_both									
+zhou-068-108	zhou_068_NFKB1	zhou_108_TNFRSF1A	NFKB1	TNFRSF1A	068	108	288	294	DG72	BS112	below_cutoff_both									
+zhou-068-109	zhou_068_NFKB1	zhou_109_TNFRSF21	NFKB1	TNFRSF21	068	109	270	304	DH72	BS113	below_cutoff_both									
+zhou-068-110	zhou_068_NFKB1	zhou_110_TNFRSF25	NFKB1	TNFRSF25	068	110	236	274	DI72	BS114	below_cutoff_both									
+zhou-068-111	zhou_068_NFKB1	zhou_111_TRADD	NFKB1	TRADD	068	111	290	214	DJ72	BS115	below_cutoff_both									
+zhou-068-112	zhou_068_NFKB1	zhou_112_UNC5B	NFKB1	UNC5B	068	112	224	250	DK72	BS116	below_cutoff_both									
+zhou-068-113	zhou_068_NFKB1	zhou_113_UNC5C	NFKB1	UNC5C	068	113	260	284	DL72	BS117	below_cutoff_both									
+zhou-068-114	zhou_068_NFKB1	zhou_114_UNC5CL	NFKB1	UNC5CL	068	114	224	252	DM72	BS118	below_cutoff_both									
+zhou-068-115	zhou_068_NFKB1	zhou_115_UNC5D	NFKB1	UNC5D	068	115	204	394	DN72	BS119	below_cutoff_both					Control RLU reaches 1000				
+zhou-068-116	zhou_068_NFKB1	zhou_116_ZUD	NFKB1	ZUD	068	116	222	284	DO72	BS120	below_cutoff_both									
+zhou-069-069	zhou_069_NFKB2	zhou_069_NFKB2	NFKB2	NFKB2	069	069	230		BT73		single_orientation_self_below_cutoff									
+zhou-069-070	zhou_069_NFKB2	zhou_070_NGFR	NFKB2	NGFR	069	070	236	212	BU73	BT74	below_cutoff_both									
+zhou-069-095	zhou_069_NFKB2	zhou_095_PIDD1	NFKB2	PIDD1	069	095	250	238	CT73	BT99	below_cutoff_both									
+zhou-069-103	zhou_069_NFKB2	zhou_103_RIPK1	NFKB2	RIPK1	069	103	240	264	DB73	BT107	below_cutoff_both									
+zhou-069-105	zhou_069_NFKB2	zhou_105_TNFRSF10A	NFKB2	TNFRSF10A	069	105	262	270	DD73	BT109	below_cutoff_both									
+zhou-069-106	zhou_069_NFKB2	zhou_106_TNFRSF10B	NFKB2	TNFRSF10B	069	106	322	256	DE73	BT110	below_cutoff_both									
+zhou-069-107	zhou_069_NFKB2	zhou_107_TNFRSF11B	NFKB2	TNFRSF11B	069	107	248	266	DF73	BT111	below_cutoff_both									
+zhou-069-108	zhou_069_NFKB2	zhou_108_TNFRSF1A	NFKB2	TNFRSF1A	069	108	260	306	DG73	BT112	below_cutoff_both									
+zhou-069-109	zhou_069_NFKB2	zhou_109_TNFRSF21	NFKB2	TNFRSF21	069	109	284	270	DH73	BT113	below_cutoff_both									
+zhou-069-110	zhou_069_NFKB2	zhou_110_TNFRSF25	NFKB2	TNFRSF25	069	110	240	258	DI73	BT114	below_cutoff_both									
+zhou-069-111	zhou_069_NFKB2	zhou_111_TRADD	NFKB2	TRADD	069	111	252	208	DJ73	BT115	below_cutoff_both									
+zhou-069-112	zhou_069_NFKB2	zhou_112_UNC5B	NFKB2	UNC5B	069	112	234	220	DK73	BT116	below_cutoff_both									
+zhou-069-113	zhou_069_NFKB2	zhou_113_UNC5C	NFKB2	UNC5C	069	113	232	318	DL73	BT117	below_cutoff_both									
+zhou-069-114	zhou_069_NFKB2	zhou_114_UNC5CL	NFKB2	UNC5CL	069	114	244	290	DM73	BT118	below_cutoff_both									
+zhou-069-115	zhou_069_NFKB2	zhou_115_UNC5D	NFKB2	UNC5D	069	115	252	400	DN73	BT119	below_cutoff_both					Control RLU reaches 1000				
+zhou-069-116	zhou_069_NFKB2	zhou_116_ZUD	NFKB2	ZUD	069	116	238	298	DO73	BT120	below_cutoff_both									
+zhou-070-070	zhou_070_NGFR	zhou_070_NGFR	NGFR	NGFR	070	070	274		BU74		single_orientation_self_below_cutoff			2N97	solution NMR homodimer			structure_control	structure_positive	
+zhou-070-095	zhou_070_NGFR	zhou_095_PIDD1	NGFR	PIDD1	070	095	258	274	CT74	BU99	below_cutoff_both									
+zhou-070-103	zhou_070_NGFR	zhou_103_RIPK1	NGFR	RIPK1	070	103	252	298	DB74	BU107	below_cutoff_both									
+zhou-070-105	zhou_070_NGFR	zhou_105_TNFRSF10A	NGFR	TNFRSF10A	070	105	234	272	DD74	BU109	below_cutoff_both									
+zhou-070-106	zhou_070_NGFR	zhou_106_TNFRSF10B	NGFR	TNFRSF10B	070	106	796	288	DE74	BU110	below_cutoff_both									
+zhou-070-107	zhou_070_NGFR	zhou_107_TNFRSF11B	NGFR	TNFRSF11B	070	107	238	334	DF74	BU111	below_cutoff_both									
+zhou-070-108	zhou_070_NGFR	zhou_108_TNFRSF1A	NGFR	TNFRSF1A	070	108	238	348	DG74	BU112	below_cutoff_both									
+zhou-070-109	zhou_070_NGFR	zhou_109_TNFRSF21	NGFR	TNFRSF21	070	109	476	248	DH74	BU113	below_cutoff_both									
+zhou-070-110	zhou_070_NGFR	zhou_110_TNFRSF25	NGFR	TNFRSF25	070	110	204	314	DI74	BU114	below_cutoff_both									
+zhou-070-111	zhou_070_NGFR	zhou_111_TRADD	NGFR	TRADD	070	111	286	240	DJ74	BU115	below_cutoff_both			7CSQ	solution NMR heterodimer			structure_control	structure_positive	
+zhou-070-112	zhou_070_NGFR	zhou_112_UNC5B	NGFR	UNC5B	070	112	208	270	DK74	BU116	below_cutoff_both									
+zhou-070-113	zhou_070_NGFR	zhou_113_UNC5C	NGFR	UNC5C	070	113	204	270	DL74	BU117	below_cutoff_both									
+zhou-070-114	zhou_070_NGFR	zhou_114_UNC5CL	NGFR	UNC5CL	070	114	214	294	DM74	BU118	below_cutoff_both									
+zhou-070-115	zhou_070_NGFR	zhou_115_UNC5D	NGFR	UNC5D	070	115	224	568	DN74	BU119	below_cutoff_both					Control RLU reaches 1000				
+zhou-070-116	zhou_070_NGFR	zhou_116_ZUD	NGFR	ZUD	070	116	184	308	DO74	BU120	below_cutoff_both									
+zhou-095-095	zhou_095_PIDD1	zhou_095_PIDD1	PIDD1	PIDD1	095	095	244		CT99		single_orientation_self_below_cutoff									
+zhou-095-103	zhou_095_PIDD1	zhou_103_RIPK1	PIDD1	RIPK1	095	103	230	412	DB99	CT107	below_cutoff_both									
+zhou-095-105	zhou_095_PIDD1	zhou_105_TNFRSF10A	PIDD1	TNFRSF10A	095	105	208	288	DD99	CT109	below_cutoff_both									
+zhou-095-106	zhou_095_PIDD1	zhou_106_TNFRSF10B	PIDD1	TNFRSF10B	095	106	430	370	DE99	CT110	below_cutoff_both									
+zhou-095-107	zhou_095_PIDD1	zhou_107_TNFRSF11B	PIDD1	TNFRSF11B	095	107	242	332	DF99	CT111	below_cutoff_both									
+zhou-095-108	zhou_095_PIDD1	zhou_108_TNFRSF1A	PIDD1	TNFRSF1A	095	108	212	356	DG99	CT112	below_cutoff_both									
+zhou-095-109	zhou_095_PIDD1	zhou_109_TNFRSF21	PIDD1	TNFRSF21	095	109	282	306	DH99	CT113	below_cutoff_both									
+zhou-095-110	zhou_095_PIDD1	zhou_110_TNFRSF25	PIDD1	TNFRSF25	095	110	210	298	DI99	CT114	below_cutoff_both									
+zhou-095-111	zhou_095_PIDD1	zhou_111_TRADD	PIDD1	TRADD	095	111	236	4018	DJ99	CT115	one_sided_or_at_cutoff									
+zhou-095-112	zhou_095_PIDD1	zhou_112_UNC5B	PIDD1	UNC5B	095	112	222	292	DK99	CT116	below_cutoff_both									
+zhou-095-113	zhou_095_PIDD1	zhou_113_UNC5C	PIDD1	UNC5C	095	113	222	256	DL99	CT117	below_cutoff_both									
+zhou-095-114	zhou_095_PIDD1	zhou_114_UNC5CL	PIDD1	UNC5CL	095	114	210	308	DM99	CT118	below_cutoff_both									
+zhou-095-115	zhou_095_PIDD1	zhou_115_UNC5D	PIDD1	UNC5D	095	115	246	510	DN99	CT119	below_cutoff_both					Control RLU reaches 1000				
+zhou-095-116	zhou_095_PIDD1	zhou_116_ZUD	PIDD1	ZUD	095	116	212	314	DO99	CT120	below_cutoff_both									
+zhou-103-103	zhou_103_RIPK1	zhou_103_RIPK1	RIPK1	RIPK1	103	103	73136		DB107		single_orientation_self_signal			9XON	RIPK1 DD filament			structure_control	structure_positive	
+zhou-103-105	zhou_103_RIPK1	zhou_105_TNFRSF10A	RIPK1	TNFRSF10A	103	105	858	294	DD107	DB109	below_cutoff_both									
+zhou-103-106	zhou_103_RIPK1	zhou_106_TNFRSF10B	RIPK1	TNFRSF10B	103	106	1062	214	DE107	DB110	one_sided_or_at_cutoff									
+zhou-103-107	zhou_103_RIPK1	zhou_107_TNFRSF11B	RIPK1	TNFRSF11B	103	107	2722	324	DF107	DB111	one_sided_or_at_cutoff									
+zhou-103-108	zhou_103_RIPK1	zhou_108_TNFRSF1A	RIPK1	TNFRSF1A	103	108	3886	11094	DG107	DB112	reciprocal_positive	16611992,21145461,9184224						matched_assay	assay_positive	13
+zhou-103-109	zhou_103_RIPK1	zhou_109_TNFRSF21	RIPK1	TNFRSF21	103	109	840	234	DH107	DB113	below_cutoff_both									
+zhou-103-110	zhou_103_RIPK1	zhou_110_TNFRSF25	RIPK1	TNFRSF25	103	110	1762	1122	DI107	DB114	reciprocal_positive	26186194						matched_assay	assay_positive	14
+zhou-103-111	zhou_103_RIPK1	zhou_111_TRADD	RIPK1	TRADD	103	111	6130	3896	DJ107	DB115	reciprocal_positive	8612133,18655028,9184224						matched_assay	assay_positive	15
+zhou-103-112	zhou_103_RIPK1	zhou_112_UNC5B	RIPK1	UNC5B	103	112	314	270	DK107	DB116	below_cutoff_both									
+zhou-103-113	zhou_103_RIPK1	zhou_113_UNC5C	RIPK1	UNC5C	103	113	660	236	DL107	DB117	below_cutoff_both									
+zhou-103-114	zhou_103_RIPK1	zhou_114_UNC5CL	RIPK1	UNC5CL	103	114	272	256	DM107	DB118	below_cutoff_both									
+zhou-103-115	zhou_103_RIPK1	zhou_115_UNC5D	RIPK1	UNC5D	103	115	990	576	DN107	DB119	below_cutoff_both					Control RLU reaches 1000				
+zhou-103-116	zhou_103_RIPK1	zhou_116_ZUD	RIPK1	ZUD	103	116	282	374	DO107	DB120	below_cutoff_both									
+zhou-105-105	zhou_105_TNFRSF10A	zhou_105_TNFRSF10A	TNFRSF10A	TNFRSF10A	105	105	360		DD109		single_orientation_self_below_cutoff									
+zhou-105-106	zhou_105_TNFRSF10A	zhou_106_TNFRSF10B	TNFRSF10A	TNFRSF10B	105	106	330	638	DE109	DD110	below_cutoff_both									
+zhou-105-107	zhou_105_TNFRSF10A	zhou_107_TNFRSF11B	TNFRSF10A	TNFRSF11B	105	107	344	496	DF109	DD111	below_cutoff_both									
+zhou-105-108	zhou_105_TNFRSF10A	zhou_108_TNFRSF1A	TNFRSF10A	TNFRSF1A	105	108	446	410	DG109	DD112	below_cutoff_both									
+zhou-105-109	zhou_105_TNFRSF10A	zhou_109_TNFRSF21	TNFRSF10A	TNFRSF21	105	109	338	300	DH109	DD113	below_cutoff_both									
+zhou-105-110	zhou_105_TNFRSF10A	zhou_110_TNFRSF25	TNFRSF10A	TNFRSF25	105	110	424	574	DI109	DD114	below_cutoff_both									
+zhou-105-111	zhou_105_TNFRSF10A	zhou_111_TRADD	TNFRSF10A	TRADD	105	111	354	412	DJ109	DD115	below_cutoff_both									
+zhou-105-112	zhou_105_TNFRSF10A	zhou_112_UNC5B	TNFRSF10A	UNC5B	105	112	320	270	DK109	DD116	below_cutoff_both									
+zhou-105-113	zhou_105_TNFRSF10A	zhou_113_UNC5C	TNFRSF10A	UNC5C	105	113	324	274	DL109	DD117	below_cutoff_both									
+zhou-105-114	zhou_105_TNFRSF10A	zhou_114_UNC5CL	TNFRSF10A	UNC5CL	105	114	300	262	DM109	DD118	below_cutoff_both									
+zhou-105-115	zhou_105_TNFRSF10A	zhou_115_UNC5D	TNFRSF10A	UNC5D	105	115	336	854	DN109	DD119	below_cutoff_both					Control RLU reaches 1000				
+zhou-105-116	zhou_105_TNFRSF10A	zhou_116_ZUD	TNFRSF10A	ZUD	105	116	246	410	DO109	DD120	below_cutoff_both									
+zhou-106-106	zhou_106_TNFRSF10B	zhou_106_TNFRSF10B	TNFRSF10B	TNFRSF10B	106	106	358		DE110		single_orientation_self_below_cutoff									
+zhou-106-107	zhou_106_TNFRSF10B	zhou_107_TNFRSF11B	TNFRSF10B	TNFRSF11B	106	107	228	1430	DF110	DE111	one_sided_or_at_cutoff									
+zhou-106-108	zhou_106_TNFRSF10B	zhou_108_TNFRSF1A	TNFRSF10B	TNFRSF1A	106	108	460	522	DG110	DE112	below_cutoff_both									
+zhou-106-109	zhou_106_TNFRSF10B	zhou_109_TNFRSF21	TNFRSF10B	TNFRSF21	106	109	348	298	DH110	DE113	below_cutoff_both									
+zhou-106-110	zhou_106_TNFRSF10B	zhou_110_TNFRSF25	TNFRSF10B	TNFRSF25	106	110	238	372	DI110	DE114	below_cutoff_both									
+zhou-106-111	zhou_106_TNFRSF10B	zhou_111_TRADD	TNFRSF10B	TRADD	106	111	408	278	DJ110	DE115	below_cutoff_both									
+zhou-106-112	zhou_106_TNFRSF10B	zhou_112_UNC5B	TNFRSF10B	UNC5B	106	112	1110	306	DK110	DE116	one_sided_or_at_cutoff									
+zhou-106-113	zhou_106_TNFRSF10B	zhou_113_UNC5C	TNFRSF10B	UNC5C	106	113	270	304	DL110	DE117	below_cutoff_both									
+zhou-106-114	zhou_106_TNFRSF10B	zhou_114_UNC5CL	TNFRSF10B	UNC5CL	106	114	1278	332	DM110	DE118	one_sided_or_at_cutoff									
+zhou-106-115	zhou_106_TNFRSF10B	zhou_115_UNC5D	TNFRSF10B	UNC5D	106	115	230	664	DN110	DE119	below_cutoff_both					Control RLU reaches 1000				
+zhou-106-116	zhou_106_TNFRSF10B	zhou_116_ZUD	TNFRSF10B	ZUD	106	116	222	388	DO110	DE120	below_cutoff_both									
+zhou-107-107	zhou_107_TNFRSF11B	zhou_107_TNFRSF11B	TNFRSF11B	TNFRSF11B	107	107	1046		DF111		single_orientation_self_signal									
+zhou-107-108	zhou_107_TNFRSF11B	zhou_108_TNFRSF1A	TNFRSF11B	TNFRSF1A	107	108	408	720	DG111	DF112	below_cutoff_both									
+zhou-107-109	zhou_107_TNFRSF11B	zhou_109_TNFRSF21	TNFRSF11B	TNFRSF21	107	109	608	278	DH111	DF113	below_cutoff_both									
+zhou-107-110	zhou_107_TNFRSF11B	zhou_110_TNFRSF25	TNFRSF11B	TNFRSF25	107	110	472	1412	DI111	DF114	one_sided_or_at_cutoff									
+zhou-107-111	zhou_107_TNFRSF11B	zhou_111_TRADD	TNFRSF11B	TRADD	107	111	366	970	DJ111	DF115	below_cutoff_both									
+zhou-107-112	zhou_107_TNFRSF11B	zhou_112_UNC5B	TNFRSF11B	UNC5B	107	112	310	282	DK111	DF116	below_cutoff_both									
+zhou-107-113	zhou_107_TNFRSF11B	zhou_113_UNC5C	TNFRSF11B	UNC5C	107	113	398	270	DL111	DF117	below_cutoff_both									
+zhou-107-114	zhou_107_TNFRSF11B	zhou_114_UNC5CL	TNFRSF11B	UNC5CL	107	114	294	282	DM111	DF118	below_cutoff_both									
+zhou-107-115	zhou_107_TNFRSF11B	zhou_115_UNC5D	TNFRSF11B	UNC5D	107	115	656	1092	DN111	DF119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-107-116	zhou_107_TNFRSF11B	zhou_116_ZUD	TNFRSF11B	ZUD	107	116	290	418	DO111	DF120	below_cutoff_both									
+zhou-108-108	zhou_108_TNFRSF1A	zhou_108_TNFRSF1A	TNFRSF1A	TNFRSF1A	108	108	25430		DG112		single_orientation_self_signal									
+zhou-108-109	zhou_108_TNFRSF1A	zhou_109_TNFRSF21	TNFRSF1A	TNFRSF21	108	109	558	292	DH112	DG113	below_cutoff_both									
+zhou-108-110	zhou_108_TNFRSF1A	zhou_110_TNFRSF25	TNFRSF1A	TNFRSF25	108	110	13248	3080	DI112	DG114	reciprocal_positive	9184224						matched_assay	assay_positive	16
+zhou-108-111	zhou_108_TNFRSF1A	zhou_111_TRADD	TNFRSF1A	TRADD	108	111	33190	43604	DJ112	DG115	reciprocal_positive	7758105,21670149,9184224						matched_assay	assay_positive	17
+zhou-108-112	zhou_108_TNFRSF1A	zhou_112_UNC5B	TNFRSF1A	UNC5B	108	112	356	258	DK112	DG116	below_cutoff_both									
+zhou-108-113	zhou_108_TNFRSF1A	zhou_113_UNC5C	TNFRSF1A	UNC5C	108	113	436	262	DL112	DG117	below_cutoff_both									
+zhou-108-114	zhou_108_TNFRSF1A	zhou_114_UNC5CL	TNFRSF1A	UNC5CL	108	114	302	284	DM112	DG118	below_cutoff_both									
+zhou-108-115	zhou_108_TNFRSF1A	zhou_115_UNC5D	TNFRSF1A	UNC5D	108	115	524	1066	DN112	DG119	one_sided_or_at_cutoff					Control RLU reaches 1000				
+zhou-108-116	zhou_108_TNFRSF1A	zhou_116_ZUD	TNFRSF1A	ZUD	108	116	340	332	DO112	DG120	below_cutoff_both									
+zhou-109-109	zhou_109_TNFRSF21	zhou_109_TNFRSF21	TNFRSF21	TNFRSF21	109	109	374		DH113		single_orientation_self_below_cutoff									
+zhou-109-110	zhou_109_TNFRSF21	zhou_110_TNFRSF25	TNFRSF21	TNFRSF25	109	110	262	484	DI113	DH114	below_cutoff_both									
+zhou-109-111	zhou_109_TNFRSF21	zhou_111_TRADD	TNFRSF21	TRADD	109	111	394	368	DJ113	DH115	below_cutoff_both									
+zhou-109-112	zhou_109_TNFRSF21	zhou_112_UNC5B	TNFRSF21	UNC5B	109	112	394	332	DK113	DH116	below_cutoff_both									
+zhou-109-113	zhou_109_TNFRSF21	zhou_113_UNC5C	TNFRSF21	UNC5C	109	113	322	294	DL113	DH117	below_cutoff_both									
+zhou-109-114	zhou_109_TNFRSF21	zhou_114_UNC5CL	TNFRSF21	UNC5CL	109	114	240	372	DM113	DH118	below_cutoff_both									
+zhou-109-115	zhou_109_TNFRSF21	zhou_115_UNC5D	TNFRSF21	UNC5D	109	115	208	784	DN113	DH119	below_cutoff_both					Control RLU reaches 1000				
+zhou-109-116	zhou_109_TNFRSF21	zhou_116_ZUD	TNFRSF21	ZUD	109	116	256	416	DO113	DH120	below_cutoff_both									
+zhou-110-110	zhou_110_TNFRSF25	zhou_110_TNFRSF25	TNFRSF25	TNFRSF25	110	110	23830		DI114		single_orientation_self_signal									
+zhou-110-111	zhou_110_TNFRSF25	zhou_111_TRADD	TNFRSF25	TRADD	110	111	19914	55078	DJ114	DI115	reciprocal_positive	22939624,9184224						matched_assay	assay_positive	18
+zhou-110-112	zhou_110_TNFRSF25	zhou_112_UNC5B	TNFRSF25	UNC5B	110	112	304	246	DK114	DI116	below_cutoff_both									
+zhou-110-113	zhou_110_TNFRSF25	zhou_113_UNC5C	TNFRSF25	UNC5C	110	113	478	248	DL114	DI117	below_cutoff_both									
+zhou-110-114	zhou_110_TNFRSF25	zhou_114_UNC5CL	TNFRSF25	UNC5CL	110	114	280	274	DM114	DI118	below_cutoff_both									
+zhou-110-115	zhou_110_TNFRSF25	zhou_115_UNC5D	TNFRSF25	UNC5D	110	115	716	890	DN114	DI119	below_cutoff_both					Control RLU reaches 1000				
+zhou-110-116	zhou_110_TNFRSF25	zhou_116_ZUD	TNFRSF25	ZUD	110	116	264	380	DO114	DI120	below_cutoff_both									
+zhou-111-111	zhou_111_TRADD	zhou_111_TRADD	TRADD	TRADD	111	111	14926		DJ115		single_orientation_self_signal									
+zhou-111-112	zhou_111_TRADD	zhou_112_UNC5B	TRADD	UNC5B	111	112	238	282	DK115	DJ116	below_cutoff_both									
+zhou-111-113	zhou_111_TRADD	zhou_113_UNC5C	TRADD	UNC5C	111	113	308	254	DL115	DJ117	below_cutoff_both									
+zhou-111-114	zhou_111_TRADD	zhou_114_UNC5CL	TRADD	UNC5CL	111	114	236	270	DM115	DJ118	below_cutoff_both									
+zhou-111-115	zhou_111_TRADD	zhou_115_UNC5D	TRADD	UNC5D	111	115	464	748	DN115	DJ119	below_cutoff_both					Control RLU reaches 1000				
+zhou-111-116	zhou_111_TRADD	zhou_116_ZUD	TRADD	ZUD	111	116	218	330	DO115	DJ120	below_cutoff_both									
+zhou-112-112	zhou_112_UNC5B	zhou_112_UNC5B	UNC5B	UNC5B	112	112	220		DK116		single_orientation_self_below_cutoff									
+zhou-112-113	zhou_112_UNC5B	zhou_113_UNC5C	UNC5B	UNC5C	112	113	254	268	DL116	DK117	below_cutoff_both									
+zhou-112-114	zhou_112_UNC5B	zhou_114_UNC5CL	UNC5B	UNC5CL	112	114	228	250	DM116	DK118	below_cutoff_both									
+zhou-112-115	zhou_112_UNC5B	zhou_115_UNC5D	UNC5B	UNC5D	112	115	272	548	DN116	DK119	below_cutoff_both					Control RLU reaches 1000				
+zhou-112-116	zhou_112_UNC5B	zhou_116_ZUD	UNC5B	ZUD	112	116	240	270	DO116	DK120	below_cutoff_both									
+zhou-113-113	zhou_113_UNC5C	zhou_113_UNC5C	UNC5C	UNC5C	113	113	250		DL117		single_orientation_self_below_cutoff									
+zhou-113-114	zhou_113_UNC5C	zhou_114_UNC5CL	UNC5C	UNC5CL	113	114	242	276	DM117	DL118	below_cutoff_both									
+zhou-113-115	zhou_113_UNC5C	zhou_115_UNC5D	UNC5C	UNC5D	113	115	290	742	DN117	DL119	below_cutoff_both					Control RLU reaches 1000				
+zhou-113-116	zhou_113_UNC5C	zhou_116_ZUD	UNC5C	ZUD	113	116	272	302	DO117	DL120	below_cutoff_both									
+zhou-114-114	zhou_114_UNC5CL	zhou_114_UNC5CL	UNC5CL	UNC5CL	114	114	252		DM118		single_orientation_self_below_cutoff									
+zhou-114-115	zhou_114_UNC5CL	zhou_115_UNC5D	UNC5CL	UNC5D	114	115	272	542	DN118	DM119	below_cutoff_both					Control RLU reaches 1000				
+zhou-114-116	zhou_114_UNC5CL	zhou_116_ZUD	UNC5CL	ZUD	114	116	256	296	DO118	DM120	below_cutoff_both									
+zhou-115-115	zhou_115_UNC5D	zhou_115_UNC5D	UNC5D	UNC5D	115	115	1010		DN119		single_orientation_self_signal					Control RLU reaches 1000				
+zhou-115-116	zhou_115_UNC5D	zhou_116_ZUD	UNC5D	ZUD	115	116	580	348	DO119	DN120	below_cutoff_both					Control RLU reaches 1000				
+zhou-116-116	zhou_116_ZUD	zhou_116_ZUD	ZUD	ZUD	116	116	280		DO120		single_orientation_self_below_cutoff									

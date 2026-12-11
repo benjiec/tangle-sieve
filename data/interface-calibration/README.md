@@ -1,5 +1,7 @@
 # Interface calibration checks
 
+The [human DD binding-classification pilot](zhou-dd/README.md) records AlphaFold and Sieve results for 36 assay-labeled pairs and seven structure-backed controls.
+
 Run the checked-in cases from the `sieve` repository root with Sieve installed and `mkdssp` on `PATH`:
 
 ```sh

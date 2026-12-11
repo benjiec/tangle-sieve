@@ -1,0 +1,151 @@
+subset	rule	target_TP	target_recall	attainable	pDockQ2_threshold	TP	FP	TN	FN	sensitivity	false_positive_rate	specificity	false_negative_rate	precision
+all_assay_pairs	pDockQ2	1	0.055556	true	0.358335	1	0	18	17	0.055556	0.000000	1.000000	0.944444	1.000000
+all_assay_pairs	pDockQ2+feasibility	1	0.055556	true	0.134295	1	0	18	17	0.055556	0.000000	1.000000	0.944444	1.000000
+all_assay_pairs	pDockQ2+face	1	0.055556	true	0.358335	1	0	18	17	0.055556	0.000000	1.000000	0.944444	1.000000
+all_assay_pairs	pDockQ2+feasibility+face	1	0.055556	false										
+all_assay_pairs	pDockQ2+canonical	1	0.055556	true	0.018463	1	1	17	17	0.055556	0.055556	0.944444	0.944444	0.500000
+all_assay_pairs	pDockQ2+feasibility+canonical	1	0.055556	false										
+all_assay_pairs	pDockQ2	2	0.111111	true	0.195998	2	0	18	16	0.111111	0.000000	1.000000	0.888889	1.000000
+all_assay_pairs	pDockQ2+feasibility	2	0.111111	true	0.071609	2	0	18	16	0.111111	0.000000	1.000000	0.888889	1.000000
+all_assay_pairs	pDockQ2+face	2	0.111111	true	0.169227	2	0	18	16	0.111111	0.000000	1.000000	0.888889	1.000000
+all_assay_pairs	pDockQ2+feasibility+face	2	0.111111	false										
+all_assay_pairs	pDockQ2+canonical	2	0.111111	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	2	0.111111	false										
+all_assay_pairs	pDockQ2	3	0.166667	true	0.169227	3	0	18	15	0.166667	0.000000	1.000000	0.833333	1.000000
+all_assay_pairs	pDockQ2+feasibility	3	0.166667	true	0.015743	3	5	13	15	0.166667	0.277778	0.722222	0.833333	0.375000
+all_assay_pairs	pDockQ2+face	3	0.166667	true	0.020266	3	1	17	15	0.166667	0.055556	0.944444	0.833333	0.750000
+all_assay_pairs	pDockQ2+feasibility+face	3	0.166667	false										
+all_assay_pairs	pDockQ2+canonical	3	0.166667	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	3	0.166667	false										
+all_assay_pairs	pDockQ2	4	0.222222	true	0.134295	4	0	18	14	0.222222	0.000000	1.000000	0.777778	1.000000
+all_assay_pairs	pDockQ2+feasibility	4	0.222222	false										
+all_assay_pairs	pDockQ2+face	4	0.222222	true	0.018463	4	1	17	14	0.222222	0.055556	0.944444	0.777778	0.800000
+all_assay_pairs	pDockQ2+feasibility+face	4	0.222222	false										
+all_assay_pairs	pDockQ2+canonical	4	0.222222	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	4	0.222222	false										
+all_assay_pairs	pDockQ2	5	0.277778	true	0.071609	5	1	17	13	0.277778	0.055556	0.944444	0.722222	0.833333
+all_assay_pairs	pDockQ2+feasibility	5	0.277778	false										
+all_assay_pairs	pDockQ2+face	5	0.277778	true	0.012487	5	4	14	13	0.277778	0.222222	0.777778	0.722222	0.555556
+all_assay_pairs	pDockQ2+feasibility+face	5	0.277778	false										
+all_assay_pairs	pDockQ2+canonical	5	0.277778	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	5	0.277778	false										
+all_assay_pairs	pDockQ2	6	0.333333	true	0.040860	6	3	15	12	0.333333	0.166667	0.833333	0.666667	0.666667
+all_assay_pairs	pDockQ2+feasibility	6	0.333333	false										
+all_assay_pairs	pDockQ2+face	6	0.333333	true	0.011559	6	5	13	12	0.333333	0.277778	0.722222	0.666667	0.545455
+all_assay_pairs	pDockQ2+feasibility+face	6	0.333333	false										
+all_assay_pairs	pDockQ2+canonical	6	0.333333	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	6	0.333333	false										
+all_assay_pairs	pDockQ2	7	0.388889	true	0.025239	7	4	14	11	0.388889	0.222222	0.777778	0.611111	0.636364
+all_assay_pairs	pDockQ2+feasibility	7	0.388889	false										
+all_assay_pairs	pDockQ2+face	7	0.388889	true	0.009800	7	7	11	11	0.388889	0.388889	0.611111	0.611111	0.500000
+all_assay_pairs	pDockQ2+feasibility+face	7	0.388889	false										
+all_assay_pairs	pDockQ2+canonical	7	0.388889	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	7	0.388889	false										
+all_assay_pairs	pDockQ2	8	0.444444	true	0.021273	8	5	13	10	0.444444	0.277778	0.722222	0.555556	0.615385
+all_assay_pairs	pDockQ2+feasibility	8	0.444444	false										
+all_assay_pairs	pDockQ2+face	8	0.444444	false										
+all_assay_pairs	pDockQ2+feasibility+face	8	0.444444	false										
+all_assay_pairs	pDockQ2+canonical	8	0.444444	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	8	0.444444	false										
+all_assay_pairs	pDockQ2	9	0.500000	true	0.020266	9	5	13	9	0.500000	0.277778	0.722222	0.500000	0.642857
+all_assay_pairs	pDockQ2+feasibility	9	0.500000	false										
+all_assay_pairs	pDockQ2+face	9	0.500000	false										
+all_assay_pairs	pDockQ2+feasibility+face	9	0.500000	false										
+all_assay_pairs	pDockQ2+canonical	9	0.500000	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	9	0.500000	false										
+all_assay_pairs	pDockQ2	10	0.555556	true	0.018463	10	6	12	8	0.555556	0.333333	0.666667	0.444444	0.625000
+all_assay_pairs	pDockQ2+feasibility	10	0.555556	false										
+all_assay_pairs	pDockQ2+face	10	0.555556	false										
+all_assay_pairs	pDockQ2+feasibility+face	10	0.555556	false										
+all_assay_pairs	pDockQ2+canonical	10	0.555556	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	10	0.555556	false										
+all_assay_pairs	pDockQ2	11	0.611111	true	0.015743	11	8	10	7	0.611111	0.444444	0.555556	0.388889	0.578947
+all_assay_pairs	pDockQ2+feasibility	11	0.611111	false										
+all_assay_pairs	pDockQ2+face	11	0.611111	false										
+all_assay_pairs	pDockQ2+feasibility+face	11	0.611111	false										
+all_assay_pairs	pDockQ2+canonical	11	0.611111	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	11	0.611111	false										
+all_assay_pairs	pDockQ2	12	0.666667	true	0.015503	12	8	10	6	0.666667	0.444444	0.555556	0.333333	0.600000
+all_assay_pairs	pDockQ2+feasibility	12	0.666667	false										
+all_assay_pairs	pDockQ2+face	12	0.666667	false										
+all_assay_pairs	pDockQ2+feasibility+face	12	0.666667	false										
+all_assay_pairs	pDockQ2+canonical	12	0.666667	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	12	0.666667	false										
+all_assay_pairs	pDockQ2	13	0.722222	true	0.012487	13	12	6	5	0.722222	0.666667	0.333333	0.277778	0.520000
+all_assay_pairs	pDockQ2+feasibility	13	0.722222	false										
+all_assay_pairs	pDockQ2+face	13	0.722222	false										
+all_assay_pairs	pDockQ2+feasibility+face	13	0.722222	false										
+all_assay_pairs	pDockQ2+canonical	13	0.722222	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	13	0.722222	false										
+all_assay_pairs	pDockQ2	14	0.777778	true	0.011921	14	12	6	4	0.777778	0.666667	0.333333	0.222222	0.538462
+all_assay_pairs	pDockQ2+feasibility	14	0.777778	false										
+all_assay_pairs	pDockQ2+face	14	0.777778	false										
+all_assay_pairs	pDockQ2+feasibility+face	14	0.777778	false										
+all_assay_pairs	pDockQ2+canonical	14	0.777778	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	14	0.777778	false										
+all_assay_pairs	pDockQ2	15	0.833333	true	0.011559	15	14	4	3	0.833333	0.777778	0.222222	0.166667	0.517241
+all_assay_pairs	pDockQ2+feasibility	15	0.833333	false										
+all_assay_pairs	pDockQ2+face	15	0.833333	false										
+all_assay_pairs	pDockQ2+feasibility+face	15	0.833333	false										
+all_assay_pairs	pDockQ2+canonical	15	0.833333	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	15	0.833333	false										
+all_assay_pairs	pDockQ2	16	0.888889	true	0.011446	16	14	4	2	0.888889	0.777778	0.222222	0.111111	0.533333
+all_assay_pairs	pDockQ2+feasibility	16	0.888889	false										
+all_assay_pairs	pDockQ2+face	16	0.888889	false										
+all_assay_pairs	pDockQ2+feasibility+face	16	0.888889	false										
+all_assay_pairs	pDockQ2+canonical	16	0.888889	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	16	0.888889	false										
+all_assay_pairs	pDockQ2	17	0.944444	true	0.010962	17	16	2	1	0.944444	0.888889	0.111111	0.055556	0.515152
+all_assay_pairs	pDockQ2+feasibility	17	0.944444	false										
+all_assay_pairs	pDockQ2+face	17	0.944444	false										
+all_assay_pairs	pDockQ2+feasibility+face	17	0.944444	false										
+all_assay_pairs	pDockQ2+canonical	17	0.944444	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	17	0.944444	false										
+all_assay_pairs	pDockQ2	18	1.000000	true	0.009800	18	18	0	0	1.000000	1.000000	0.000000	0.000000	0.500000
+all_assay_pairs	pDockQ2+feasibility	18	1.000000	false										
+all_assay_pairs	pDockQ2+face	18	1.000000	false										
+all_assay_pairs	pDockQ2+feasibility+face	18	1.000000	false										
+all_assay_pairs	pDockQ2+canonical	18	1.000000	false										
+all_assay_pairs	pDockQ2+feasibility+canonical	18	1.000000	false										
+face_eligible_only	pDockQ2	1	0.142857	true	0.358335	1	0	7	6	0.142857	0.000000	1.000000	0.857143	1.000000
+face_eligible_only	pDockQ2+feasibility	1	0.142857	false										
+face_eligible_only	pDockQ2+face	1	0.142857	true	0.358335	1	0	7	6	0.142857	0.000000	1.000000	0.857143	1.000000
+face_eligible_only	pDockQ2+feasibility+face	1	0.142857	false										
+face_eligible_only	pDockQ2+canonical	1	0.142857	true	0.018463	1	1	6	6	0.142857	0.142857	0.857143	0.857143	0.500000
+face_eligible_only	pDockQ2+feasibility+canonical	1	0.142857	false										
+face_eligible_only	pDockQ2	2	0.285714	true	0.169227	2	0	7	5	0.285714	0.000000	1.000000	0.714286	1.000000
+face_eligible_only	pDockQ2+feasibility	2	0.285714	false										
+face_eligible_only	pDockQ2+face	2	0.285714	true	0.169227	2	0	7	5	0.285714	0.000000	1.000000	0.714286	1.000000
+face_eligible_only	pDockQ2+feasibility+face	2	0.285714	false										
+face_eligible_only	pDockQ2+canonical	2	0.285714	false										
+face_eligible_only	pDockQ2+feasibility+canonical	2	0.285714	false										
+face_eligible_only	pDockQ2	3	0.428571	true	0.020266	3	1	6	4	0.428571	0.142857	0.857143	0.571429	0.750000
+face_eligible_only	pDockQ2+feasibility	3	0.428571	false										
+face_eligible_only	pDockQ2+face	3	0.428571	true	0.020266	3	1	6	4	0.428571	0.142857	0.857143	0.571429	0.750000
+face_eligible_only	pDockQ2+feasibility+face	3	0.428571	false										
+face_eligible_only	pDockQ2+canonical	3	0.428571	false										
+face_eligible_only	pDockQ2+feasibility+canonical	3	0.428571	false										
+face_eligible_only	pDockQ2	4	0.571429	true	0.018463	4	1	6	3	0.571429	0.142857	0.857143	0.428571	0.800000
+face_eligible_only	pDockQ2+feasibility	4	0.571429	false										
+face_eligible_only	pDockQ2+face	4	0.571429	true	0.018463	4	1	6	3	0.571429	0.142857	0.857143	0.428571	0.800000
+face_eligible_only	pDockQ2+feasibility+face	4	0.571429	false										
+face_eligible_only	pDockQ2+canonical	4	0.571429	false										
+face_eligible_only	pDockQ2+feasibility+canonical	4	0.571429	false										
+face_eligible_only	pDockQ2	5	0.714286	true	0.012487	5	4	3	2	0.714286	0.571429	0.428571	0.285714	0.555556
+face_eligible_only	pDockQ2+feasibility	5	0.714286	false										
+face_eligible_only	pDockQ2+face	5	0.714286	true	0.012487	5	4	3	2	0.714286	0.571429	0.428571	0.285714	0.555556
+face_eligible_only	pDockQ2+feasibility+face	5	0.714286	false										
+face_eligible_only	pDockQ2+canonical	5	0.714286	false										
+face_eligible_only	pDockQ2+feasibility+canonical	5	0.714286	false										
+face_eligible_only	pDockQ2	6	0.857143	true	0.011559	6	5	2	1	0.857143	0.714286	0.285714	0.142857	0.545455
+face_eligible_only	pDockQ2+feasibility	6	0.857143	false										
+face_eligible_only	pDockQ2+face	6	0.857143	true	0.011559	6	5	2	1	0.857143	0.714286	0.285714	0.142857	0.545455
+face_eligible_only	pDockQ2+feasibility+face	6	0.857143	false										
+face_eligible_only	pDockQ2+canonical	6	0.857143	false										
+face_eligible_only	pDockQ2+feasibility+canonical	6	0.857143	false										
+face_eligible_only	pDockQ2	7	1.000000	true	0.009800	7	7	0	0	1.000000	1.000000	0.000000	0.000000	0.500000
+face_eligible_only	pDockQ2+feasibility	7	1.000000	false										
+face_eligible_only	pDockQ2+face	7	1.000000	true	0.009800	7	7	0	0	1.000000	1.000000	0.000000	0.000000	0.500000
+face_eligible_only	pDockQ2+feasibility+face	7	1.000000	false										
+face_eligible_only	pDockQ2+canonical	7	1.000000	false										
+face_eligible_only	pDockQ2+feasibility+canonical	7	1.000000	false										

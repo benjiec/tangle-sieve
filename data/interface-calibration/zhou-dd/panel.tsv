@@ -1,0 +1,44 @@
+pair_id	construct_a	construct_b	gene_a	gene_b	source_id_a	source_id_b	flag_a_biotin_b_RLU	flag_b_biotin_a_RLU	s3_cell_a_b	s3_cell_b_a	assay_call	published_table1_PMIDs	published_s4_PMID	reference_pdb	reference_context	assay_control_warning	known_association_or_label_conflict	panel_cohort	panel_label	matched_set
+zhou-005-043	zhou_005_ANKDD1A	zhou_043_DAPK1	ANKDD1A	DAPK1	005	043	1384	2558	AT9	H47	reciprocal_positive							matched_assay	assay_positive	1
+zhou-005-110	zhou_005_ANKDD1A	zhou_110_TNFRSF25	ANKDD1A	TNFRSF25	005	110	432	522	DI9	H114	below_cutoff_both							matched_assay	assay_negative	1
+zhou-005-047	zhou_005_ANKDD1A	zhou_047_DTHD1	ANKDD1A	DTHD1	005	047	1022	1916	AX9	H51	reciprocal_positive							matched_assay	assay_positive	2
+zhou-005-108	zhou_005_ANKDD1A	zhou_108_TNFRSF1A	ANKDD1A	TNFRSF1A	005	108	434	444	DG9	H112	below_cutoff_both							matched_assay	assay_negative	2
+zhou-005-058	zhou_005_ANKDD1A	zhou_058_IRAK1	ANKDD1A	IRAK1	005	058	1872	5272	BI9	H62	reciprocal_positive							matched_assay	assay_positive	3
+zhou-047-058	zhou_047_DTHD1	zhou_058_IRAK1	DTHD1	IRAK1	047	058	930	836	BI51	AX62	below_cutoff_both							matched_assay	assay_negative	3
+zhou-043-067	zhou_043_DAPK1	zhou_067_MYD88	DAPK1	MYD88	043	067	1818	1310	BR47	AT71	reciprocal_positive							matched_assay	assay_positive	4
+zhou-067-103	zhou_067_MYD88	zhou_103_RIPK1	MYD88	RIPK1	067	103	396	520	DB71	BR107	below_cutoff_both							matched_assay	assay_negative	4
+zhou-047-059	zhou_047_DTHD1	zhou_059_IRAK2	DTHD1	IRAK2	047	059	2184	1056	BJ51	AX63	reciprocal_positive							matched_assay	assay_positive	5
+zhou-047-111	zhou_047_DTHD1	zhou_111_TRADD	DTHD1	TRADD	047	111	528	510	DJ51	AX115	below_cutoff_both							matched_assay	assay_negative	5
+zhou-047-067	zhou_047_DTHD1	zhou_067_MYD88	DTHD1	MYD88	047	067	2670	1380	BR51	AX71	reciprocal_positive							matched_assay	assay_positive	6
+zhou-047-050	zhou_047_DTHD1	zhou_050_FADD	DTHD1	FADD	047	050	372	272	BA51	AX54	below_cutoff_both							matched_assay	assay_negative	6
+zhou-049-103	zhou_049_EDARADD	zhou_103_RIPK1	EDARADD	RIPK1	049	103	1038	1524	DB53	AZ107	reciprocal_positive							matched_assay	assay_positive	7
+zhou-049-058	zhou_049_EDARADD	zhou_058_IRAK1	EDARADD	IRAK1	049	058	858	490	BI53	AZ62	below_cutoff_both							matched_assay	assay_negative	7
+zhou-050-103	zhou_050_FADD	zhou_103_RIPK1	FADD	RIPK1	050	103	3828	52618	DB54	BA107	reciprocal_positive	19524513,26186194,9184224						matched_assay	assay_positive	8
+zhou-005-103	zhou_005_ANKDD1A	zhou_103_RIPK1	ANKDD1A	RIPK1	005	103	326	924	DB9	H107	below_cutoff_both							matched_assay	assay_negative	8
+zhou-050-111	zhou_050_FADD	zhou_111_TRADD	FADD	TRADD	050	111	1384	14500	DJ54	BA115	reciprocal_positive	30561431,21145461,9184224						matched_assay	assay_positive	9
+zhou-043-050	zhou_043_DAPK1	zhou_050_FADD	DAPK1	FADD	043	050	228	250	BA47	AT54	below_cutoff_both							matched_assay	assay_negative	9
+zhou-058-059	zhou_058_IRAK1	zhou_059_IRAK2	IRAK1	IRAK2	058	059	5756	1960	BJ62	BI63	reciprocal_positive	10383454,26186194						matched_assay	assay_positive	10
+zhou-043-058	zhou_043_DAPK1	zhou_058_IRAK1	DAPK1	IRAK1	043	058	798	854	BI47	AT62	below_cutoff_both							matched_assay	assay_negative	10
+zhou-058-061	zhou_058_IRAK1	zhou_061_IRAK4	IRAK1	IRAK4	058	061	1644	1630	BL62	BI65	reciprocal_positive	12860405,26496610						matched_assay	assay_positive	11
+zhou-050-061	zhou_050_FADD	zhou_061_IRAK4	FADD	IRAK4	050	061	238	304	BL54	BA65	below_cutoff_both							matched_assay	assay_negative	11
+zhou-058-067	zhou_058_IRAK1	zhou_067_MYD88	IRAK1	MYD88	058	067	4038	2594	BR62	BI71	reciprocal_positive	17567694,22623428						matched_assay	assay_positive	12
+zhou-067-111	zhou_067_MYD88	zhou_111_TRADD	MYD88	TRADD	067	111	478	458	DJ71	BR115	below_cutoff_both							matched_assay	assay_negative	12
+zhou-103-108	zhou_103_RIPK1	zhou_108_TNFRSF1A	RIPK1	TNFRSF1A	103	108	3886	11094	DG107	DB112	reciprocal_positive	16611992,21145461,9184224						matched_assay	assay_positive	13
+zhou-059-108	zhou_059_IRAK2	zhou_108_TNFRSF1A	IRAK2	TNFRSF1A	059	108	422	482	DG63	BJ112	below_cutoff_both							matched_assay	assay_negative	13
+zhou-103-110	zhou_103_RIPK1	zhou_110_TNFRSF25	RIPK1	TNFRSF25	103	110	1762	1122	DI107	DB114	reciprocal_positive	26186194						matched_assay	assay_positive	14
+zhou-050-110	zhou_050_FADD	zhou_110_TNFRSF25	FADD	TNFRSF25	050	110	242	304	DI54	BA114	below_cutoff_both							matched_assay	assay_negative	14
+zhou-103-111	zhou_103_RIPK1	zhou_111_TRADD	RIPK1	TRADD	103	111	6130	3896	DJ107	DB115	reciprocal_positive	8612133,18655028,9184224						matched_assay	assay_positive	15
+zhou-058-111	zhou_058_IRAK1	zhou_111_TRADD	IRAK1	TRADD	058	111	560	606	DJ62	BI115	below_cutoff_both							matched_assay	assay_negative	15
+zhou-108-110	zhou_108_TNFRSF1A	zhou_110_TNFRSF25	TNFRSF1A	TNFRSF25	108	110	13248	3080	DI112	DG114	reciprocal_positive	9184224						matched_assay	assay_positive	16
+zhou-067-110	zhou_067_MYD88	zhou_110_TNFRSF25	MYD88	TNFRSF25	067	110	490	508	DI71	BR114	below_cutoff_both							matched_assay	assay_negative	16
+zhou-108-111	zhou_108_TNFRSF1A	zhou_111_TRADD	TNFRSF1A	TRADD	108	111	33190	43604	DJ112	DG115	reciprocal_positive	7758105,21670149,9184224						matched_assay	assay_positive	17
+zhou-043-108	zhou_043_DAPK1	zhou_108_TNFRSF1A	DAPK1	TNFRSF1A	043	108	506	462	DG47	AT112	below_cutoff_both							matched_assay	assay_negative	17
+zhou-110-111	zhou_110_TNFRSF25	zhou_111_TRADD	TNFRSF25	TRADD	110	111	19914	55078	DJ114	DI115	reciprocal_positive	22939624,9184224						matched_assay	assay_positive	18
+zhou-059-111	zhou_059_IRAK2	zhou_111_TRADD	IRAK2	TRADD	059	111	504	432	DJ63	BJ115	below_cutoff_both							matched_assay	assay_negative	18
+zhou-042-095	zhou_042_CRADD	zhou_095_PIDD1	CRADD	PIDD1	042	095	524	192	CT46	AS99	below_cutoff_both		15073321	2OF5	PIDDosome assembly			structure_control	structure_positive	
+zhou-050-053	zhou_050_FADD	zhou_053_FAS	FADD	FAS	050	053	222	322	BD54	BA57	below_cutoff_both			3EZQ	Fas–FADD assembly			structure_control	structure_positive	
+zhou-059-061	zhou_059_IRAK2	zhou_061_IRAK4	IRAK2	IRAK4	059	061	884	1694	BL63	BJ65	one_sided_or_at_cutoff			3MOP	Myddosome assembly, IRAK2–IRAK4			structure_control	structure_positive	
+zhou-061-067	zhou_061_IRAK4	zhou_067_MYD88	IRAK4	MYD88	061	067	1592	854	BR65	BL71	one_sided_or_at_cutoff			3MOP	Myddosome assembly, IRAK4–MyD88			structure_control	structure_positive	
+zhou-070-070	zhou_070_NGFR	zhou_070_NGFR	NGFR	NGFR	070	070	274		BU74		single_orientation_self_below_cutoff			2N97	solution NMR homodimer			structure_control	structure_positive	
+zhou-070-111	zhou_070_NGFR	zhou_111_TRADD	NGFR	TRADD	070	111	286	240	DJ74	BU115	below_cutoff_both			7CSQ	solution NMR heterodimer			structure_control	structure_positive	
+zhou-103-103	zhou_103_RIPK1	zhou_103_RIPK1	RIPK1	RIPK1	103	103	73136		DB107		single_orientation_self_signal			9XON	RIPK1 DD filament			structure_control	structure_positive	
