@@ -1,4 +1,5 @@
-"""Shared input/identity contract for AlphaFold folds and derived assemblies."""
+"""Shared structure readers and identity contract for AlphaFold folds."""
+import gzip
 import hashlib
 import io
 import json
@@ -6,6 +7,8 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from Bio.Data.PDBData import protein_letters_3to1_extended
+from Bio.PDB import MMCIFParser, PDBParser
 from Bio.PDB.MMCIF2Dict import MMCIF2Dict
 
 from sieve.alphafold_files import Fold, model_number, open_fold, read_seed, read_job_request, request_name
@@ -26,6 +29,30 @@ def digest(text):
 
 def assembly_id(identity):
     return hashlib.sha1(canonical([ASSEMBLY_FORMAT, identity]).encode()).hexdigest()[-8:]
+
+
+def read_reference_chains(path):
+    """Read protein residues in the first coordinate model, in author numbering."""
+    path = Path(path)
+    compressed = path.suffix.lower() == '.gz'
+    suffix = (Path(path.stem).suffix if compressed else path.suffix).lower()
+    if suffix in ('.cif', '.mmcif'):
+        parser = MMCIFParser(QUIET=True)
+    elif suffix in ('.pdb', '.ent'):
+        parser = PDBParser(QUIET=True)
+    else:
+        raise ValueError('reference must be PDB or mmCIF, optionally gzip-compressed')
+    open_file = gzip.open if compressed else open
+    with open_file(path, 'rt', encoding='utf-8') as stream:
+        model = next(parser.get_structure('reference', stream).get_models(), None)
+    chains = {}
+    for chain in model or ():
+        residues = [r for r in chain if r.id[0] == ' ' or r.resname in protein_letters_3to1_extended]
+        if any('CA' in residue for residue in residues):
+            chains[chain.id] = residues
+    if not chains:
+        raise ValueError('reference has no protein chains with C-alpha coordinates')
+    return chains
 
 
 @contextmanager
