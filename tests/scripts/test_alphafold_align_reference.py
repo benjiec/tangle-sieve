@@ -3,6 +3,7 @@ import csv
 import gzip
 import io
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -94,3 +95,86 @@ class AlignReferenceTests(unittest.TestCase):
         self.assertTrue(all(r['reference_chain'] == 'A' and r['fold_locator'] == rows[0]['fold_locator']
                             for r in hits))
         self.assertIn('Reference chain a: 0/2 hits', log.getvalue())
+
+    def test_directory_cli_aggregates_hits_with_reference_filenames(self):
+        fixture = Path(__file__).resolve().parents[1] / 'fixtures' / 'traf_slim' / '1L0A.cif.gz'
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            references = root / 'references'
+            references.mkdir()
+            shutil.copyfile(fixture, references / 'b.cif.gz')
+            shutil.copyfile(fixture, references / 'a.cif.gz')
+            (references / 'ignored.pdb').touch()
+            (references / 'nested.cif.gz').mkdir()
+            (references / 'nested.cif.gz' / 'ignored.cif.gz').touch()
+            manifest = root / 'manifest.tsv'
+            output = root / 'hits.tsv'
+            rows = make_rows(str(root/'query.zip'), '.', '1234abcd', 'abcdef12', '',
+                             [('DD1', 'A')], source_type='alphafold', seed=42)
+            write_cache(manifest, COLUMNS, rows)
+            ref = next(chain for chain in self.script.reference_chains(fixture).values() if len(chain.ca) >= 3)
+            query = Chain(ref.sequence, tuple(range(1, len(ref.ca) + 1)), ref.ca)
+            log = io.StringIO()
+            args = ['--manifest', str(manifest), '--reference', str(references), '--output', str(output)]
+            with patch.object(self.script, 'manifest_chains', return_value=iter(zip(rows, (query,)))) as load, \
+                    contextlib.redirect_stderr(log):
+                self.assertEqual(self.script.main(args), 0)
+            load.assert_called_once()
+            with output.open() as stream:
+                reader = csv.DictReader(stream, delimiter='\t')
+                hits = list(reader)
+                self.assertEqual(reader.fieldnames, ['reference_file', *self.script.HIT_COLUMNS])
+            filenames = [r['reference_file'] for r in hits]
+            self.assertEqual(set(filenames), {'a.cif.gz', 'b.cif.gz'})
+            self.assertEqual(filenames, sorted(filenames))
+            first = [dict(r, reference_file='b.cif.gz') for r in hits if r['reference_file'] == 'a.cif.gz']
+            self.assertEqual(first, [r for r in hits if r['reference_file'] == 'b.cif.gz'])
+            selected = root / 'a-hits.tsv'
+            write_cache(selected, reader.fieldnames, [r for r in hits if r['reference_file'] == 'a.cif.gz'])
+            self.assertTrue(self.pair_script.read_hits(selected))
+            self.assertIn('Reference file a.cif.gz', log.getvalue())
+            self.assertIn('Reference file b.cif.gz', log.getvalue())
+
+    def test_directory_cli_rejects_empty_directory_and_manifest_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = root / 'manifest.tsv'
+            references = root / 'references'
+            references.mkdir()
+            args = ['--manifest', str(manifest), '--reference', str(references)]
+            log = io.StringIO()
+            with contextlib.redirect_stderr(log), self.assertRaises(SystemExit):
+                self.script.main([*args, '--output', str(root / 'hits.tsv')])
+            self.assertIn('no *.cif.gz reference files', log.getvalue())
+            self.assertFalse((root / 'hits.tsv').exists())
+
+            (references / 'sample.cif.gz').touch()
+            manifest.write_text('keep this manifest')
+            log = io.StringIO()
+            with contextlib.redirect_stderr(log), self.assertRaises(SystemExit):
+                self.script.main([*args, '--output', str(manifest)])
+            self.assertIn('--output must be a separate .tsv file', log.getvalue())
+            self.assertEqual(manifest.read_text(), 'keep this manifest')
+
+    def test_directory_cli_keeps_previous_output_on_invalid_reference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            references = root / 'references'
+            references.mkdir()
+            good, bad = (references / f'{name}.cif.gz' for name in ('a', 'b'))
+            good.touch()
+            bad.touch()
+            manifest = root / 'manifest.tsv'
+            output = root / 'hits.tsv'
+            output.write_text('previous results\n')
+            rows = make_rows(str(root/'query.zip'), '.', '1234abcd', 'abcdef12', '',
+                             [('DD1', 'A')], source_type='alphafold', seed=42)
+            write_cache(manifest, COLUMNS, rows)
+            log = io.StringIO()
+            with patch.object(self.script, 'reference_chains', side_effect=[{'A': self.reference},
+                                                                            ValueError('invalid CIF')]), \
+                    patch.object(self.script, 'manifest_chains', return_value=iter(zip(rows, (self.query,)))), \
+                    contextlib.redirect_stderr(log), self.assertRaises(SystemExit):
+                self.script.main(['--manifest', str(manifest), '--reference', str(references), '--output', str(output)])
+            self.assertIn(f'{bad}: invalid CIF', log.getvalue())
+            self.assertEqual(output.read_text(), 'previous results\n')

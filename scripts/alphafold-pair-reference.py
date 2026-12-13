@@ -28,6 +28,7 @@ from sieve.interface.death import RULES
 from sieve.interface_description import secondary_structure
 
 
+PAIRING_ERRORS = (*ERRORS, csv.Error, EOFError, PDBConstructionException, np.linalg.LinAlgError)
 SOURCE_FIELDS = ('source_path', 'fold_locator', 'input chain', 'input description', 'rmsd_A')
 FACE_FIELDS = ('contact_elements', 'faces', 'face_status')
 COLUMNS = (
@@ -127,23 +128,31 @@ def describe_contacts(contacts, left, right, prefix=''):
     return fields
 
 
-def read_hits(path):
-    hits = defaultdict(list)
+def read_alignment_groups(path, *, by_file=False):
+    groups = defaultdict(lambda: defaultdict(list))
+    required = (*HIT_COLUMNS, 'reference_file') if by_file else HIT_COLUMNS
     seen = set()
     with open(path, encoding='utf-8', newline='') as stream:
         reader = csv.DictReader(stream, delimiter='\t', strict=True)
         fields = reader.fieldnames or []
         if len(set(fields)) != len(fields) or not set(HIT_COLUMNS) <= set(fields):
             raise ValueError('alignment TSV lacks required columns from alphafold-align-reference.py')
+        if by_file and 'reference_file' not in fields:
+            raise ValueError('directory mode requires the reference_file column in the alignment TSV')
         for line, row in enumerate(reader, 2):
-            if None in row or any(not row[column] for column in HIT_COLUMNS):
+            if None in row or any(not row[column] for column in required):
                 raise ValueError(f'alignment TSV row {line} is incomplete')
-            key = (row['reference_chain'], row['fold_locator'], row['input chain'])
+            filename = row['reference_file'] if by_file else None
+            key = (filename, row['reference_chain'], row['fold_locator'], row['input chain'])
             if key in seen:
                 raise ValueError(f'alignment TSV row {line} repeats a query and reference chain')
             seen.add(key)
-            hits[row['reference_chain']].append(row)
-    return hits
+            groups[filename][row['reference_chain']].append(row)
+    return groups
+
+
+def read_hits(path):
+    return read_alignment_groups(path)[None]
 
 
 def reference_atoms(residues):
@@ -250,37 +259,74 @@ def ranked_pairs(interfaces, placements, options, stderr, annotations=None):
         yield from sorted(rows, key=ranking)
 
 
+def reference_placements(path, hits, requested, options, dssp, stderr, *, allow_empty=False):
+    proteins = read_reference_chains(path)
+    chains = {chain: reference_atoms(residues) for chain, residues in proteins.items()}
+    missing = hits.keys() - chains.keys()
+    if missing:
+        raise ValueError(f'alignment TSV contains unknown reference chains: {sorted(missing)}')
+    interfaces = list(pick_interfaces(chains, requested, options))
+    if not interfaces:
+        if allow_empty:
+            print('No contacting reference chain pairs', file=stderr)
+            return
+        raise ValueError('reference has no contacting chain pairs')
+    references = dict.fromkeys(chain for a, b, _, _ in interfaces for chain in (a, b))
+    annotations = reference_annotations(path, proteins, dssp)
+    placements = build_placements(hits, references, proteins, dssp)
+    yield from ranked_pairs(interfaces, placements, options, stderr, annotations)
+
+
+def directory_placements(paths, groups, requested, options, dssp, stderr):
+    for path in paths:
+        print(f'Reference file {path.name}', file=stderr)
+        hits = groups.get(path.name)
+        if not hits:
+            print('No alignment hits', file=stderr)
+            continue
+        try:
+            for row in reference_placements(path, hits, requested, options, dssp, stderr, allow_empty=True):
+                yield dict(row, reference_file=path.name)
+        except PAIRING_ERRORS as error:
+            raise ValueError(f'{path}: {error}') from error
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--alignments', required=True, help='TSV from alphafold-align-reference.py')
-    parser.add_argument('--reference', required=True, help='same PDB/mmCIF used for the chain alignments')
+    parser.add_argument('--reference', required=True,
+                        help='same PDB/mmCIF file or directory of *.cif.gz files used for the alignments')
     parser.add_argument('--reference-chains', nargs=2, action='append', metavar=('A', 'B'),
                         help='restrict to this contacting reference pair, repeatable (default: all interfaces)')
-    parser.add_argument('--output', required=True, help='TSV with all ranked candidate pairs and clash flags')
+    parser.add_argument('--output', required=True,
+                        help='single TSV with all ranked pairs and clash flags, with reference_file in directory mode')
     parser.add_argument('--clash-overlap', type=float, default=0.4, help='heavy-atom VDW overlap in Å (default: 0.4)')
     parser.add_argument('--contact-distance', type=float, default=4.5, help='heavy-atom contact distance in Å (default: 4.5)')
     parser.add_argument('--dssp', help='mkdssp executable for DD face calls (otherwise SIEVE_DSSP, then PATH)')
     args = parser.parse_args(argv)
-    target = Path(args.output).resolve()
-    if target.suffix.lower() != '.tsv' or target in {Path(p).resolve() for p in (args.alignments, args.reference)}:
-        parser.error('--output must be a separate .tsv file')
     try:
+        reference = Path(args.reference)
+        is_directory = reference.is_dir()
+        paths = sorted(path for path in reference.glob('*.cif.gz') if path.is_file()) if is_directory else [reference]
+        if not paths:
+            raise ValueError(f'no *.cif.gz reference files in {reference}')
+        target = Path(args.output).resolve()
+        if target.suffix.lower() != '.tsv' or target in {p.resolve() for p in (Path(args.alignments), *paths)}:
+            raise ValueError('--output must be a separate .tsv file')
         options = Options(clash_overlap=args.clash_overlap, contact_distance=args.contact_distance)
         dssp = find_dssp(args.dssp)
-        hits = read_hits(args.alignments)
-        proteins = read_reference_chains(args.reference)
-        chains = {chain: reference_atoms(residues) for chain, residues in proteins.items()}
-        missing = hits.keys() - chains.keys()
-        if missing:
-            raise ValueError(f'alignment TSV contains unknown reference chains: {sorted(missing)}')
-        interfaces = list(pick_interfaces(chains, args.reference_chains, options))
-        if not interfaces:
-            raise ValueError('reference has no contacting chain pairs')
-        references = dict.fromkeys(chain for a, b, _, _ in interfaces for chain in (a, b))
-        annotations = reference_annotations(args.reference, proteins, dssp)
-        placements = build_placements(hits, references, proteins, dssp)
-        write_cache(target, COLUMNS, ranked_pairs(interfaces, placements, options, sys.stderr, annotations))
-    except (*ERRORS, csv.Error, EOFError, PDBConstructionException, np.linalg.LinAlgError) as error:
+        if is_directory:
+            groups = read_alignment_groups(args.alignments, by_file=True)
+            missing = groups.keys() - {path.name for path in paths}
+            if missing:
+                raise ValueError(f'alignment TSV contains reference files outside {reference}: {sorted(missing)}')
+            rows = directory_placements(paths, groups, args.reference_chains, options, dssp, sys.stderr)
+            write_cache(target, ('reference_file', *COLUMNS), rows)
+        else:
+            hits = read_hits(args.alignments)
+            rows = reference_placements(reference, hits, args.reference_chains, options, dssp, sys.stderr)
+            write_cache(target, COLUMNS, rows)
+    except PAIRING_ERRORS as error:
         parser.error(str(error))
     return 0
 

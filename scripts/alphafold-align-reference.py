@@ -19,6 +19,9 @@ from sieve.alphafold_reference_alignment import (
 from sieve.alphafold_structure import load_structure, read_reference_chains
 
 
+ALIGNMENT_ERRORS = (*ERRORS, csv.Error, EOFError, PDBConstructionException, np.linalg.LinAlgError)
+
+
 def reference_chains(path):
     return {chain: reference_chain(residues) for chain, residues in read_reference_chains(path).items()}
 
@@ -63,6 +66,17 @@ def ranked_hits(queries, references, min_coverage, max_rmsd, stderr):
                                                     row['fold_locator'], row['input chain']))
 
 
+def directory_hits(queries, paths, min_coverage, max_rmsd, stderr):
+    for path in paths:
+        print(f'Reference file {path.name}', file=stderr)
+        try:
+            references = reference_chains(path)
+            for hit in ranked_hits(queries, references, min_coverage, max_rmsd, stderr):
+                yield dict(hit, reference_file=path.name)
+        except ALIGNMENT_ERRORS as error:
+            raise ValueError(f'{path}: {error}') from error
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(
         description=__doc__,
@@ -71,8 +85,10 @@ def main(argv=None):
                 'recomputes the alignment from the original structures.'),
     )
     parser.add_argument('--manifest', required=True, help='filtered AlphaFold manifest TSV, model 0')
-    parser.add_argument('--reference', required=True, help='reference PDB or mmCIF (optionally .gz), first model')
-    parser.add_argument('--output', required=True, help='compact TSV of hits ranked for each reference chain')
+    parser.add_argument('--reference', required=True,
+                        help='reference PDB or mmCIF (optionally .gz), or directory of *.cif.gz files; first model per file')
+    parser.add_argument('--output', required=True,
+                        help='single TSV of hits ranked per reference chain, with reference_file in directory mode')
     parser.add_argument('--min-coverage', type=float, default=0.70,
                         help='minimum aligned C-alpha fraction on each chain (default: 0.70)')
     parser.add_argument('--max-rmsd', type=float, default=3.0,
@@ -82,17 +98,26 @@ def main(argv=None):
         parser.error('--min-coverage must be in (0, 1]')
     if not math.isfinite(args.max_rmsd) or args.max_rmsd <= 0:
         parser.error('--max-rmsd must be finite and positive')
-    target = Path(args.output).resolve()
-    if target.suffix.lower() != '.tsv' or target in {Path(p).resolve() for p in (args.manifest, args.reference)}:
-        parser.error('--output must be a separate .tsv file')
     try:
+        reference = Path(args.reference)
+        is_directory = reference.is_dir()
+        paths = sorted(path for path in reference.glob('*.cif.gz') if path.is_file()) if is_directory else [reference]
+        if not paths:
+            raise ValueError(f'no *.cif.gz reference files in {reference}')
+        target = Path(args.output).resolve()
+        if target.suffix.lower() != '.tsv' or target in {p.resolve() for p in (Path(args.manifest), *paths)}:
+            raise ValueError('--output must be a separate .tsv file')
         groups = read_manifest_groups(args.manifest)
         if not groups:
             raise ValueError('manifest has no chains to align')
-        references = reference_chains(Path(args.reference))
-        hits = ranked_hits(manifest_chains(groups), references, args.min_coverage, args.max_rmsd, sys.stderr)
-        write_cache(target, HIT_COLUMNS, hits)
-    except (*ERRORS, csv.Error, EOFError, PDBConstructionException, np.linalg.LinAlgError) as error:
+        queries = manifest_chains(groups)
+        if is_directory:
+            hits = directory_hits(list(queries), paths, args.min_coverage, args.max_rmsd, sys.stderr)
+            write_cache(target, ('reference_file', *HIT_COLUMNS), hits)
+        else:
+            hits = ranked_hits(queries, reference_chains(reference), args.min_coverage, args.max_rmsd, sys.stderr)
+            write_cache(target, HIT_COLUMNS, hits)
+    except ALIGNMENT_ERRORS as error:
         parser.error(str(error))
     return 0
 

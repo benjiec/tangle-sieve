@@ -18,11 +18,11 @@ Use [panel.tsv](panel.tsv) to test whether DD chain alignment and placement on e
 
 ## Run alignment and placement
 
-Use a manifest that identifies each query DD by its source fold and chain. The benchmark pose manifests, experimental template library, and expanded search outputs are in `coral/notes/interactome` in the sibling Coral checkout. The example runs one template from the Sieve repository root with Sieve installed and DSSP configured.
+Use a manifest that identifies each query DD by its source fold and chain. In the sibling Coral checkout, the benchmark manifests are in `notes/alignments` and the experimental template library is in `notes/pdb`. The example runs one template from the Sieve repository root with Sieve installed and DSSP configured.
 
 ```sh
 python scripts/alphafold-align-reference.py \
-  --manifest ../coral/notes/interactome/nv_zhou_pose_manifest.tsv \
+  --manifest ../coral/notes/alignments/zhou_dd_monomer_manifest.tsv \
   --reference data/interface-calibration/3mop/3mop-source.cif.gz \
   --output zhou-3mop-alignments.tsv
 
@@ -33,6 +33,8 @@ python scripts/alphafold-pair-reference.py \
 ```
 
 Repeat for the chosen templates and retain the PDB ID for each placement. The baseline uses at least **70% observed Cα coverage** and at most **3.0 Å alignment RMSD** for each chain. The pairing script counts unique cross-chain residue pairs within **4.5 Å** by minimum heavy-atom distance.
+
+To run all templates at once, pass `../coral/notes/pdb` as `--reference` to both scripts. Pass the combined alignment TSV to `--alignments` on the pairing script. Each script writes one TSV with a `reference_file` column, and the pairing script uses that column to match the alignments to their source structures.
 
 ## Score the panel
 

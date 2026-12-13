@@ -20,7 +20,7 @@ from sieve.channels import KYTE_DOOLITTLE_HYDROPATHY, NEUTRAL_PH_CHARGE
 
 POSITIVE = {'LYS': {'NZ'}, 'ARG': {'NE', 'NH1', 'NH2'}}
 NEGATIVE = {'ASP': {'OD1', 'OD2'}, 'GLU': {'OE1', 'OE2'}}
-VDW = {'C': 1.70, 'N': 1.55, 'O': 1.52, 'S': 1.80, 'P': 1.80}
+VDW = {'C': 1.70, 'N': 1.55, 'O': 1.52, 'S': 1.80, 'P': 1.80, 'SE': 1.90}
 # CCD names: https://files.rcsb.org/ligands/view/{SEP,TPO,PTR}.cif
 PHOSPHORYLATED = frozenset(('SEP', 'TPO', 'PTR'))
 PHOSPHATE_OXYGENS = frozenset(('O1P', 'O2P', 'O3P'))

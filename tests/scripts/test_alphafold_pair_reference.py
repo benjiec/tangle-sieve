@@ -1,9 +1,14 @@
+from contextlib import redirect_stderr
+import csv
 import io
 from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
+from sieve.alphafold_cache import write_cache
 from sieve.alphafold_overlap import Options, pair_geometry
 from sieve.alphafold_reference_alignment import Chain
 from tests.scripts.helpers import load_script
@@ -96,6 +101,15 @@ class PairReferenceTests(unittest.TestCase):
         _, _, contacts = pair_geometry(left[:1], right, self.options)
         self.assertEqual(contacts, {(7, 9)})
 
+    def test_selenium_contributes_to_contacts_and_overlap(self):
+        left = [dict(number=1, name='SE', element='SE', coord=[0., 0., 0.])]
+        right = [dict(number=2, name='CA', element='C', coord=[3.1, 0., 0.])]
+        metrics, _, contacts = pair_geometry(left, right, self.options)
+        self.assertEqual(contacts, {(1, 2)})
+        self.assertAlmostEqual(metrics['max_overlap_A'], 0.5)
+        self.assertEqual(metrics['clash_residue_pairs'], 1)
+        self.assertEqual(metrics['backbone_backbone_clashes'], 0)
+
     def face_annotation(self, chain, numbers):
         segments = [dict(chain=chain, code='H', start=start, end=start + 2,
                          residues=list(range(start, start + 3))) for start in range(1, 22, 4)]
@@ -129,3 +143,58 @@ class PairReferenceTests(unittest.TestCase):
         self.assertIn('numbering correspondence', unmapped['face_status_a'])
         empty = self.script.describe_contacts(set(), annotation, annotation)
         self.assertEqual(empty['interface_call'], 'None')
+
+    def test_directory_cli_groups_reused_chain_ids_and_skips_files_without_hits(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for filename in ('b.cif.gz', 'a.cif.gz', 'no-hits.cif.gz'):
+                (root / filename).touch()
+            hits = root / 'alignments.tsv'
+            rows = [dict(self.hit(chain), reference_file=name, rmsd_A=rmsd)
+                    for name, rmsd in (('b.cif.gz', '.8'), ('a.cif.gz', '.4')) for chain in ('A', 'B')]
+            write_cache(hits, ('reference_file', *self.script.HIT_COLUMNS), rows)
+            output = root / 'placements.tsv'
+
+            def score(path, group, requested, options, dssp, stderr, *, allow_empty):
+                self.assertTrue(allow_empty)
+                self.assertEqual(set(group), {'A', 'B'})
+                self.assertTrue(all(row['reference_file'] == path.name for rows in group.values() for row in rows))
+                return [dict(reference_chain_a='A', reference_chain_b='B', rmsd_A_a=group['A'][0]['rmsd_A'])]
+
+            log = io.StringIO()
+            with patch.object(self.script, 'find_dssp', return_value=None), \
+                    patch.object(self.script, 'reference_placements', side_effect=score) as score_reference, \
+                    redirect_stderr(log):
+                self.assertEqual(self.script.main(['--alignments', str(hits), '--reference', str(root),
+                                                   '--output', str(output)]), 0)
+            self.assertEqual(score_reference.call_count, 2)
+            with output.open() as stream:
+                reader = csv.DictReader(stream, delimiter='\t')
+                results = list(reader)
+                self.assertEqual(reader.fieldnames, ['reference_file', *self.script.COLUMNS])
+            self.assertEqual([(r['reference_file'], r['rmsd_A_a']) for r in results],
+                             [('a.cif.gz', '.4'), ('b.cif.gz', '.8')])
+            self.assertIn('Reference file no-hits.cif.gz\nNo alignment hits', log.getvalue())
+
+    def test_directory_cli_validates_alignment_file_references(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / 'present.cif.gz').touch()
+            hits = root / 'alignments.tsv'
+            output = root / 'placements.tsv'
+            args = ['--alignments', str(hits), '--reference', str(root), '--output', str(output)]
+            for rows, fields, message in (
+                ([self.hit('A')], self.script.HIT_COLUMNS, 'requires the reference_file column'),
+                ([dict(self.hit('A'), reference_file='missing.cif.gz')],
+                 ('reference_file', *self.script.HIT_COLUMNS), 'missing.cif.gz'),
+                ([dict(self.hit('A'), reference_file='present.cif.gz')] * 2,
+                 ('reference_file', *self.script.HIT_COLUMNS), 'repeats a query and reference chain'),
+            ):
+                with self.subTest(message=message):
+                    write_cache(hits, fields, rows)
+                    log = io.StringIO()
+                    with patch.object(self.script, 'find_dssp', return_value=None), \
+                            redirect_stderr(log), self.assertRaises(SystemExit):
+                        self.script.main(args)
+                    self.assertIn(message, log.getvalue())
+                    self.assertFalse(output.exists())
