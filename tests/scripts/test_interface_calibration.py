@@ -51,24 +51,25 @@ class CalibrationTests(TestCase):
     def test_comparison_reports_missing_and_extra_patches(self):
         expected = {('0', 'p1'): {}}
         actual = {('1', 'p2'): []}
-        self.assertEqual(list(CALIBRATION.compare('1rop-af', ('A', 'B'), actual, expected)), [
-            '1rop-af model 0 patch p1: missing patch',
-            '1rop-af model 1 patch p2: unexpected patch',
+        self.assertEqual(list(CALIBRATION.compare('1rop-crystal', ('A', 'B'), actual, expected)), [
+            '1rop-crystal model 0 patch p1: missing patch',
+            '1rop-crystal model 1 patch p2: unexpected patch',
         ])
 
-    def test_comparison_checks_chain_coverage_and_numeric_tolerances(self):
+    def test_comparison_checks_contacts_buried_area_and_absence_of_prediction_confidence(self):
         key = ('2', 'p1')
-        row = {'confidence': 'High', 'chemical feasibility': 'true', 'interface': 'Variant',
-               'patch_id': 'patch', 'total buried surface area': '1002.0', 'pDockQ2 max': '0.935',
+        row = {'confidence': 'NULL', 'chemical feasibility': 'true', 'interface': 'Variant',
+               'patch_id': 'patch', 'total buried surface area': '1002.0', 'pDockQ2 max': '',
                'tight-contact residues': '3'}
         actual = {key: [dict(row, chain='A'), dict(row, chain='B', **{'tight-contact residues': '4'})]}
-        reference = {**row, 'total buried surface area': '1000.0', 'pDockQ2 max': '0.931',
+        reference = {**row, 'total buried surface area': '1000.0',
                      'tight-contact residues 1': '3', 'tight-contact residues 2': '4'}
-        self.assertEqual(list(CALIBRATION.compare('3mop-af', ('A', 'B'), actual, {key: reference})), [])
+        self.assertEqual(list(CALIBRATION.compare('2n97-nmr', ('A', 'B'), actual, {key: reference})), [])
 
-        reference.update({'total buried surface area': '999.9', 'pDockQ2 max': '0.929',
-                          'tight-contact residues 2': '3'})
-        errors = list(CALIBRATION.compare('3mop-af', ('A', 'B'), actual, {key: reference}))
+        reference.update({'total buried surface area': '999.9', 'tight-contact residues 2': '3'})
+        for chain_row in actual[key]:
+            chain_row['pDockQ2 max'] = '0.935'
+        errors = list(CALIBRATION.compare('2n97-nmr', ('A', 'B'), actual, {key: reference}))
         self.assertEqual(len(errors), 5)
         self.assertTrue(any('chain B: tight-contact residues 2' in error for error in errors))
         self.assertTrue(any('total buried surface area' in error for error in errors))

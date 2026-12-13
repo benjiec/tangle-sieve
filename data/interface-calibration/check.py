@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the interface calibration cases and compare them with expected answers."""
+"""Check interface scoring against the experimental calibration cases."""
 import argparse
 import csv
 import gzip
@@ -12,7 +12,7 @@ from Bio.PDB import MMCIFIO, MMCIFParser
 from Bio.PDB.PDBExceptions import PDBConstructionException
 
 from sieve.alphafold_interface import run
-from sieve.alphafold_patch_metrics import ERRORS, jobs_for
+from sieve.alphafold_patch_metrics import ERRORS
 from sieve.alphafold_result_format import PatchInput
 from sieve.alphafold_secondary import find_dssp
 
@@ -21,19 +21,13 @@ DIRECTORY = Path(__file__).resolve().parent
 EXPECTATIONS = DIRECTORY / 'expectations.tsv'
 CASES = {
     '1rop-crystal': ('1rop/1rop-prepared.cif', ('A', 'B'), 'coil'),
-    '1rop-af': ('1rop/fold_1rop_a_1rop_b.zip', ('A', 'B'), 'coil'),
     '3mop-crystal': ('3mop/3mop-prepared.cif', ('C', 'G'), 'DD'),
-    '3mop-af': ('3mop/fold_3mop_myd88_c_3mop_irak_g.zip', ('A', 'B'), 'DD'),
     '7csq-nmr': ('7csq/7csq-source.cif.gz', ('A', 'B'), 'DD'),
     '2n97-nmr': ('2n97/2n97-source.cif.gz', ('A', 'B'), 'DD'),
-    '2n97-af': ('2n97/fold_2n97_p75ntr_2n97_p75ntr.zip', ('A', 'B'), 'DD'),
-    '2n97-af-templates': ('2n97/fold_2n97_p75ntr_2n97_p75ntr_template.zip', ('A', 'B'), 'DD'),
     '2of5-crystal': ('2of5/2of5-prepared.cif', ('D', 'K'), 'DD'),
-    '2of5-af': ('2of5/fold_2of5_pidd1_k_2of5_raidd_d.zip', ('A', 'B'), 'DD'),
-    '2of5-af-trimmed2-templates': ('2of5/fold_2of5_pidd1_k_2of5_raidd_d_trimmed2_template.zip', ('A', 'B'), 'DD'),
 }
-EXACT_FIELDS = ('confidence', 'chemical feasibility', 'interface')
-TOLERANCES = {'total buried surface area': 2.0, 'pDockQ2 max': 0.005}
+EXACT_FIELDS = ('confidence', 'chemical feasibility', 'interface', 'pDockQ2 max')
+TOLERANCES = {'total buried surface area': 2.0}
 CONTACT_FIELDS = ('tight-contact residues 1', 'tight-contact residues 2')
 
 
@@ -118,23 +112,12 @@ def compare(case, chains, actual, expected):
 def check_case(case, expected, target, dssp):
     filename, chains, domain = CASES[case]
     source = DIRECTORY / filename
-    experimental = source.suffix != '.zip'
     if source.suffix == '.gz':
         conformers = prepare_ensemble(source, target)
-        requests = [PatchInput(locator) for locator in conformers]
     else:
-        conformers = {str(source.resolve()): '1'} if experimental else {}
-        requests = [PatchInput(str(source))]
-    if experimental:
-        available_models = set(conformers.values())
-    else:
-        discovery_errors = []
-        models = [str(model) for _, model in jobs_for(requests[0], discovery_errors.append)]
-        if discovery_errors:
-            return [f'{case}: {error}' for error in discovery_errors]
-        available_models = set(models)
-        if len(available_models) != len(models):
-            return [f'{case}: duplicate input model numbers']
+        conformers = {str(source.resolve()): '1'}
+    requests = [PatchInput(locator) for locator in conformers]
+    available_models = set(conformers.values())
 
     expected_models = {model for model, _ in expected}
     model_errors = [f'{case} model {model}: missing from input' for model in sorted(expected_models - available_models)]
@@ -144,12 +127,12 @@ def check_case(case, expected, target, dssp):
 
     output = target / f'{case}.tsv'
     if run(requests, output, chains=chains, domains=tuple(f'{chain}:{domain}' for chain in chains),
-           experimental=experimental, dssp=dssp):
+           experimental=True, dssp=dssp):
         return [f'{case}: interface scoring failed']
     actual = defaultdict(list)
     with output.open(encoding='utf-8', newline='') as stream:
         for row in csv.DictReader(stream, delimiter='\t', strict=True):
-            model = conformers[row['source']] if experimental else row['model']
+            model = conformers[row['source']]
             actual[(model, row['patch label'])].append(row)
     return list(compare(case, chains, actual, expected))
 

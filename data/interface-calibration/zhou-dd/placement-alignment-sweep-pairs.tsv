@@ -1,0 +1,388 @@
+min_coverage	max_rmsd_A	pair_id	protein_a	protein_b	panel_label	placements	placement_templates	placements_passing_fixed_filters	templates_passing_fixed_filters	pass_0_8_A_and_3_clashes	pass_2_A_and_3_clashes
+0.7	3.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.7	3.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	0		0		0	0
+0.7	3.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	0		0		0	0
+0.7	3.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	0		0		0	0
+0.7	3.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.7	3.0	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.7	3.0	zhou-043-067	DAPK1	MYD88	assay_positive	0		0		0	0
+0.7	3.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.7	3.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.7	3.0	zhou-047-111	DTHD1	TRADD	assay_negative	19	9ncq;9vin	9	9ncq;9vin	0	1
+0.7	3.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.7	3.0	zhou-047-050	DTHD1	FADD	assay_negative	96	9ncq;9vin	27	9ncq;9vin	0	1
+0.7	3.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.7	3.0	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.7	3.0	zhou-050-103	FADD	RIPK1	assay_positive	255	2of5;9ncq;9vin	40	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	0		0		0	0
+0.7	3.0	zhou-050-111	FADD	TRADD	assay_positive	128	2of5;9ncq;9vin	42	9ncq;9vin	1	1
+0.7	3.0	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.7	3.0	zhou-058-059	IRAK1	IRAK2	assay_positive	12	3mop	2	3mop	0	1
+0.7	3.0	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.7	3.0	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.7	3.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.7	3.0	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.7	3.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.7	3.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	101	2of5;9ncq;9vin	24	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.7	3.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	266	9ncq;9vin	42	9ncq;9vin	1	1
+0.7	3.0	zhou-050-110	FADD	TNFRSF25	assay_negative	224	9ncq;9vin	68	9ncq;9vin	1	1
+0.7	3.0	zhou-103-111	RIPK1	TRADD	assay_positive	241	2of5;9ncq;9vin	64	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.7	3.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	121	9ncq;9vin	63	9ncq;9vin	1	1
+0.7	3.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.7	3.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	27	2of5;9ncq;9vin	17	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.7	3.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	153	9ncq;9vin	61	9ncq;9vin	1	1
+0.7	3.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.7	3.0	zhou-042-095	CRADD	PIDD1	structure_positive	195	2of5;9ncq;9vin	42	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-050-053	FADD	FAS	structure_positive	152	2of5;9ncq;9vin	62	2of5;9ncq;9vin	1	1
+0.7	3.0	zhou-059-061	IRAK2	IRAK4	structure_positive	22	3mop	11	3mop	1	1
+0.7	3.0	zhou-061-067	IRAK4	MYD88	structure_positive	8	3mop	7	3mop	0	0
+0.7	3.0	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.7	3.0	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.7	3.0	zhou-103-103	RIPK1	RIPK1	structure_positive	252	2of5;9ncq;9vin	21	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.7	3.5	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	7	2of5	2	2of5	1	1
+0.7	3.5	zhou-005-047	ANKDD1A	DTHD1	assay_positive	11	2of5	3	2of5	0	0
+0.7	3.5	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	29	2of5	7	2of5	0	0
+0.7	3.5	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.7	3.5	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.7	3.5	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.7	3.5	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.7	3.5	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.7	3.5	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.7	3.5	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.7	3.5	zhou-047-050	DTHD1	FADD	assay_negative	151	2of5;9ncq;9vin	56	2of5;9ncq;9vin	0	1
+0.7	3.5	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.7	3.5	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.7	3.5	zhou-050-103	FADD	RIPK1	assay_positive	388	2of5;9ncq;9vin	84	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-005-103	ANKDD1A	RIPK1	assay_negative	40	2of5	10	2of5	0	1
+0.7	3.5	zhou-050-111	FADD	TRADD	assay_positive	153	2of5;9ncq;9vin	51	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.7	3.5	zhou-058-059	IRAK1	IRAK2	assay_positive	22	3mop	5	3mop	0	1
+0.7	3.5	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.7	3.5	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.7	3.5	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.7	3.5	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.7	3.5	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.7	3.5	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	388	2of5;9ncq;9vin	100	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.7	3.5	zhou-103-110	RIPK1	TNFRSF25	assay_positive	339	2of5;7csq;9ncq;9vin	54	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-050-110	FADD	TNFRSF25	assay_negative	243	2of5;9ncq;9vin	73	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-103-111	RIPK1	TRADD	assay_positive	314	2of5;7csq;9ncq;9vin	79	2of5;7csq;9ncq;9vin	1	1
+0.7	3.5	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.7	3.5	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	243	2of5;9ncq;9vin	91	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.7	3.5	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.7	3.5	zhou-110-111	TNFRSF25	TRADD	assay_positive	160	2of5;9ncq;9vin	63	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.7	3.5	zhou-042-095	CRADD	PIDD1	structure_positive	217	2of5;9ncq;9vin	50	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-050-053	FADD	FAS	structure_positive	207	2of5;9ncq;9vin	92	2of5;9ncq;9vin	1	1
+0.7	3.5	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.7	3.5	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.7	3.5	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.7	3.5	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.7	3.5	zhou-103-103	RIPK1	RIPK1	structure_positive	386	2of5;7csq;9ncq;9vin	46	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	20	3mop	9	3mop	1	1
+0.7	4.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	38	2of5;9ncq	9	2of5;9ncq	1	1
+0.7	4.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	21	2of5;9ncq	6	2of5;9ncq	0	0
+0.7	4.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	49	2of5;9ncq	20	2of5;9ncq	0	1
+0.7	4.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	30	3mop;9ncq	17	3mop;9ncq	0	0
+0.7	4.0	zhou-047-058	DTHD1	IRAK1	assay_negative	10	9ncq	2	9ncq	0	0
+0.7	4.0	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.7	4.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.7	4.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.7	4.0	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.7	4.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.7	4.0	zhou-047-050	DTHD1	FADD	assay_negative	166	2of5;9ncq;9vin	59	2of5;9ncq;9vin	0	1
+0.7	4.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.7	4.0	zhou-049-058	EDARADD	IRAK1	assay_negative	20	3mop	11	3mop	0	0
+0.7	4.0	zhou-050-103	FADD	RIPK1	assay_positive	547	2of5;9ncq;9vin	128	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	71	2of5;9ncq	22	2of5;9ncq	0	1
+0.7	4.0	zhou-050-111	FADD	TRADD	assay_positive	182	2of5;9ncq;9vin	58	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-043-050	DAPK1	FADD	assay_negative	93	9vin	24	9vin	0	1
+0.7	4.0	zhou-058-059	IRAK1	IRAK2	assay_positive	30	3mop	9	3mop	0	1
+0.7	4.0	zhou-043-058	DAPK1	IRAK1	assay_negative	20	3mop	15	3mop	0	1
+0.7	4.0	zhou-058-061	IRAK1	IRAK4	assay_positive	50	3mop	23	3mop	0	1
+0.7	4.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.7	4.0	zhou-058-067	IRAK1	MYD88	assay_positive	20	3mop	14	3mop	0	1
+0.7	4.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.7	4.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	478	2of5;9ncq;9vin	131	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.7	4.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	471	2of5;7csq;9ncq;9vin	97	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-050-110	FADD	TNFRSF25	assay_negative	303	2of5;9ncq;9vin	89	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-103-111	RIPK1	TRADD	assay_positive	327	2of5;7csq;9ncq;9vin	84	2of5;7csq;9ncq;9vin	1	1
+0.7	4.0	zhou-058-111	IRAK1	TRADD	assay_negative	10	9ncq	5	9ncq	0	1
+0.7	4.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	263	2of5;9ncq;9vin	99	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.7	4.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	82	9vin	25	9vin	1	1
+0.7	4.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	172	2of5;7csq;9ncq;9vin	69	2of5;7csq;9ncq;9vin	1	1
+0.7	4.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.7	4.0	zhou-042-095	CRADD	PIDD1	structure_positive	238	2of5;9ncq;9vin	61	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-050-053	FADD	FAS	structure_positive	258	2of5;9ncq;9vin	103	2of5;9ncq;9vin	1	1
+0.7	4.0	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.7	4.0	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.7	4.0	zhou-070-070	NGFR	NGFR	structure_positive	56	3mop;9ncq;9vin	12	3mop;9ncq;9vin	0	1
+0.7	4.0	zhou-070-111	NGFR	TRADD	structure_positive	104	7csq;9ncq;9vin	20	7csq;9ncq;9vin	1	1
+0.7	4.0	zhou-103-103	RIPK1	RIPK1	structure_positive	458	2of5;7csq;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.65	3.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	0		0		0	0
+0.65	3.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	0		0		0	0
+0.65	3.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	0		0		0	0
+0.65	3.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.65	3.0	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.65	3.0	zhou-043-067	DAPK1	MYD88	assay_positive	0		0		0	0
+0.65	3.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.65	3.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.65	3.0	zhou-047-111	DTHD1	TRADD	assay_negative	19	9ncq;9vin	9	9ncq;9vin	0	1
+0.65	3.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.65	3.0	zhou-047-050	DTHD1	FADD	assay_negative	96	9ncq;9vin	27	9ncq;9vin	0	1
+0.65	3.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.65	3.0	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.65	3.0	zhou-050-103	FADD	RIPK1	assay_positive	255	2of5;9ncq;9vin	40	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	0		0		0	0
+0.65	3.0	zhou-050-111	FADD	TRADD	assay_positive	128	2of5;9ncq;9vin	42	9ncq;9vin	1	1
+0.65	3.0	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.65	3.0	zhou-058-059	IRAK1	IRAK2	assay_positive	12	3mop	2	3mop	0	1
+0.65	3.0	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.65	3.0	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.65	3.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.65	3.0	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.65	3.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.65	3.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	101	2of5;9ncq;9vin	24	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.65	3.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	266	9ncq;9vin	42	9ncq;9vin	1	1
+0.65	3.0	zhou-050-110	FADD	TNFRSF25	assay_negative	224	9ncq;9vin	68	9ncq;9vin	1	1
+0.65	3.0	zhou-103-111	RIPK1	TRADD	assay_positive	241	2of5;9ncq;9vin	64	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.65	3.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	121	9ncq;9vin	63	9ncq;9vin	1	1
+0.65	3.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.65	3.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	27	2of5;9ncq;9vin	17	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.65	3.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	153	9ncq;9vin	61	9ncq;9vin	1	1
+0.65	3.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.65	3.0	zhou-042-095	CRADD	PIDD1	structure_positive	195	2of5;9ncq;9vin	42	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-050-053	FADD	FAS	structure_positive	152	2of5;9ncq;9vin	62	2of5;9ncq;9vin	1	1
+0.65	3.0	zhou-059-061	IRAK2	IRAK4	structure_positive	22	3mop	11	3mop	1	1
+0.65	3.0	zhou-061-067	IRAK4	MYD88	structure_positive	8	3mop	7	3mop	0	0
+0.65	3.0	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.65	3.0	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.65	3.0	zhou-103-103	RIPK1	RIPK1	structure_positive	252	2of5;9ncq;9vin	21	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.65	3.5	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	7	2of5	2	2of5	1	1
+0.65	3.5	zhou-005-047	ANKDD1A	DTHD1	assay_positive	11	2of5	3	2of5	0	0
+0.65	3.5	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	29	2of5	7	2of5	0	0
+0.65	3.5	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.65	3.5	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.65	3.5	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.65	3.5	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.65	3.5	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.65	3.5	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.65	3.5	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.65	3.5	zhou-047-050	DTHD1	FADD	assay_negative	151	2of5;9ncq;9vin	56	2of5;9ncq;9vin	0	1
+0.65	3.5	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.65	3.5	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.65	3.5	zhou-050-103	FADD	RIPK1	assay_positive	388	2of5;9ncq;9vin	84	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-005-103	ANKDD1A	RIPK1	assay_negative	40	2of5	10	2of5	0	1
+0.65	3.5	zhou-050-111	FADD	TRADD	assay_positive	153	2of5;9ncq;9vin	51	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.65	3.5	zhou-058-059	IRAK1	IRAK2	assay_positive	22	3mop	5	3mop	0	1
+0.65	3.5	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.65	3.5	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.65	3.5	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.65	3.5	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.65	3.5	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.65	3.5	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	388	2of5;9ncq;9vin	100	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.65	3.5	zhou-103-110	RIPK1	TNFRSF25	assay_positive	339	2of5;7csq;9ncq;9vin	54	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-050-110	FADD	TNFRSF25	assay_negative	243	2of5;9ncq;9vin	73	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-103-111	RIPK1	TRADD	assay_positive	314	2of5;7csq;9ncq;9vin	79	2of5;7csq;9ncq;9vin	1	1
+0.65	3.5	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.65	3.5	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	243	2of5;9ncq;9vin	91	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.65	3.5	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.65	3.5	zhou-110-111	TNFRSF25	TRADD	assay_positive	160	2of5;9ncq;9vin	63	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.65	3.5	zhou-042-095	CRADD	PIDD1	structure_positive	217	2of5;9ncq;9vin	50	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-050-053	FADD	FAS	structure_positive	207	2of5;9ncq;9vin	92	2of5;9ncq;9vin	1	1
+0.65	3.5	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.65	3.5	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.65	3.5	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.65	3.5	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.65	3.5	zhou-103-103	RIPK1	RIPK1	structure_positive	386	2of5;7csq;9ncq;9vin	46	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	20	3mop	9	3mop	1	1
+0.65	4.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	38	2of5;9ncq	9	2of5;9ncq	1	1
+0.65	4.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	21	2of5;9ncq	6	2of5;9ncq	0	0
+0.65	4.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	49	2of5;9ncq	20	2of5;9ncq	0	1
+0.65	4.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	30	3mop;9ncq	17	3mop;9ncq	0	0
+0.65	4.0	zhou-047-058	DTHD1	IRAK1	assay_negative	10	9ncq	2	9ncq	0	0
+0.65	4.0	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.65	4.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.65	4.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.65	4.0	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.65	4.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.65	4.0	zhou-047-050	DTHD1	FADD	assay_negative	166	2of5;9ncq;9vin	59	2of5;9ncq;9vin	0	1
+0.65	4.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.65	4.0	zhou-049-058	EDARADD	IRAK1	assay_negative	20	3mop	11	3mop	0	0
+0.65	4.0	zhou-050-103	FADD	RIPK1	assay_positive	547	2of5;9ncq;9vin	128	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	71	2of5;9ncq	22	2of5;9ncq	0	1
+0.65	4.0	zhou-050-111	FADD	TRADD	assay_positive	182	2of5;9ncq;9vin	58	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-043-050	DAPK1	FADD	assay_negative	93	9vin	24	9vin	0	1
+0.65	4.0	zhou-058-059	IRAK1	IRAK2	assay_positive	30	3mop	9	3mop	0	1
+0.65	4.0	zhou-043-058	DAPK1	IRAK1	assay_negative	20	3mop	15	3mop	0	1
+0.65	4.0	zhou-058-061	IRAK1	IRAK4	assay_positive	50	3mop	23	3mop	0	1
+0.65	4.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.65	4.0	zhou-058-067	IRAK1	MYD88	assay_positive	20	3mop	14	3mop	0	1
+0.65	4.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.65	4.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	478	2of5;9ncq;9vin	131	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.65	4.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	471	2of5;7csq;9ncq;9vin	97	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-050-110	FADD	TNFRSF25	assay_negative	303	2of5;9ncq;9vin	89	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-103-111	RIPK1	TRADD	assay_positive	327	2of5;7csq;9ncq;9vin	84	2of5;7csq;9ncq;9vin	1	1
+0.65	4.0	zhou-058-111	IRAK1	TRADD	assay_negative	10	9ncq	5	9ncq	0	1
+0.65	4.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	263	2of5;9ncq;9vin	99	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.65	4.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	82	9vin	25	9vin	1	1
+0.65	4.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	172	2of5;7csq;9ncq;9vin	69	2of5;7csq;9ncq;9vin	1	1
+0.65	4.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.65	4.0	zhou-042-095	CRADD	PIDD1	structure_positive	238	2of5;9ncq;9vin	61	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-050-053	FADD	FAS	structure_positive	258	2of5;9ncq;9vin	103	2of5;9ncq;9vin	1	1
+0.65	4.0	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.65	4.0	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.65	4.0	zhou-070-070	NGFR	NGFR	structure_positive	56	3mop;9ncq;9vin	12	3mop;9ncq;9vin	0	1
+0.65	4.0	zhou-070-111	NGFR	TRADD	structure_positive	104	7csq;9ncq;9vin	20	7csq;9ncq;9vin	1	1
+0.65	4.0	zhou-103-103	RIPK1	RIPK1	structure_positive	458	2of5;7csq;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.6	3.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	0		0		0	0
+0.6	3.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	0		0		0	0
+0.6	3.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	0		0		0	0
+0.6	3.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.6	3.0	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.6	3.0	zhou-043-067	DAPK1	MYD88	assay_positive	0		0		0	0
+0.6	3.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.6	3.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.6	3.0	zhou-047-111	DTHD1	TRADD	assay_negative	19	9ncq;9vin	9	9ncq;9vin	0	1
+0.6	3.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.6	3.0	zhou-047-050	DTHD1	FADD	assay_negative	96	9ncq;9vin	27	9ncq;9vin	0	1
+0.6	3.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.6	3.0	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.6	3.0	zhou-050-103	FADD	RIPK1	assay_positive	255	2of5;9ncq;9vin	40	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	0		0		0	0
+0.6	3.0	zhou-050-111	FADD	TRADD	assay_positive	128	2of5;9ncq;9vin	42	9ncq;9vin	1	1
+0.6	3.0	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.6	3.0	zhou-058-059	IRAK1	IRAK2	assay_positive	12	3mop	2	3mop	0	1
+0.6	3.0	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.6	3.0	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.6	3.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.6	3.0	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.6	3.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.6	3.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	101	2of5;9ncq;9vin	24	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.6	3.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	266	9ncq;9vin	42	9ncq;9vin	1	1
+0.6	3.0	zhou-050-110	FADD	TNFRSF25	assay_negative	224	9ncq;9vin	68	9ncq;9vin	1	1
+0.6	3.0	zhou-103-111	RIPK1	TRADD	assay_positive	241	2of5;9ncq;9vin	64	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.6	3.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	121	9ncq;9vin	63	9ncq;9vin	1	1
+0.6	3.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.6	3.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	27	2of5;9ncq;9vin	17	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.6	3.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	153	9ncq;9vin	61	9ncq;9vin	1	1
+0.6	3.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.6	3.0	zhou-042-095	CRADD	PIDD1	structure_positive	195	2of5;9ncq;9vin	42	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-050-053	FADD	FAS	structure_positive	152	2of5;9ncq;9vin	62	2of5;9ncq;9vin	1	1
+0.6	3.0	zhou-059-061	IRAK2	IRAK4	structure_positive	22	3mop	11	3mop	1	1
+0.6	3.0	zhou-061-067	IRAK4	MYD88	structure_positive	8	3mop	7	3mop	0	0
+0.6	3.0	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.6	3.0	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.6	3.0	zhou-103-103	RIPK1	RIPK1	structure_positive	252	2of5;9ncq;9vin	21	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-005-043	ANKDD1A	DAPK1	assay_positive	0		0		0	0
+0.6	3.5	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	7	2of5	2	2of5	1	1
+0.6	3.5	zhou-005-047	ANKDD1A	DTHD1	assay_positive	11	2of5	3	2of5	0	0
+0.6	3.5	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	29	2of5	7	2of5	0	0
+0.6	3.5	zhou-005-058	ANKDD1A	IRAK1	assay_positive	0		0		0	0
+0.6	3.5	zhou-047-058	DTHD1	IRAK1	assay_negative	0		0		0	0
+0.6	3.5	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.6	3.5	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.6	3.5	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.6	3.5	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.6	3.5	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.6	3.5	zhou-047-050	DTHD1	FADD	assay_negative	151	2of5;9ncq;9vin	56	2of5;9ncq;9vin	0	1
+0.6	3.5	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.6	3.5	zhou-049-058	EDARADD	IRAK1	assay_negative	0		0		0	0
+0.6	3.5	zhou-050-103	FADD	RIPK1	assay_positive	388	2of5;9ncq;9vin	84	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-005-103	ANKDD1A	RIPK1	assay_negative	40	2of5	10	2of5	0	1
+0.6	3.5	zhou-050-111	FADD	TRADD	assay_positive	153	2of5;9ncq;9vin	51	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-043-050	DAPK1	FADD	assay_negative	0		0		0	0
+0.6	3.5	zhou-058-059	IRAK1	IRAK2	assay_positive	22	3mop	5	3mop	0	1
+0.6	3.5	zhou-043-058	DAPK1	IRAK1	assay_negative	0		0		0	0
+0.6	3.5	zhou-058-061	IRAK1	IRAK4	assay_positive	22	3mop	4	3mop	0	1
+0.6	3.5	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.6	3.5	zhou-058-067	IRAK1	MYD88	assay_positive	0		0		0	0
+0.6	3.5	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.6	3.5	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	388	2of5;9ncq;9vin	100	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.6	3.5	zhou-103-110	RIPK1	TNFRSF25	assay_positive	339	2of5;7csq;9ncq;9vin	54	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-050-110	FADD	TNFRSF25	assay_negative	243	2of5;9ncq;9vin	73	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-103-111	RIPK1	TRADD	assay_positive	314	2of5;7csq;9ncq;9vin	79	2of5;7csq;9ncq;9vin	1	1
+0.6	3.5	zhou-058-111	IRAK1	TRADD	assay_negative	0		0		0	0
+0.6	3.5	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	243	2of5;9ncq;9vin	91	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.6	3.5	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	0		0		0	0
+0.6	3.5	zhou-110-111	TNFRSF25	TRADD	assay_positive	160	2of5;9ncq;9vin	63	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.6	3.5	zhou-042-095	CRADD	PIDD1	structure_positive	217	2of5;9ncq;9vin	50	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-050-053	FADD	FAS	structure_positive	207	2of5;9ncq;9vin	92	2of5;9ncq;9vin	1	1
+0.6	3.5	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.6	3.5	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.6	3.5	zhou-070-070	NGFR	NGFR	structure_positive	51	3mop;9vin	10	3mop;9vin	0	1
+0.6	3.5	zhou-070-111	NGFR	TRADD	structure_positive	94	7csq;9vin	16	7csq;9vin	1	1
+0.6	3.5	zhou-103-103	RIPK1	RIPK1	structure_positive	386	2of5;7csq;9ncq;9vin	46	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-005-043	ANKDD1A	DAPK1	assay_positive	20	3mop	9	3mop	1	1
+0.6	4.0	zhou-005-110	ANKDD1A	TNFRSF25	assay_negative	38	2of5;9ncq	9	2of5;9ncq	1	1
+0.6	4.0	zhou-005-047	ANKDD1A	DTHD1	assay_positive	21	2of5;9ncq	6	2of5;9ncq	0	0
+0.6	4.0	zhou-005-108	ANKDD1A	TNFRSF1A	assay_negative	49	2of5;9ncq	20	2of5;9ncq	0	1
+0.6	4.0	zhou-005-058	ANKDD1A	IRAK1	assay_positive	30	3mop;9ncq	17	3mop;9ncq	0	0
+0.6	4.0	zhou-047-058	DTHD1	IRAK1	assay_negative	10	9ncq	2	9ncq	0	0
+0.6	4.0	zhou-043-067	DAPK1	MYD88	assay_positive	20	3mop	15	3mop	0	0
+0.6	4.0	zhou-067-103	MYD88	RIPK1	assay_negative	0		0		0	0
+0.6	4.0	zhou-047-059	DTHD1	IRAK2	assay_positive	0		0		0	0
+0.6	4.0	zhou-047-111	DTHD1	TRADD	assay_negative	32	2of5;9ncq;9vin	19	2of5;9ncq;9vin	0	1
+0.6	4.0	zhou-047-067	DTHD1	MYD88	assay_positive	0		0		0	0
+0.6	4.0	zhou-047-050	DTHD1	FADD	assay_negative	166	2of5;9ncq;9vin	59	2of5;9ncq;9vin	0	1
+0.6	4.0	zhou-049-103	EDARADD	RIPK1	assay_positive	0		0		0	0
+0.6	4.0	zhou-049-058	EDARADD	IRAK1	assay_negative	20	3mop	11	3mop	0	0
+0.6	4.0	zhou-050-103	FADD	RIPK1	assay_positive	547	2of5;9ncq;9vin	128	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-005-103	ANKDD1A	RIPK1	assay_negative	71	2of5;9ncq	22	2of5;9ncq	0	1
+0.6	4.0	zhou-050-111	FADD	TRADD	assay_positive	182	2of5;9ncq;9vin	58	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-043-050	DAPK1	FADD	assay_negative	93	9vin	24	9vin	0	1
+0.6	4.0	zhou-058-059	IRAK1	IRAK2	assay_positive	30	3mop	9	3mop	0	1
+0.6	4.0	zhou-043-058	DAPK1	IRAK1	assay_negative	20	3mop	15	3mop	0	1
+0.6	4.0	zhou-058-061	IRAK1	IRAK4	assay_positive	50	3mop	23	3mop	0	1
+0.6	4.0	zhou-050-061	FADD	IRAK4	assay_negative	0		0		0	0
+0.6	4.0	zhou-058-067	IRAK1	MYD88	assay_positive	20	3mop	14	3mop	0	1
+0.6	4.0	zhou-067-111	MYD88	TRADD	assay_negative	0		0		0	0
+0.6	4.0	zhou-103-108	RIPK1	TNFRSF1A	assay_positive	478	2of5;9ncq;9vin	131	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-059-108	IRAK2	TNFRSF1A	assay_negative	0		0		0	0
+0.6	4.0	zhou-103-110	RIPK1	TNFRSF25	assay_positive	471	2of5;7csq;9ncq;9vin	97	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-050-110	FADD	TNFRSF25	assay_negative	303	2of5;9ncq;9vin	89	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-103-111	RIPK1	TRADD	assay_positive	327	2of5;7csq;9ncq;9vin	84	2of5;7csq;9ncq;9vin	1	1
+0.6	4.0	zhou-058-111	IRAK1	TRADD	assay_negative	10	9ncq	5	9ncq	0	1
+0.6	4.0	zhou-108-110	TNFRSF1A	TNFRSF25	assay_positive	263	2of5;9ncq;9vin	99	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-067-110	MYD88	TNFRSF25	assay_negative	0		0		0	0
+0.6	4.0	zhou-108-111	TNFRSF1A	TRADD	assay_positive	153	2of5;9ncq;9vin	70	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-043-108	DAPK1	TNFRSF1A	assay_negative	82	9vin	25	9vin	1	1
+0.6	4.0	zhou-110-111	TNFRSF25	TRADD	assay_positive	172	2of5;7csq;9ncq;9vin	69	2of5;7csq;9ncq;9vin	1	1
+0.6	4.0	zhou-059-111	IRAK2	TRADD	assay_negative	0		0		0	0
+0.6	4.0	zhou-042-095	CRADD	PIDD1	structure_positive	238	2of5;9ncq;9vin	61	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-050-053	FADD	FAS	structure_positive	258	2of5;9ncq;9vin	103	2of5;9ncq;9vin	1	1
+0.6	4.0	zhou-059-061	IRAK2	IRAK4	structure_positive	50	3mop	19	3mop	1	1
+0.6	4.0	zhou-061-067	IRAK4	MYD88	structure_positive	28	3mop	20	3mop	0	0
+0.6	4.0	zhou-070-070	NGFR	NGFR	structure_positive	56	3mop;9ncq;9vin	12	3mop;9ncq;9vin	0	1
+0.6	4.0	zhou-070-111	NGFR	TRADD	structure_positive	104	7csq;9ncq;9vin	20	7csq;9ncq;9vin	1	1
+0.6	4.0	zhou-103-103	RIPK1	RIPK1	structure_positive	458	2of5;7csq;9ncq;9vin	70	2of5;9ncq;9vin	1	1
