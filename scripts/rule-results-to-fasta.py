@@ -2,11 +2,12 @@
 
 import argparse
 import csv
+import os
 import sys
 
 from tangle.sequence import read_fasta_as_dict, write_fasta_from_dict
 
-from sieve.artifacts import rule_results_tsv, sequences_fasta
+from sieve.artifacts import input_fasta, read_sequence_rows, rule_results_tsv, sequences_fasta
 from sieve.taxonomy import normalized, read_taxonomy_rows, taxonomy_matches
 
 
@@ -46,19 +47,51 @@ def row_matches(row, filters, taxonomy_by_genome, taxon):
     return True
 
 
-def select_sequences(artifacts_dir, filters, taxon=None):
+def original_accessions(artifacts_dir, sequence_accessions):
+    proteins = {}
+    for row in read_sequence_rows(artifacts_dir):
+        sequence = row["sequence accession"]
+        if sequence not in sequence_accessions:
+            continue
+        protein = row["protein accession"]
+        if not protein:
+            raise ValueError(f"Missing protein accession in sequences.tsv for sequence accession: {sequence}")
+        if proteins.setdefault(sequence, protein) != protein:
+            raise ValueError(f"Conflicting protein accessions in sequences.tsv for sequence accession: {sequence}")
+
+    originals = {}
+    for sequence in sequence_accessions:
+        if sequence not in proteins:
+            raise ValueError(f"Cannot find sequence accession in sequences.tsv: {sequence}")
+        originals[proteins[sequence]] = None
+    return originals
+
+
+def select_sequences(artifacts_dir, filters, taxon=None, *, original_protein=False):
     rows = read_rule_rows(artifacts_dir)
-    sequences = read_fasta_as_dict(sequences_fasta(artifacts_dir))
     taxonomy_by_genome = read_taxonomy_rows() if taxon is not None else {}
-    selected = {}
+    accessions = {}
     for row in rows:
         if not row_matches(row, filters, taxonomy_by_genome, taxon):
             continue
         accession = row.get("sequence accession", "")
-        if accession and accession not in selected:
-            if accession not in sequences:
-                raise ValueError(f"Cannot find sequence accession in sequences.faa: {accession}")
-            selected[accession] = sequences[accession]
+        if accession:
+            accessions[accession] = None
+
+    if original_protein:
+        accessions = original_accessions(artifacts_dir, accessions)
+        fasta = input_fasta(artifacts_dir)
+        accession_type = "protein accession"
+    else:
+        fasta = sequences_fasta(artifacts_dir)
+        accession_type = "sequence accession"
+
+    sequences = read_fasta_as_dict(fasta)
+    selected = {}
+    for accession in accessions:
+        if accession not in sequences:
+            raise ValueError(f"Cannot find {accession_type} in {os.path.basename(fasta)}: {accession}")
+        selected[accession] = sequences[accession]
     return selected
 
 
@@ -68,10 +101,13 @@ def main(argv=None):
     parser.add_argument("-o", "--output", required=True)
     parser.add_argument("--rule", action="append", default=[])
     parser.add_argument("--taxon")
+    parser.add_argument("--original-protein", action="store_true", help="emit original proteins from input.faa")
     args = parser.parse_args(argv)
 
     write_fasta_from_dict(
-        select_sequences(args.artifacts_dir, rule_filters(args.rule), taxon=args.taxon),
+        select_sequences(
+            args.artifacts_dir, rule_filters(args.rule), taxon=args.taxon, original_protein=args.original_protein,
+        ),
         args.output,
     )
     return 0

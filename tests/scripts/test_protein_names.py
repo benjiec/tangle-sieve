@@ -29,11 +29,11 @@ class TestProteinNames(unittest.TestCase):
         path = self.fixture.genome_dir(genome) / "protein.faa"
         path.write_text("".join(f">{header}\nMA\nK\n" for header in headers))
 
-    def run_script(self, content):
+    def run_script(self, content, *options):
         self.input.write_text(content)
         output, errors = io.StringIO(), io.StringIO()
         with redirect_stdout(output), redirect_stderr(errors):
-            status = self.script.main([str(self.input)])
+            status = self.script.main([str(self.input), *options])
         return status, output.getvalue(), errors.getvalue()
 
     def test_order_duplicates_multiple_genomes_and_one_scan_per_genome(self):
@@ -98,9 +98,37 @@ class TestProteinNames(unittest.TestCase):
                          (0, "accession_id\tprotein_name\nP1\tkinase\n", ""))
 
     def test_missing_manifest(self):
-        status, output, errors = self.run_script("P1\n")
-        self.assertEqual((status, output), (1, ""))
-        self.assertIn("sequences.tsv", errors)
+        for options in ((), ("--ignore-missing",)):
+            with self.subTest(options=options):
+                status, output, errors = self.run_script("P1\n", *options)
+                self.assertEqual((status, output), (1, ""))
+                self.assertIn("sequences.tsv", errors)
+
+    def test_ignore_missing_skips_unresolved_accessions_and_preserves_order(self):
+        self.manifest([
+            ("P1", "G1", "protein"), ("P2", "G1", "protein"), ("EMPTY", "G1", "protein"),
+            ("ABSENT", "G1", "protein"), ("NO_GENOME", "", "protein"),
+            ("NO_FASTA", "G2", "protein"), ("DNA", "G1", "contig"),
+        ])
+        self.fasta("G1", ["P1 kinase", "P2 phosphatase", "EMPTY [Species]"])
+        result = self.run_script(
+            "UNKNOWN\nP2\nEMPTY\nDNA\nP1\nNO_GENOME\nP2\nABSENT\nNO_FASTA\n", "--ignore-missing",
+        )
+        self.assertEqual(result, (0, "accession_id\tprotein_name\nP2\tphosphatase\nP1\tkinase\n"
+                                 "P2\tphosphatase\n", ""))
+        result = self.run_script("UNKNOWN\nEMPTY\nABSENT\nNO_GENOME\nNO_FASTA\nDNA\n", "--ignore-missing")
+        self.assertEqual(result, (0, "accession_id\tprotein_name\n", ""))
+
+    def test_ignore_missing_uses_names_available_in_another_genome(self):
+        self.manifest([
+            ("P1", "", "protein"), ("P1", "G1", "protein"), ("P1", "G2", "protein"),
+            ("P1", "G3", "protein"), ("P1", "G4", "protein"),
+        ])
+        self.fasta("G2", ["P1 [Species]"])
+        self.fasta("G3", ["OTHER kinase"])
+        self.fasta("G4", ["P1 kinase"])
+        self.assertEqual(self.run_script("P1\n", "--ignore-missing"),
+                         (0, "accession_id\tprotein_name\nP1\tkinase\n", ""))
 
     def test_missing_accession_file(self):
         with redirect_stdout(io.StringIO()) as output, redirect_stderr(io.StringIO()) as errors:
@@ -132,9 +160,20 @@ class TestProteinNames(unittest.TestCase):
         self.manifest([("P1", "G1", "protein"), ("P1", "G2", "protein")])
         self.fasta("G1", ["P1 kinase"])
         self.fasta("G2", ["P1 phosphatase"])
-        status, output, errors = self.run_script("P1")
+        for options in ((), ("--ignore-missing",)):
+            with self.subTest(options=options):
+                status, output, errors = self.run_script("P1", *options)
+                self.assertEqual((status, output), (1, ""))
+                self.assertIn("across genomes", errors)
+        self.assertEqual(self.run_script("P1", "--ignore-missing", "--allow-multiple"),
+                         (0, "accession_id\tprotein_name\nP1\tphosphatase\n", ""))
+
+    def test_ignore_missing_still_rejects_conflicts_within_a_genome(self):
+        self.manifest([("P1", "G1", "protein")])
+        self.fasta("G1", ["P1 kinase", "P1 phosphatase"])
+        status, output, errors = self.run_script("P1", "--ignore-missing", "--allow-multiple")
         self.assertEqual((status, output), (1, ""))
-        self.assertIn("across genomes", errors)
+        self.assertIn("Conflicting protein names", errors)
 
     def test_missing_genome_and_quoted_accession(self):
         self.manifest([("P'1", "G1", "protein"), ("P2", "", "protein")])

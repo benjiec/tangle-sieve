@@ -1,10 +1,12 @@
 import csv
 import os
+from pathlib import Path
 import tempfile
 import unittest
 
 from tangle.sequence import read_fasta_as_dict, write_fasta_from_dict
 
+from sieve.artifacts import SEQUENCE_HEADERS
 from sieve.protein import CuratedProtein
 from tests.fixtures import DefaultsFixture
 from tests.scripts.helpers import load_script
@@ -70,6 +72,13 @@ class TestRuleResultsToFastaScript(unittest.TestCase):
             "seq3": "MSEQTHREE",
         }, os.path.join(artifacts, "sequences.faa"))
         return rule_name
+
+    def write_sequence_mappings(self, artifacts, mappings):
+        with open(os.path.join(artifacts, "sequences.tsv"), "w", encoding="utf-8", newline="") as f:
+            writer = csv.DictWriter(f, fieldnames=SEQUENCE_HEADERS, delimiter="\t")
+            writer.writeheader()
+            writer.writerows({"sequence accession": candidate, "protein accession": protein}
+                             for candidate, protein in mappings)
 
     def write_taxonomy(self):
         self.fx.write_taxonomy_rows([
@@ -161,4 +170,61 @@ class TestRuleResultsToFastaScript(unittest.TestCase):
             self.assertEqual(read_fasta_as_dict(output), {
                 "seq1": "MSEQONE",
             })
+
+    def test_original_protein_uses_mapping_and_emits_unique_originals_in_rule_order(self):
+        script = load_script(os.path.join(self.repo, "scripts", "rule-results-to-fasta.py"))
+        with tempfile.TemporaryDirectory() as artifacts:
+            self.write_artifacts(artifacts)
+            os.unlink(os.path.join(artifacts, "sequences.faa"))
+            with open(os.path.join(artifacts, "rule-results.tsv"), "a", encoding="utf-8", newline="") as f:
+                writer = csv.writer(f, delimiter="\t")
+                writer.writerow(("p4", "seq4", "g1", "c1", "true", "true", "yes"))
+                writer.writerow(("p5", "", "g1", "c1", "true", "true", "yes"))
+            self.write_sequence_mappings(artifacts, [
+                ("seq4", "original2"), ("seq3", "original1"), ("seq1", "original1"), ("", "unused"),
+            ])
+            write_fasta_from_dict({
+                "original2": "MFULLTWO", "original1": "MFULLONE", "unused": "MUNUSED",
+            }, os.path.join(artifacts, "input.faa"))
+            output = Path(artifacts) / "originals.faa"
+
+            script.main(["--artifacts-dir", artifacts, "--original-protein", "--output", str(output)])
+
+            self.assertEqual(output.read_text(), ">original1\nMFULLONE\n>original2\nMFULLTWO\n")
+
+    def test_original_protein_applies_rule_and_taxonomy_filters(self):
+        script = load_script(os.path.join(self.repo, "scripts", "rule-results-to-fasta.py"))
+        self.write_taxonomy()
+        with tempfile.TemporaryDirectory() as artifacts:
+            rule_name = self.write_artifacts(artifacts)
+            self.write_sequence_mappings(artifacts, [("seq3", "original3")])
+            write_fasta_from_dict({"original3": "MFULLTHREE"}, os.path.join(artifacts, "input.faa"))
+            output = os.path.join(artifacts, "originals.faa")
+
+            for options in (("--rule", f"{rule_name}=false"), ("--taxon", "insecta")):
+                with self.subTest(options=options):
+                    script.main([
+                        "--artifacts-dir", artifacts, "--output", output, "--original-protein", *options,
+                    ])
+                    self.assertEqual(read_fasta_as_dict(output), {"original3": "MFULLTHREE"})
+
+    def test_original_protein_lookup_errors_preserve_output(self):
+        script = load_script(os.path.join(self.repo, "scripts", "rule-results-to-fasta.py"))
+        with tempfile.TemporaryDirectory() as artifacts:
+            self.write_artifacts(artifacts)
+            write_fasta_from_dict({"p1": "MFULLONE"}, os.path.join(artifacts, "input.faa"))
+            output = Path(artifacts) / "originals.faa"
+            for mappings, error in (
+                ([], "Cannot find sequence accession in sequences.tsv: seq1"),
+                ([("seq1", "")], "Missing protein accession in sequences.tsv for sequence accession: seq1"),
+                ([("seq1", "p1"), ("seq1", "p2")],
+                 "Conflicting protein accessions in sequences.tsv for sequence accession: seq1"),
+                ([("seq1", "p1"), ("seq3", "p3")], "Cannot find protein accession in input.faa: p3"),
+            ):
+                with self.subTest(mappings=mappings):
+                    self.write_sequence_mappings(artifacts, mappings)
+                    output.write_text("existing output")
+                    with self.assertRaisesRegex(ValueError, error):
+                        script.main(["--artifacts-dir", artifacts, "--output", str(output), "--original-protein"])
+                    self.assertEqual(output.read_text(), "existing output")
 
