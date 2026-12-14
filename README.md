@@ -137,7 +137,7 @@ python3 sieve/scripts/domtbl-tsv.py
 Use this to create FASTA with unique entries
 
 ```
-python3 sieve/scripts/fasta-unique-sequences.py
+tangle-py tangle/scripts/fasta-unique-sequences.py input.faa unique.faa
 ```
 
 The AlphaFold patch-analysis command is `scripts/alphafold-pdockq2-patches.py`.
