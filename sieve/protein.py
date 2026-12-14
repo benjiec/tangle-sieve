@@ -218,6 +218,19 @@ class GenomicLocus:
     def sequence(self):
         return self._sequence
 
+    def cds_sequence(self):
+        """Return the coding intervals joined in 5′ to 3′ order."""
+        if not self.cds_intervals_1b:
+            raise ValueError("Locus has no coding intervals")
+        segments = []
+        previous_end = 0
+        for start, end in self.cds_intervals_1b:
+            if not previous_end < start <= end <= len(self._sequence):
+                raise ValueError(f"Invalid or overlapping CDS interval: {start}-{end}")
+            segments.append(self._sequence[start - 1:end])
+            previous_end = end
+        return "".join(segments)
+
     def start_codon_position_1b(self):
         if self.start_codon_interval_1b is None:
             return None
@@ -277,6 +290,12 @@ class CuratedProtein(object):
         self._leader_sequence_candidates_cache = None
         self._leader_sequence_candidates_at_anchor_cache = {}
         self._start_trim_len_cache = None
+
+    @classmethod
+    def from_manifest_row(cls, row):
+        protein = cls(row["sequence_accession"], row["sequence_database"])
+        protein._manifest_entry = row
+        return protein
 
     @property
     def manifest_entry(self):
