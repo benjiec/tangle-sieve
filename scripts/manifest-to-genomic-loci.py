@@ -11,12 +11,15 @@ from tempfile import TemporaryDirectory
 from duckdb import Error as DuckDBError
 
 from tangle import open_file_to_read, open_file_to_write
+from tangle.defaults import Defaults
 
+from sieve.ncbi_annotation import ProteinAnnotation, open_rna_index, read_protein_annotations
 from sieve.protein import CuratedProtein, SEQUENCE_SOURCE_HMM_DETECTED, SEQUENCE_SOURCE_NCBI
 
 
 LOCUS_HEADER = ("sequence accession", "genome accession", "contig accession", "contig start", "contig end")
 MANIFEST_COLUMNS = ("sequence_accession", "sequence_database", "sequence_type", "sequence_source")
+UNRESOLVED = ProteinAnnotation(frozenset(), frozenset())
 
 
 def read_manifest(path):
@@ -46,13 +49,39 @@ def read_manifest(path):
     return entries
 
 
-def resolve_locus(row, include_cds):
-    locus = CuratedProtein.from_manifest_row(row).genomic_locus()
-    sequence = locus.sequence()
-    if not sequence or len(sequence) != abs(locus.end_1b - locus.start_1b) + 1:
-        raise ValueError("locus coordinates extend outside the contig")
-    coordinates = (locus.contig_accession, locus.start_1b, locus.end_1b)
-    return coordinates, locus.cds_sequence() if include_cds else None
+def resolve_locus(row, annotation):
+    if row["sequence_source"] == SEQUENCE_SOURCE_HMM_DETECTED:
+        return CuratedProtein.from_manifest_row(row).hmm_detected_locus_coordinates()
+    if not annotation.loci:
+        raise ValueError("no locus found in feature table")
+    if len(annotation.loci) != 1:
+        raise ValueError("ambiguous locus in feature table")
+    return next(iter(annotation.loci))
+
+
+def write_transcript(fasta, rna, annotation, identifier, context, seen):
+    if not annotation.transcripts:
+        print(f"{context}: no annotated RNA accession", file=sys.stderr)
+        return
+    if rna is None:
+        print(f"{context}: no RNA FASTA available", file=sys.stderr)
+        return
+    matches = {transcript for transcript in annotation.transcripts if transcript in rna}
+    if not matches:
+        print(f"{context}: no matching record in RNA FASTA", file=sys.stderr)
+        return
+    if len(matches) != 1:
+        print(f"{context}: ambiguous RNA matches: {', '.join(sorted(matches))}", file=sys.stderr)
+        return
+    transcript = matches.pop()
+    sequence = rna[transcript].seq
+    if not sequence:
+        print(f"{context}: empty RNA sequence for {transcript}", file=sys.stderr)
+        return
+    if identifier in seen:
+        raise ValueError(f"{context}: duplicate RNA FASTA identifier: {identifier}")
+    seen.add(identifier)
+    fasta.write(f">{identifier} transcript={transcript}\n{sequence}\n")
 
 
 def write_loci(entries, writer, fasta):
@@ -65,26 +94,43 @@ def write_loci(entries, writer, fasta):
         count = len(accessions)
         noun = "protein" if count == 1 else "proteins"
         print(f"[genome {index}/{len(by_genome)}] {genome} ({count} {noun})", file=sys.stderr, flush=True)
+        ncbi = {
+            accession for accession in accessions
+            if entries[accession, genome][0]["sequence_source"] == SEQUENCE_SOURCE_NCBI
+        }
+        annotations = {}
+        rna_index = nullcontext()
+        if ncbi:
+            genome_dir = Defaults.ncbi_genome_dir(genome)
+            feature_table = genome_dir / "feature_table.txt.gz"
+            if feature_table.is_file():
+                annotations = read_protein_annotations(feature_table, ncbi)
+            else:
+                print(f"{genome}: missing NCBI feature table: {feature_table}", file=sys.stderr)
+            if fasta is not None and any(annotation.transcripts for annotation in annotations.values()):
+                rna_index = open_rna_index(genome_dir)
         try:
-            for accession in accessions:
-                row, location = entries[accession, genome]
-                try:
-                    coordinates, cds = resolve_locus(row, fasta is not None)
-                except (OSError, ValueError, DuckDBError) as error:
-                    raise ValueError(f"{location}: {accession} from {genome}: {error}") from error
-                writer.writerow((accession, genome, *coordinates))
-                if fasta is not None:
-                    identifier = f"{genome}|{accession}"
-                    if identifier in seen_fasta_ids:
-                        raise ValueError(f"{location}: duplicate CDS FASTA identifier: {identifier}")
-                    seen_fasta_ids.add(identifier)
-                    fasta.write(f">{identifier}\n{cds}\n")
+            with rna_index as rna:
+                for accession in accessions:
+                    row, location = entries[accession, genome]
+                    context = f"{location}: {accession} from {genome}"
+                    annotation = annotations.get(accession, UNRESOLVED)
+                    try:
+                        coordinates = resolve_locus(row, annotation)
+                    except ValueError as error:
+                        print(f"{context}: {error}", file=sys.stderr)
+                        coordinates = ("", "", "")
+                    except (OSError, DuckDBError) as error:
+                        raise ValueError(f"{context}: {error}") from error
+                    writer.writerow((accession, genome, *coordinates))
+                    if fasta is not None:
+                        write_transcript(fasta, rna, annotation, f"{genome}|{accession}", context, seen_fasta_ids)
         finally:
             CuratedProtein.clear_cache()
 
 
-def write_outputs(manifest, output, cds_fasta):
-    destinations = (manifest, output) if cds_fasta is None else (manifest, output, cds_fasta)
+def write_outputs(manifest, output, rna_fasta):
+    destinations = (manifest, output) if rna_fasta is None else (manifest, output, rna_fasta)
     for first, second in combinations(destinations, 2):
         if first.resolve() == second.resolve() or (first.exists() and second.exists() and first.samefile(second)):
             raise ValueError(f"input and output paths must be distinct: {first} and {second}")
@@ -98,9 +144,9 @@ def write_outputs(manifest, output, cds_fasta):
         staged_tsv = tsv_dir / output.name
         staged_fasta = None
         fasta_output = nullcontext()
-        if cds_fasta is not None:
-            fasta_dir = Path(stack.enter_context(TemporaryDirectory(dir=cds_fasta.parent)))
-            staged_fasta = fasta_dir / cds_fasta.name
+        if rna_fasta is not None:
+            fasta_dir = Path(stack.enter_context(TemporaryDirectory(dir=rna_fasta.parent)))
+            staged_fasta = fasta_dir / rna_fasta.name
             fasta_output = open_file_to_write(str(staged_fasta), "wt")
         with open_file_to_write(str(staged_tsv), "wt") as tsv, fasta_output as fasta:
             writer = csv.writer(tsv, delimiter="\t", lineterminator="\n")
@@ -108,18 +154,18 @@ def write_outputs(manifest, output, cds_fasta):
             write_loci(entries, writer, fasta)
         staged_tsv.replace(output)
         if staged_fasta is not None:
-            staged_fasta.replace(cds_fasta)
+            staged_fasta.replace(rna_fasta)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Write strand-oriented genomic loci for a protein manifest.")
     parser.add_argument("manifest", type=Path, help="sequence manifest TSV")
     parser.add_argument("output", type=Path, help="genomic locus TSV with 1-based inclusive coordinates")
-    parser.add_argument("--cds-fasta", type=Path, help="write coding DNA FASTA with genome|sequence accession IDs")
+    parser.add_argument("--rna-fasta", type=Path, help="write annotated RNA FASTA with genome|protein accession IDs")
     args = parser.parse_args(argv)
     try:
-        write_outputs(args.manifest, args.output, args.cds_fasta)
-    except (OSError, ValueError) as error:
+        write_outputs(args.manifest, args.output, args.rna_fasta)
+    except (OSError, ValueError, EOFError) as error:
         parser.exit(1, f"{parser.prog}: {error}\n")
 
 

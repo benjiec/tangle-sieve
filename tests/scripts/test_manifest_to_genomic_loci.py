@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr
 import csv
+import gzip
 from io import StringIO
 import os
 from pathlib import Path
@@ -9,7 +10,6 @@ import unittest
 from unittest.mock import patch
 
 from tangle.manifest import ManifestTable
-from tangle.sequence import read_fasta_as_dict
 
 from tests.fixtures import DefaultsFixture
 from tests.scripts.helpers import load_script
@@ -17,6 +17,7 @@ from tests.scripts.helpers import load_script
 
 SCRIPT = Path(__file__).resolve().parents[2] / "scripts" / "manifest-to-genomic-loci.py"
 HEADER = ["sequence accession", "genome accession", "contig accession", "contig start", "contig end"]
+FEATURE_HEADER = ["# feature", "genomic_accession", "start", "end", "strand", "product_accession", "related_accession"]
 
 
 class TestManifestToGenomicLoci(unittest.TestCase):
@@ -25,7 +26,7 @@ class TestManifestToGenomicLoci(unittest.TestCase):
         self.addCleanup(self.fixture.cleanup)
         self.manifest = self.fixture.root / "subset.tsv"
         self.output = self.fixture.root / "loci.tsv"
-        self.cds = self.fixture.root / "cds.fna"
+        self.rna = self.fixture.root / "transcripts.fna"
 
     def write_manifest(self, rows):
         ManifestTable.write_tsv(str(self.manifest), [
@@ -44,23 +45,21 @@ class TestManifestToGenomicLoci(unittest.TestCase):
         with self.output.open(newline="") as stream:
             return list(csv.reader(stream, delimiter="\t"))
 
-    def write_genomes(self):
-        self.fixture.write_genomic_fasta("g1", {"ctg1": "AAATGCCGAATT"})
-        self.fixture.write_genomic_fasta("g2", {"ctg2": "AGTCGGCATAA"})
-        for genome, contig, strand, bounds, parts in (
-            ("g1", "ctg1", "+", (2, 11), ((3, 5), (8, 10))),
-            ("g2", "ctg2", "-", (1, 10), ((2, 4), (7, 9))),
-        ):
-            self.fixture.write_gff(genome, "\n".join([
-                f"{contig}\tsrc\tgene\t{bounds[0]}\t{bounds[1]}\t.\t{strand}\t.\tID=gene",
-                f"{contig}\tsrc\tmRNA\t{bounds[0]}\t{bounds[1]}\t.\t{strand}\t.\tID=tx;Parent=gene",
-                *[f"{contig}\tsrc\tCDS\t{start}\t{end}\t.\t{strand}\t0\tParent=tx;protein_id=p"
-                  for start, end in parts],
-                "",
-            ]))
+    def write_features(self, genome, rows, *, header=FEATURE_HEADER):
+        with gzip.open(self.fixture.genome_dir(genome) / "feature_table.txt.gz", "wt", newline="") as stream:
+            writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+            writer.writerow(header)
+            writer.writerows(rows)
 
-    def write_hmm_protein(self, accession, genome, contig, intervals):
-        self.fixture.write_detected_proteins(genome, {accession: "ME"})
+    def write_rna(self, genome, content, *, compressed=False):
+        directory = self.fixture.genome_dir(genome)
+        if compressed:
+            with gzip.open(directory / "rna.fna.gz", "wt") as stream:
+                stream.write(content)
+        else:
+            (directory / "rna.fna").write_text(content)
+
+    def write_hmm_fragments(self, accession, genome, contig, intervals):
         self.fixture.write_detected_rows(genome, [
             dict(detection_type="model", detection_method="hmm", batch="b1",
                  query_accession=contig, query_database=genome, query_type="contig",
@@ -70,74 +69,112 @@ class TestManifestToGenomicLoci(unittest.TestCase):
             for index, (start, end) in enumerate(intervals, 1)
         ])
 
-    def test_both_sources_strands_and_shared_accessions_use_supplied_manifest(self):
-        self.write_genomes()
-        self.write_hmm_protein("hmm1", "g1", "ctg1", [(3, 5), (8, 10)])
-        self.write_hmm_protein("hmm2", "g2", "ctg2", [(9, 7), (4, 2)])
+    def test_both_sources_and_strands_export_without_gff_or_genomic_fasta(self):
+        self.write_features("g1", [
+            ("mRNA", "ctg1", 2, 11, "+", "tx1.1", "p"),
+            ("CDS", "ctg1", 3, 10, "+", "p", ""),
+        ])
+        self.write_features("g2", [
+            ("mRNA", "ctg2", 1, 10, "-", "tx2.1", ""),
+            ("CDS", "ctg2", 2, 9, "-", "p", "tx2.1"),
+        ])
+        self.write_rna("g1", ">other\nGT\n>tx1.1 transcript description\nAAATG\nGAATT\n")
+        self.write_rna("g2", ">tx2.1\nGGATGGACCC\n", compressed=True)
+        self.write_hmm_fragments("hmm1", "g1", "ctg1", [(3, 5), (8, 10)])
+        self.write_hmm_fragments("hmm2", "g2", "ctg2", [(9, 7), (4, 2)])
         self.write_manifest([
             ("p", "g1", "protein", "ncbi"), ("p", "g2", "protein", "ncbi"),
             ("hmm1", "g1", "protein", "hmm-detected"), ("hmm2", "g2", "protein", "hmm-detected"),
             ("p", "g1", "protein", "ncbi"),
         ])
 
-        result = self.run_script("--cds-fasta", self.cds)
+        result = self.run_script("--rna-fasta", self.rna)
 
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(result.stdout, "")
-        self.assertEqual(result.stderr.splitlines(), [
+        self.assertEqual([line for line in result.stderr.splitlines() if line.startswith("[genome ")], [
             "[genome 1/2] g1 (2 proteins)", "[genome 2/2] g2 (2 proteins)",
         ])
         self.assertEqual(self.read_loci(), [
             HEADER, ["p", "g1", "ctg1", "2", "11"], ["hmm1", "g1", "ctg1", "3", "10"],
             ["p", "g2", "ctg2", "10", "1"], ["hmm2", "g2", "ctg2", "9", "2"],
         ])
-        self.assertEqual(list(read_fasta_as_dict(str(self.cds)).items()), [
-            ("g1|p", "ATGGAA"), ("g1|hmm1", "ATGGAA"), ("g2|p", "ATGGAC"), ("g2|hmm2", "ATGGAC"),
-        ])
+        self.assertEqual(self.rna.read_text(), ">g1|p transcript=tx1.1\nAAATGGAATT\n>g2|p transcript=tx2.1\nGGATGGACCC\n")
 
-    def test_streams_each_resolved_record_before_resolving_the_next(self):
+    def test_writes_each_record_before_resolving_the_next(self):
         script = load_script(SCRIPT)
         self.write_manifest([("p1", "g1", "protein", "ncbi"), ("p2", "g1", "protein", "ncbi")])
+        self.write_features("g1", [
+            ("mRNA", "ctg1", 1, 3, "+", "tx1", "p1"), ("mRNA", "ctg1", 1, 3, "+", "tx2", "p2"),
+        ])
+        self.write_rna("g1", ">tx1\nATG\n>tx2\nACT\n")
         tsv, fasta, log = StringIO(), StringIO(), StringIO()
+        original_resolve = script.resolve_locus
 
-        def resolve(row, include_cds):
-            self.assertTrue(include_cds)
+        def resolve(row, annotation):
             self.assertEqual(log.getvalue(), "[genome 1/1] g1 (2 proteins)\n")
             if row["sequence_accession"] == "p2":
                 self.assertEqual(tsv.getvalue(), "p1\tg1\tctg1\t1\t3\n")
-                self.assertEqual(fasta.getvalue(), ">g1|p1\nATG\n")
-            return ("ctg1", 1, 3), "ATG"
+                self.assertEqual(fasta.getvalue(), ">g1|p1 transcript=tx1\nATG\n")
+            return original_resolve(row, annotation)
 
         writer = csv.writer(tsv, delimiter="\t", lineterminator="\n")
         with patch.object(script, "resolve_locus", side_effect=resolve), redirect_stderr(log):
             script.write_loci(script.read_manifest(self.manifest), writer, fasta)
 
         self.assertEqual(tsv.getvalue(), "p1\tg1\tctg1\t1\t3\np2\tg1\tctg1\t1\t3\n")
-        self.assertEqual(fasta.getvalue(), ">g1|p1\nATG\n>g1|p2\nATG\n")
+        self.assertEqual(fasta.getvalue(), ">g1|p1 transcript=tx1\nATG\n>g1|p2 transcript=tx2\nACT\n")
 
     def test_uses_cds_bounds_when_transcript_is_absent(self):
-        self.fixture.write_genomic_fasta("g1", {"ctg1": "AAATGCCGAATT"})
-        self.fixture.write_gff("g1", "ctg1\tsrc\tCDS\t3\t10\t.\t+\t0\tprotein_id=p\n")
+        self.write_features("g1", [("CDS", "ctg1", 3, 10, "+", "p", "")])
         self.write_manifest([("p", "g1", "protein", "ncbi")])
         result = self.run_script()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.read_loci(), [HEADER, ["p", "g1", "ctg1", "3", "10"]])
-        self.assertFalse(self.cds.exists())
+        self.assertFalse(self.rna.exists())
 
-    def test_unresolved_accession_leaves_both_outputs_intact(self):
-        self.write_genomes()
-        self.write_manifest([("p", "g1", "protein", "ncbi"), ("missing", "g2", "protein", "ncbi")])
-        self.output.write_text("old loci")
-        self.cds.write_text("old cds")
-        before = set(self.fixture.root.iterdir())
-        result = self.run_script("--cds-fasta", self.cds)
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual(result.stderr.splitlines()[:2], [
-            "[genome 1/2] g1 (1 protein)", "[genome 2/2] g2 (1 protein)",
+    def test_missing_and_ambiguous_annotations_keep_tsv_rows(self):
+        self.write_manifest([
+            ("absent", "g1", "protein", "ncbi"), ("multiple", "g1", "protein", "ncbi"),
+            ("wrong_version", "g1", "protein", "ncbi"), ("no_file", "g2", "protein", "ncbi"),
+            ("no_table", "g3", "protein", "ncbi"), ("no_hits", "g3", "protein", "hmm-detected"),
         ])
-        self.assertIn(f"{self.manifest}:3: missing from g2: Cannot find CDS rows", result.stderr)
+        self.write_features("g1", [
+            ("mRNA", "ctg1", 2, 9, "+", "tx1", "multiple"),
+            ("mRNA", "ctg1", 3, 9, "+", "tx2", "multiple"),
+            ("mRNA", "ctg1", 6, 11, "+", "tx3.1", "wrong_version"),
+        ])
+        self.write_rna("g1", ">tx1\nAAC\n>tx2\nAC\n>tx3.2\nATC\n")
+        self.write_features("g2", [("mRNA", "ctg2", 3, 8, "-", "tx4", "no_file")])
+        result = self.run_script("--rna-fasta", self.rna)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(self.read_loci(), [
+            HEADER, ["absent", "g1", "", "", ""], ["multiple", "g1", "", "", ""],
+            ["wrong_version", "g1", "ctg1", "6", "11"], ["no_file", "g2", "ctg2", "8", "3"],
+            ["no_table", "g3", "", "", ""], ["no_hits", "g3", "", "", ""],
+        ])
+        self.assertEqual(self.rna.read_text(), "")
+        for message in (
+            "absent from g1: no locus found", "multiple from g1: ambiguous locus",
+            "multiple from g1: ambiguous RNA matches: tx1, tx2", "wrong_version from g1: no matching record",
+            "no_file from g2: no RNA FASTA available", "no_table from g3: no locus found",
+            "no_hits from g3: Cannot find detected fragments",
+        ):
+            self.assertIn(message, result.stderr)
+
+    def test_malformed_feature_table_preserves_existing_outputs_and_cleans_up(self):
+        self.write_manifest([("p", "g1", "protein", "ncbi"), ("p", "g2", "protein", "ncbi")])
+        self.write_features("g1", [("mRNA", "ctg1", 1, 3, "+", "tx1", "p")])
+        self.write_rna("g1", ">tx1\nATG\n")
+        self.write_features("g2", [], header=["# feature"])
+        self.output.write_text("old loci")
+        self.rna.write_text("old rna")
+        before = set(self.fixture.root.iterdir())
+        result = self.run_script("--rna-fasta", self.rna)
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("missing NCBI feature table columns", result.stderr)
         self.assertEqual(self.output.read_text(), "old loci")
-        self.assertEqual(self.cds.read_text(), "old cds")
+        self.assertEqual(self.rna.read_text(), "old rna")
         self.assertEqual(set(self.fixture.root.iterdir()), before)
 
     def test_invalid_manifest_rows_leave_output_unwritten(self):
@@ -159,7 +196,7 @@ class TestManifestToGenomicLoci(unittest.TestCase):
         manifest = self.manifest.read_bytes()
         alias = self.output.with_suffix(".link")
         os.link(self.manifest, alias)
-        for output, options in ((alias, ()), (self.output, ("--cds-fasta", self.output))):
+        for output, options in ((alias, ()), (self.output, ("--rna-fasta", self.output))):
             with self.subTest(output=output, options=options):
                 result = self.run_script(*options, output=output)
                 self.assertEqual(result.returncode, 1)
@@ -169,18 +206,14 @@ class TestManifestToGenomicLoci(unittest.TestCase):
 
     def test_empty_manifest_writes_header_and_empty_fasta(self):
         self.write_manifest([])
-        result = self.run_script("--cds-fasta", self.cds)
+        result = self.run_script("--rna-fasta", self.rna)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(self.read_loci(), [HEADER])
-        self.assertEqual(self.cds.read_bytes(), b"")
+        self.assertEqual(self.rna.read_bytes(), b"")
 
-    def test_overlapping_coding_intervals_fail_fasta_export(self):
-        self.fixture.write_genomic_fasta("g1", {"ctg1": "AAATGCCGAATT"})
-        self.fixture.write_gff("g1", "ctg1\tsrc\tCDS\t3\t8\t.\t+\t0\tprotein_id=p\n"
-                                     "ctg1\tsrc\tCDS\t8\t10\t.\t+\t0\tprotein_id=p\n")
-        self.write_manifest([("p", "g1", "protein", "ncbi")])
-        result = self.run_script("--cds-fasta", self.cds)
-        self.assertEqual(result.returncode, 1)
-        self.assertIn("overlapping CDS interval", result.stderr)
+    def test_cds_fasta_option_is_removed(self):
+        self.write_manifest([])
+        result = self.run_script("--cds-fasta", self.rna)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("unrecognized arguments: --cds-fasta", result.stderr)
         self.assertFalse(self.output.exists())
-        self.assertFalse(self.cds.exists())

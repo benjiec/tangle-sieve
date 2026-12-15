@@ -360,17 +360,25 @@ class CuratedProtein(object):
 
         return sorted(rows, key=sort_key)
 
-    def _hmm_detected_locus(self, leader_prefix_len=0, start_trim_len=0):
-        rows = self._detected_rows_in_protein_order()
+    def _hmm_detected_bounds(self, rows):
         contig_accessions = {row["query_accession"] for row in rows}
         if len(contig_accessions) != 1:
             raise ValueError(f"Detected fragments for {self.protein_accession} span multiple contigs")
+        return rows[0]["query_accession"], rows[0]["query_start"], rows[-1]["query_end"]
 
-        contig_accession = rows[0]["query_accession"]
-        first = rows[0]
-        last = rows[-1]
-        start = first["query_start"]
-        end = last["query_end"]
+    def hmm_detected_locus_coordinates(self):
+        """Return contig and strand-ordered endpoints from the detected fragments."""
+        rows = self._detected_rows_in_protein_order()
+        contig, start, end = self._hmm_detected_bounds(rows)
+        strands = {row["query_start"] > row["query_end"] for row in rows
+                   if row["query_start"] != row["query_end"]}
+        if not contig or min(start, end) < 1 or len(strands) > 1:
+            raise ValueError(f"Invalid contig, coordinates or strand for {self.protein_accession}")
+        return contig, start, end
+
+    def _hmm_detected_locus(self, leader_prefix_len=0, start_trim_len=0):
+        rows = self._detected_rows_in_protein_order()
+        contig_accession, start, end = self._hmm_detected_bounds(rows)
         if leader_prefix_len:
             if start <= end:
                 start -= leader_prefix_len * 3
