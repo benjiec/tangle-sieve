@@ -5,6 +5,7 @@ from Bio.Data.PDBData import protein_letters_3to1
 
 TRAF6_BINDING_STRICT = 'traf6_binding_strict'
 STANDARD_AMINO_ACIDS = frozenset(protein_letters_3to1.values())
+NON_PROLINE = ''.join(sorted(STANDARD_AMINO_ACIDS - {'P'}))
 
 
 @dataclass(frozen=True)
@@ -25,7 +26,9 @@ class MotifMatch:
 # An empty selector is a wildcard for an observed standard amino acid.
 RULES = {
     'traf6': (
-        MotifRule(TRAF6_BINDING_STRICT, True, (('P', '', 'E', '', '', 'FYWDE'),)),
+        MotifRule(TRAF6_BINDING_STRICT, True, (
+            ('P', NON_PROLINE, 'E', NON_PROLINE, NON_PROLINE, 'FYWDE'),
+        )),
         MotifRule('traf6_binding_permissive', False, (('P', '', 'QE', '', '', 'FYWHDEILVKR'),)),
     ),
     'traf2/3': (

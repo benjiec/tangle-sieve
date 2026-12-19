@@ -109,6 +109,16 @@ class TrafTests(TestCase):
                 self.assertEqual((match.start, match.end), (1, len(sequence)))
                 self.assertEqual(match.sequence, sequence)
 
+    def test_traf6_proline_exclusion_preserves_permissive_rule(self):
+        for sequence in ('PPEINF', 'PQEPNF', 'PQEIPF', 'PQEINH'):
+            with self.subTest(sequence=sequence):
+                matches, _ = match_motifs(dict(enumerate(sequence, 1)), 1)
+                self.assertEqual(matches['traf6'].rule.name, 'traf6_binding_permissive')
+        for sequence in ('PQPINF', 'PQEINP'):
+            with self.subTest(sequence=sequence):
+                matches, _ = match_motifs(dict(enumerate(sequence, 1)), 1)
+                self.assertNotIn('traf6', matches)
+
     def test_pose_and_local_motif_jointly_determine_interface(self):
         template = load_model('1LB5')['B'][603]
         names = {aa: name for name, aa in protein_letters_3to1.items()}

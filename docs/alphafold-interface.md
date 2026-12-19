@@ -372,7 +372,7 @@ motif supported by contacts can still appear on the SLiM row.
 
 | SLiM rule | Pattern | Interface label with a matching MATH pose |
 | --- | --- | --- |
-| `traf6_binding_strict` | `P.E..[FYWDE]` | `Canonical` |
+| `traf6_binding_strict` | `P[^P]E[^P][^P][FYWDE]` | `Canonical` |
 | `traf6_binding_permissive` | `P.[QE]..[FYWHDEILVKR]` | `Variant` |
 | `traf2_binding_strict` | `P.[QE].[ST]` | `Canonical` |
 | `traf2_binding_major_consensus` | `[PSAT].[QE]E` | `Canonical` |

@@ -21,7 +21,7 @@ CASPASE_PFAMS = ("PF00656",)
 PFAM_ACCESSION = re.compile(r"(PF[0-9]{5})(?:\.[0-9]+)?")
 
 MOTIFS = (
-    Motif(r"P.E..[FYWDE]", TRAF6_BINDING_STRICT, pfam="outside"),
+    Motif(r"P[^P]E[^P][^P][FYWDE]", TRAF6_BINDING_STRICT, pfam="outside"),
     Motif(r"P.[QE].[ST]", "traf2_binding_strict", pfam="outside"),
     Motif(r"P.[QEN].[STEDAG]", "traf2_binding_variant", pfam="outside"),
     Motif(r"[VIL][AILV][ILV]K", "kinase_beta3_lysine", pfam=KINASE_PFAMS),

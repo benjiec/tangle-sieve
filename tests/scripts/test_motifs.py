@@ -83,6 +83,14 @@ class MotifScannerTest(unittest.TestCase):
             ("traf2_binding_variant", "PAQAT", "3", "8"),
         ])
 
+    def test_traf6_strict_excludes_internal_proline_and_terminal_histidine(self):
+        sequences = ['PPEINF', 'PQPINF', 'PQEPNF', 'PQEIPF', 'PQEINP', 'PQEINH']
+        rows = self.scan(''.join(f'>{seq}\n{seq}\n' for seq in sequences)
+                         + '>overlap\nPQEPQEINF\n')
+        self.assertEqual([(row['query_accession'], row['query_start'], row['target_model'])
+                          for row in rows if row['target_accession'] == 'traf6_binding_strict'],
+                         [('overlap', '3', 'PQEINF')])
+
     def test_permissive_only_traf_sequences_are_excluded(self):
         fasta = ">traf6_permissive_only\nPAQANH\n>traf2_permissive_only\nPAAQAAE\n"
         self.assertEqual(self.scan(fasta), [])
