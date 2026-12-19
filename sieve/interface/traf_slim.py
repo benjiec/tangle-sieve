@@ -61,6 +61,21 @@ def residue_span(residues):
     return f'{residues[0].id[1]}-{residues[-1].id[1]}' if residues else None
 
 
+def single_extended_ladder(groups, pairs):
+    """Check that longer β7 evidence follows one overlapping antiparallel register."""
+    if len({a + b for a, b in pairs}) != 1:
+        return False
+    remaining = set(groups)
+    connected = set(remaining.pop())
+    while remaining:
+        overlapping = {group for group in remaining if connected & group}
+        if not overlapping:
+            return False
+        connected.update(*overlapping)
+        remaining.difference_update(overlapping)
+    return True
+
+
 def assess_pose(groove, motif, interactions):
     if groove is None or not (groove.loop and groove.pocket):
         return 'unresolved', None, 'groove landmarks unresolved'
@@ -70,7 +85,7 @@ def assess_pose(groove, motif, interactions):
     beta7 = {r.id[1]: r for r in groove.beta7}
     peptide = {r.id[1]: r for r in motif}
     ladder = [(a, b) for a, b, _, _ in backbone if a in beta7 and b in peptide]
-    extended_pairing = set()
+    beta7_groups = set()
     for group in combinations(ladder, 3):
         ordered = sorted(set(group))
         first, last = ordered[0], ordered[-1]
@@ -83,8 +98,9 @@ def assess_pose(groove, motif, interactions):
         motif_direction = peptide[first[1]]['CA'].coord - peptide[last[1]]['CA'].coord
         strand_axis = groove.beta7[-1]['CA'].coord - groove.beta7[0]['CA'].coord
         if np.dot(beta_direction, motif_direction) < 0 and np.dot(strand_axis, motif_direction) < 0:
-            extended_pairing.update(group)
+            beta7_groups.add(frozenset(ordered))
 
+    extended_pairing = set().union(*beta7_groups)
     loop = {r.id[1] for r in groove.loop}
     polar_anchors = {b for a, b in polar if a in loop}
     # Side-chain contacts can remain plausible when the hydrogen orientation
@@ -108,7 +124,7 @@ def assess_pose(groove, motif, interactions):
         return 'unresolved', None, 'competing signatures ' + '; '.join(evidence)
     if extended_pairing:
         numbers = sorted({b for _, b in extended_pairing})
-        if numbers[-1] - numbers[0] > 5:
+        if numbers[-1] - numbers[0] > 5 and not single_extended_ladder(beta7_groups, extended_pairing):
             return 'unresolved', None, 'competing beta7 registers ' + evidence[0]
         return 'traf6', (numbers[0], numbers[-1]), evidence[0]
     if len(pocket_registers) == 1:
@@ -212,8 +228,8 @@ def feasibility(row):
     return rule in ('small_but_well_paired', 'hydrogen_bond_supported', 'packing_supported_provisional')
 
 
-def site_motifs(row, peptide):
-    anchor = row.get('traf_motif_anchor')
+def site_motifs(row, peptide, *, at_register=True):
+    anchor = row.get('traf_motif_anchor') if at_register else None
     contacts = {int(n) for n in row.get('interface residues 2', '').split(',') if n}
     if not contacts and anchor is None:
         return {}, set()
@@ -229,12 +245,17 @@ def classify_interface(row, structure, domains, *, chains):
     if site is None:
         site = site_motifs(row, protein_residues(structure[0][motif_chain])) if structure else ({}, set())
     matches, uncertain = site
+    reported_matches = matches
+    if not matches and row.get('traf_motif_anchor') is not None and structure:
+        # A nearby sequence match can be reported independently of the pose.
+        # Classification and chemistry still require a match at the register.
+        reported_matches, _ = site_motifs(row, protein_residues(structure[0][motif_chain]), at_register=False)
     settings = {}
-    if matches:
-        sides[motif_chain]['candidate face'] = '; '.join(match.rule.name for match in matches.values())
+    if reported_matches:
+        sides[motif_chain]['candidate face'] = '; '.join(match.rule.name for match in reported_matches.values())
         settings['traf_motif_matches'] = '; '.join(
             f'{match.rule.name}:{motif_chain}:{match.start}-{match.end}:{match.sequence}'
-            for match in matches.values()
+            for match in reported_matches.values()
         )
     if pose in ('traf6', 'traf2/3'):
         sides[math_chain]['candidate face'] = pose

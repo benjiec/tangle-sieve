@@ -23,7 +23,7 @@ from sieve.interface.traf_motif import match_motifs, motif_faces
 from sieve.interface_description import DescriptionOptions, atom_interactions
 from sieve.patch_description_summary import PatchDescriptions
 from sieve.interface.registry import resolve
-from sieve.interface.traf_topology import find_dssp_groove, find_groove
+from sieve.interface.traf_topology import Groove, find_dssp_groove, find_groove
 from tests.scripts.helpers import load_script
 from tests.sieve.test_alphafold_results import zip_bytes
 
@@ -154,6 +154,24 @@ class TrafTests(TestCase):
         self.assertEqual(matches['traf6'].rule.name, 'traf6_binding_strict')
         matches, _ = motif_faces(sequence, {3, 5, 10, 12}, anchor=None, window=(1, 13))
         self.assertEqual(matches, {})
+
+    def test_motif_next_to_traf6_register_is_reported_without_classifying_as_canonical(self):
+        template = load_model('1LB5')['B'][603]
+        names = {aa: name for name, aa in protein_letters_3to1.items()}
+        sequence = 'AIILPDESTF'
+        peptide = Chain('E')
+        append_copy(peptide, [template] * len(sequence), 7, 0)
+        for residue, aa in zip(peptide, sequence):
+            residue.resname = names[aa]
+        row = {
+            'traf_pose': 'traf6', 'traf_motif_anchor': 5, 'traf_motif_bounds': (8, 12),
+            'traf_site_motifs': ({}, set()), 'interface residues 2': '8,9,10,11,12',
+        }
+        result = traf.classify_interface(row, ({'E': peptide},), {}, chains=('C', 'E'))
+        self.assertEqual(result.interface, 'Atypical')
+        self.assertEqual(result.sides['C']['candidate face'], 'traf6')
+        self.assertEqual(result.settings['traf_motif_matches'],
+                         'traf6_binding_strict:E:11-16:PDESTF; traf2_binding_strict:E:11-15:PDEST')
 
     def test_registry_orients_traf5(self):
         profile, chains = resolve(('P', 'T'), {'P': 'SLiM', 'T': 'TRAF5'})
@@ -457,6 +475,35 @@ class TrafTests(TestCase):
         self.assertEqual(full['interface'], 'Canonical')
         self.assertEqual(explicit['traf_pose_window'], '251-255')
         self.assertEqual(explicit['interface'], 'Atypical')
+
+    def test_extended_beta7_ladder_requires_one_overlapping_register(self):
+        model = load_model('1LB5')
+        receptor = Chain('C')
+        peptide = Chain('E')
+        append_copy(receptor, [model['A'][469]] * 23, 137, 0)
+        append_copy(peptide, [model['B'][603]] * 20, 1, 0)
+        for residue in receptor:
+            residue['CA'].coord[:] = [residue.id[1], 0, 0]
+        for residue in peptide:
+            residue['CA'].coord[:] = [-residue.id[1], 0, 0]
+        groove = Groove(domain=list(receptor), beta6=[receptor[137]], beta7=list(receptor)[1:],
+                        loop=[receptor[137]], pocket=[receptor[137]])
+        ladder = [(143, 12), (145, 10), (147, 8), (149, 6)]
+        for label, pairs, register in (
+            ('traf6', ladder, (6, 12)),
+            ('unresolved', [*ladder[1:], (143, 13)], None),
+            ('unresolved', [(139, 16), (141, 14), (143, 12), (149, 6), (151, 4), (153, 2)], None),
+        ):
+            with (self.subTest(pairs=pairs),
+                  patch.object(traf, 'polar_loop_contacts', return_value=set()),
+                  patch.object(traf, 'contact_pairs_nonpolar', return_value=set())):
+                bonds = frozenset((a, b, donor, acceptor) for a, b in pairs
+                                  for donor, acceptor in (('N', 'O'), ('O', 'N')))
+                evidence = traf.ContactEvidence(bonds, frozenset(), frozenset())
+                pose, observed, detail = traf.assess_pose(groove, list(peptide), evidence)
+                self.assertEqual((pose, observed), (label, register))
+                if label == 'unresolved':
+                    self.assertTrue(detail.startswith('competing beta7 registers '))
 
     def test_pose_cannot_combine_anchors_across_contact_runs(self):
         model = load_model('1CZZ')
