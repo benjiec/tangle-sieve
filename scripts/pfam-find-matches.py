@@ -2,6 +2,9 @@
 
 import argparse
 from collections import Counter, defaultdict
+from itertools import groupby
+import os
+from operator import itemgetter
 import re
 import sys
 
@@ -143,36 +146,68 @@ def find_matches(pfam_accession, max_evalue=None, taxon=None, include_coordinate
     return matches
 
 
-def _is_missing_manifest_error(error):
-    return str(error).startswith("Cannot find protein ") and str(error).endswith(" in manifest")
+def _export_manifest_rows(matches):
+    keys = {(match[0], match[1]) for match in matches}
+    if not keys:
+        return {}
+    path = Defaults.area_sequence_manifest_tsv()
+    if path is None or not os.path.exists(path):
+        return {}
+
+    accessions, genomes = zip(*keys)
+    rows = duckdb.execute("""
+        SELECT matched.accession, matched.genome, manifest.sequence_source
+          FROM read_csv_auto(?, union_by_name=TRUE, normalize_names=TRUE) AS manifest
+          JOIN (SELECT unnest(?) AS accession, unnest(?) AS genome) AS matched
+            ON manifest.sequence_accession = matched.accession
+           AND manifest.sequence_database = matched.genome
+         WHERE manifest.sequence_type = 'protein'
+    """, [str(path), list(accessions), list(genomes)]).fetchall()
+    by_protein = defaultdict(list)
+    for accession, genome, source in rows:
+        by_protein[(accession, genome)].append({
+            "sequence_accession": accession,
+            "sequence_database": genome,
+            "sequence_source": source,
+        })
+    return by_protein
 
 
 def write_matches_fasta(matches, output, target_accession=None, match_only=False):
+    matches = list(matches)
+    genome_key = itemgetter(1)
+    genome_count = sum(1 for _ in groupby(matches, genome_key))
     with open_file_to_write(output, "wt") as f:
-        for match in matches:
-            protein_accession, genome_accession = match[:2]
-            protein = CuratedProtein(protein_accession, genome_accession)
+        manifest_by_protein = _export_manifest_rows(matches)
+        for index, (genome, genome_matches) in enumerate(groupby(matches, genome_key), start=1):
+            genome_matches = list(genome_matches)
+            count = len({match[0] for match in genome_matches})
+            noun = "protein" if count == 1 else "proteins"
+            print(f"[genome {index}/{genome_count}] {genome} ({count} {noun})", file=sys.stderr, flush=True)
             try:
-                try:
-                    sequence = protein.sequence()
-                except ValueError as e:
-                    if not _is_missing_manifest_error(e):
-                        raise
-                    print(
-                        f"Ignoring {protein_accession}\t{genome_accession}: {e}",
-                        file=sys.stderr,
-                    )
-                    continue
-                output_accession = protein_accession
-                if match_only:
-                    query_start, query_end = match[2:]
-                    left = min(query_start, query_end)
-                    right = max(query_start, query_end)
-                    sequence = sequence[left - 1:right]
-                    output_accession = (
-                        f"{protein_accession}_{target_accession}_{query_start}_{query_end}"
-                    )
-                f.write(f">{output_accession}\n{sequence}\n")
+                for match in genome_matches:
+                    protein_accession = match[0]
+                    rows = manifest_by_protein.get((protein_accession, genome), [])
+                    if not rows:
+                        print(
+                            f"Ignoring {protein_accession}\t{genome}: Cannot find protein "
+                            f"{protein_accession} from {genome} in manifest",
+                            file=sys.stderr,
+                        )
+                        continue
+                    if len(rows) > 1:
+                        raise ValueError(f"Multiple manifest rows found for protein {protein_accession} from {genome}")
+                    sequence = CuratedProtein.from_manifest_row(rows[0]).sequence()
+                    output_accession = protein_accession
+                    if match_only:
+                        query_start, query_end = match[2:]
+                        left = min(query_start, query_end)
+                        right = max(query_start, query_end)
+                        sequence = sequence[left - 1:right]
+                        output_accession = (
+                            f"{protein_accession}_{target_accession}_{query_start}_{query_end}"
+                        )
+                    f.write(f">{output_accession}\n{sequence}\n")
             finally:
                 CuratedProtein.clear_cache()
 

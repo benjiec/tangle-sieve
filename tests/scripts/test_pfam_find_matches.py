@@ -5,6 +5,7 @@ import unittest
 from unittest.mock import patch
 
 from tangle.detected import DetectedTable
+from tangle.sequence import read_fasta_as_dict
 
 from sieve.protein import CuratedProtein, SEQUENCE_SOURCE_NCBI
 from tests.fixtures import DefaultsFixture
@@ -148,6 +149,69 @@ class TestPfamFindMatchesScript(unittest.TestCase):
             with open(output, encoding="utf-8") as f:
                 self.assertEqual(f.read(), ">p1\nMSEQ\n")
             self.assertIn("Ignoring missing\tg1:", stderr.getvalue())
+
+    def test_fasta_export_reads_manifest_once_and_reuses_each_genome_fasta(self):
+        first_genome = "GCF_000001.1"
+        second_genome = "GCF_000002.1"
+        matches = [("p1", first_genome), ("p2", first_genome), ("p1", second_genome)]
+        self.fx.write_manifest([
+            dict(sequence_accession=accession, sequence_database=genome,
+                 sequence_type="protein", sequence_source=SEQUENCE_SOURCE_NCBI)
+            for accession, genome in matches
+        ] + [
+            dict(sequence_accession="p1", sequence_database=first_genome,
+                 sequence_type="gene", sequence_source=SEQUENCE_SOURCE_NCBI),
+        ])
+        self.fx.write_ncbi_proteins(first_genome, {"p1": "MSEQ", "p2": "MTEST"})
+        self.fx.write_ncbi_proteins(second_genome, {"p1": "MOTHER"})
+        output = self.fx.root / "matches.faa"
+        stderr = io.StringIO()
+
+        with (
+            patch.object(self.script.duckdb, "execute", wraps=self.script.duckdb.execute) as execute,
+            patch("sieve.protein.read_fasta_as_dict", wraps=read_fasta_as_dict) as read_fasta,
+            patch("sys.stderr", stderr),
+        ):
+            self.script.write_matches_fasta(iter([matches[0], *matches]), str(output))
+
+        self.assertEqual(output.read_bytes(), b">p1\nMSEQ\n>p1\nMSEQ\n>p2\nMTEST\n>p1\nMOTHER\n")
+        self.assertEqual(sum("read_csv_auto(" in call.args[0] for call in execute.call_args_list), 1)
+        self.assertEqual(
+            [call.args[0] for call in read_fasta.call_args_list],
+            [str(self.fx.genome_dir(genome) / "protein.faa") for genome in (first_genome, second_genome)],
+        )
+        self.assertEqual(
+            stderr.getvalue().splitlines(),
+            [f"[genome 1/2] {first_genome} (2 proteins)", f"[genome 2/2] {second_genome} (1 protein)"],
+        )
+
+    def test_fasta_export_skips_matches_when_manifest_file_is_missing(self):
+        output = self.fx.root / "matches.faa"
+        stderr = io.StringIO()
+        with patch("sys.stderr", stderr):
+            self.script.write_matches_fasta([("p1", "g1")], str(output))
+        self.assertEqual(output.read_bytes(), b"")
+        self.assertIn("Ignoring p1\tg1: Cannot find protein p1 from g1 in manifest", stderr.getvalue())
+
+    def test_fasta_export_rejects_duplicate_manifest_rows_across_sources(self):
+        DetectedTable.write_tsv(str(self.fx.area_genomics / "protein_pfam.tsv"), [
+            self.detected_row("p1", "g1", "PF00504.27", 1e-20),
+            self.detected_row("p2", "g1", "PF00504.27", 1e-20),
+        ])
+        self.fx.write_manifest([
+            dict(sequence_accession=protein, sequence_database="g1",
+                 sequence_type="protein", sequence_source=source)
+            for protein, source in [
+                ("p1", SEQUENCE_SOURCE_NCBI),
+                ("p2", SEQUENCE_SOURCE_NCBI),
+                ("p2", "hmm-detected"),
+            ]
+        ])
+        self.fx.write_ncbi_proteins("g1", {"p1": "MSEQ", "p2": "MOTHER"})
+        output = self.fx.root / "matches.faa"
+        with self.assertRaisesRegex(ValueError, "Multiple manifest rows found for protein p2 from g1"):
+            self.script.main(["PF00504", "--sequence-source", SEQUENCE_SOURCE_NCBI, "-o", str(output)])
+        self.assertEqual(output.read_bytes(), b">p1\nMSEQ\n")
 
     def test_match_only_writes_every_matched_region_with_coordinates(self):
         DetectedTable.write_tsv(str(self.fx.area_genomics / "protein_pfam.tsv"), [
