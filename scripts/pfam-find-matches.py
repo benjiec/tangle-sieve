@@ -7,11 +7,10 @@ import sys
 
 import duckdb
 
-from tangle import open_file_to_write, unique_batch
+from tangle import open_file_to_write
 from tangle.defaults import Defaults
-from tangle.detected import DetectedTable
 from tangle.manifest import ManifestTable
-from tangle.models import CSVSource, Schema
+from tangle.models import CSVSource
 
 from sieve.protein import CuratedProtein
 from sieve.taxonomy import read_taxonomy_rows, taxonomy_matches
@@ -82,63 +81,66 @@ def find_matches(pfam_accession, max_evalue=None, taxon=None, include_coordinate
     if include_coordinates and len(accessions) > 1:
         raise ValueError("Coordinates require a single Pfam accession")
     terms = parse_targets(accessions, exact_match)
-    targets = {term[0] for term in terms}
+    targets = sorted({term[0] for term in terms})
     target_column = "target_accession" if exact_match else "split_part(target_accession, '.', 1)"
-    filters = []
+    params = [str(Defaults.area_protein_pfam_tsv())]
+    filters = ["TRUE"]
     if max_evalue is not None:
-        filters.append(f"evalue <= {float(max_evalue)}")
+        filters.append("evalue <= ?")
+        params.append(float(max_evalue))
 
-    schema = Schema("__pfam_find_matches__" + unique_batch())
-    source = CSVSource(
-        DetectedTable,
-        Defaults.area_protein_pfam_tsv(),
-        load_filters=filters,
-    )
-    schema.add_table(source)
-    schema.duckdb_load()
-    try:
-        rows = duckdb.execute(f"""
-            SELECT query_accession, query_database, {target_column} AS accession,
-                   query_start, query_end
-              FROM {schema.name}.{DetectedTable.name}
-        """).fetchdf().to_dict("records")
-        by_query = defaultdict(set)
-        for row in rows:
-            key = (row["query_accession"], row["query_database"])
-            hits = by_query[key]  # Retain queries with zero requested-domain hits.
-            if row["accession"] in targets:
-                hits.add((row["accession"], min(row["query_start"], row["query_end"]),
-                          max(row["query_start"], row["query_end"])))
-        matches = []
-        for key, hits in sorted(by_query.items(), key=lambda item: (item[0][1], item[0][0])):
-            if architecture_matches(hits, terms, ordered, allow_overlap):
-                if include_coordinates:
-                    matches.extend((*key, start, end) for _, start, end in sorted(hits, key=lambda hit: (hit[1], hit[2])))
-                else:
-                    matches.append(key)
-        if sequence_source is not None:
-            manifest_rows = CSVSource(
-                ManifestTable,
-                Defaults.area_sequence_manifest_tsv(),
-                load_filters=[
-                    "sequence_type = 'protein'",
-                    f"sequence_source = {_sql_string(sequence_source)}",
-                ],
-            ).values()
-            eligible = {
-                (row["sequence_accession"], row["sequence_database"])
-                for row in manifest_rows
-            }
-            matches = [match for match in matches if match[:2] in eligible]
-        if taxon is None:
-            return matches
-        taxonomy_by_genome = read_taxonomy_rows()
-        return [
-            match for match in matches
-            if taxonomy_matches(taxonomy_by_genome.get(match[1], {}), taxon)
+    if taxon is not None:
+        genomes = [
+            genome for genome, row in read_taxonomy_rows().items()
+            if taxonomy_matches(row, taxon)
         ]
-    finally:
-        schema.duckdb_drop()
+        filters.append("query_database IN (SELECT unnest(?::VARCHAR[]))")
+        params.append(genomes)
+
+    eligible_rows = f"""
+        FROM read_csv_auto(?, union_by_name=TRUE, normalize_names=TRUE)
+        WHERE {' AND '.join(filters)}
+    """
+    rows = duckdb.execute(f"""
+        SELECT query_accession, query_database, {target_column} AS accession,
+               query_start, query_end
+          {eligible_rows}
+           AND {target_column} IN (SELECT unnest(?::VARCHAR[]))
+    """, [*params, targets]).fetchall()
+    by_query = defaultdict(set)
+    for query, genome, accession, left, right in rows:
+        by_query[(query, genome)].add((accession, min(left, right), max(left, right)))
+
+    # All-optional queries can match proteins with only unrelated eligible hits.
+    if not include_coordinates and all(minimum == 0 for _, minimum, _ in terms):
+        for key in duckdb.execute(f"""
+            SELECT DISTINCT query_accession, query_database
+              {eligible_rows}
+        """, params).fetchall():
+            by_query.setdefault(key, ())
+
+    matches = []
+    for key, hits in sorted(by_query.items(), key=lambda item: (item[0][1], item[0][0])):
+        if architecture_matches(hits, terms, ordered, allow_overlap):
+            if include_coordinates:
+                matches.extend((*key, start, end) for _, start, end in sorted(hits, key=lambda hit: (hit[1], hit[2])))
+            else:
+                matches.append(key)
+    if sequence_source is not None:
+        manifest_rows = CSVSource(
+            ManifestTable,
+            Defaults.area_sequence_manifest_tsv(),
+            load_filters=[
+                "sequence_type = 'protein'",
+                f"sequence_source = {_sql_string(sequence_source)}",
+            ],
+        ).values()
+        eligible = {
+            (row["sequence_accession"], row["sequence_database"])
+            for row in manifest_rows
+        }
+        matches = [match for match in matches if match[:2] in eligible]
+    return matches
 
 
 def _is_missing_manifest_error(error):

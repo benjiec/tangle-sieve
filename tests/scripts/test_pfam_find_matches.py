@@ -68,6 +68,66 @@ class TestPfamFindMatchesScript(unittest.TestCase):
             self.script.main(["PF00504", "--taxon", "alveolata"])
         self.assertEqual(stdout.getvalue(), "p1\tg1\n")
 
+    def test_optional_targets_keep_only_proteins_with_eligible_detections(self):
+        DetectedTable.write_tsv(str(self.fx.area_genomics / "protein_pfam.tsv"), [
+            self.detected_row("present", "g1", "PF00504.27", 1e-10),
+            self.detected_row("unrelated", "g1", "PF00069", 1e-20),
+            self.detected_row("unrelated", "g1", "PF00504", 1e-2),
+            self.detected_row("weak_only", "g1", "PF00504", 1e-2),
+            self.detected_row("excess", "g1", "PF00504.27", 1e-20),
+            self.detected_row("excess", "g1", "PF00504.27", 1e-20)
+            | {"query_start": 20, "query_end": 30},
+            self.detected_row("unrelated", "g2", "PF00069", 1e-20),
+            self.detected_row("missing_taxonomy", "g3", "PF00504", 1e-20),
+        ])
+        self.fx.write_taxonomy_rows([
+            {"Genome Accession": "g1", "Phylum": "Cnidaria"},
+            {"Genome Accession": "g2", "Phylum": "Alveolata"},
+        ])
+        kwargs = {"max_evalue": 1e-10, "taxon": " Cnidaria "}
+
+        for ordered in (False, True):
+            with self.subTest(ordered=ordered):
+                self.assertEqual(
+                    self.script.find_matches("PF00504?", ordered=ordered, **kwargs),
+                    [("present", "g1"), ("unrelated", "g1")],
+                )
+        self.assertEqual(
+            self.script.find_matches("PF00504?", include_coordinates=True, **kwargs),
+            [("present", "g1", 1, 10)],
+        )
+        self.assertEqual(self.script.find_matches("PF00504?", taxon="unknown"), [])
+
+    def test_taxon_and_evalue_filter_mixed_required_and_optional_targets(self):
+        DetectedTable.write_tsv(str(self.fx.area_genomics / "protein_pfam.tsv"), [
+            self.detected_row("required", "g1", "PF00069.1", 1e-20),
+            self.detected_row("required", "g1", "PF00504.27", 1e-2),
+            self.detected_row("overlap", "g1", "PF00069.1", 1e-20),
+            self.detected_row("overlap", "g1", "PF00504.27", 1e-20),
+            self.detected_row("optional_only", "g1", "PF00504.27", 1e-20),
+            self.detected_row("required", "g2", "PF00069.1", 1e-20),
+        ])
+        self.fx.write_taxonomy_rows([
+            {"Genome Accession": "g1", "Phylum": "Cnidaria"},
+            {"Genome Accession": "g2", "Phylum": "Alveolata"},
+        ])
+        self.assertEqual(
+            self.script.find_matches(
+                ["PF00504?", "PF00069"], max_evalue=1e-10, taxon="cnidaria", ordered=True,
+            ),
+            [("required", "g1")],
+        )
+
+    def test_matches_in_gzipped_detection_table(self):
+        DetectedTable.write_tsv(str(self.fx.area_genomics / "protein_pfam.tsv.gz"), [
+            self.detected_row("p1", "g1", "PF00504.27", 1e-20),
+            self.detected_row("p2", "g1", "PF00504.28", 1e-20),
+        ])
+        self.assertEqual(
+            self.script.find_matches("PF00504.27", exact_match=True),
+            [("p1", "g1")],
+        )
+
     def test_output_writes_fasta_and_ignores_missing_manifest_entries(self):
         self.fx.write_manifest([{
             "sequence_accession": "p1",
