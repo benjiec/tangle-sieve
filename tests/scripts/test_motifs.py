@@ -72,6 +72,47 @@ class MotifScannerTest(unittest.TestCase):
             ">short\nQA\n"
         ), [])
 
+    def test_caspase_bir_patterns_and_coordinates(self):
+        rows = self.scan(
+            ">caspase\nQQDQQDAVPFWQQDSQEQQACRG\n"
+            ">wrong_first\nQQQDAVPF\n"
+            ">wrong_aspartate\nDQQEAVPF\n"
+            ">wrong_aspartate_neighbor\nDQQDTVPF\n"
+            ">wrong_proline_position\nDQQDAVTF\n"
+            ">wrong_spacing\nDQDAVPF\n"
+            ">truncated\nDQQDAVP\n"
+        )
+        self.assertEqual([
+            (row["query_accession"], row["target_accession"], row["target_model"],
+             row["query_start"], row["query_end"])
+            for row in rows
+        ], [
+            ("caspase", "caspase_catalytic_cysteine", "QACRG", "18", "23"),
+            ("caspase", "caspase_bir_strict", "DQQDAVPF", "2", "10"),
+            ("caspase", "caspase_bir_relaxed", "DQQDAVPF", "2", "10"),
+            ("caspase", "caspase_bir_relaxed", "WQQDSQEQ", "10", "18"),
+        ])
+
+    def test_caspase_bir_requires_containment_in_one_caspase_domain(self):
+        rows = self.scan(
+            ">contained\nQDQQDAVPFQ\n"
+            ">wrong_family\nQDQQDAVPFQ\n"
+            ">no_domain\nQDQQDAVPFQ\n"
+            ">crosses_start\nQDQQDAVPFQ\n"
+            ">crosses_end\nQDQQDAVPFQ\n"
+            ">split\nQDQQDAVPFQ\n",
+            [("contained", "PF00656.28", 2, 9), ("wrong_family", "PF00069", 2, 9),
+             ("crosses_start", "PF00656", 3, 9), ("crosses_end", "PF00656", 2, 8),
+             ("split", "PF00656", 2, 5), ("split", "PF00656", 6, 9)],
+        )
+        self.assertEqual([
+            (row["query_accession"], row["target_accession"], row["query_start"], row["query_end"])
+            for row in rows
+        ], [
+            ("contained", "caspase_bir_strict", "1", "9"),
+            ("contained", "caspase_bir_relaxed", "1", "9"),
+        ])
+
     def test_traf_rules_preserve_existing_matches(self):
         rows = self.scan(">traf6\nPQEINF\n>traf2\nAAAPAQAT\n")
         self.assertEqual([

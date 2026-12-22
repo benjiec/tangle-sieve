@@ -28,6 +28,8 @@ MOTIFS = (
     Motif(r"HRD", "kinase_hrd", pfam=KINASE_PFAMS),
     Motif(r"DFG", "kinase_dfg", pfam=KINASE_PFAMS),
     Motif(r"QAC[QR]G", "caspase_catalytic_cysteine", pfam=CASPASE_PFAMS),
+    Motif(r"[DEILVWP].{2}DA[VITKMA]P[FYIWVSAL]", "caspase_bir_strict", pfam=CASPASE_PFAMS),
+    Motif(r"[DEILVWP].{2}D[ASG].[PAVEG].", "caspase_bir_relaxed", pfam=CASPASE_PFAMS),
 )
 
 
